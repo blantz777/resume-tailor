@@ -1,0 +1,813 @@
+%% page 1
+%% font F1 Helvetica-Bold
+%% font F2 Helvetica
+%% font F3 Helvetica-Oblique
+/DeviceRGB cs
+0.12157 0.30588 0.47451 sc
+BT
+/F1 20.7 Tf
+48 722.40002 Td
+(Jane Doe) Tj
+ET
+0.12157 0.30588 0.47451 sc
+BT
+/F1 10.08 Tf
+216 702.177 Td
+(Summary) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 690.74701 Td
+(Backend engineer with experience building payment systems.) Tj
+ET
+0.12157 0.30588 0.47451 sc
+BT
+/F1 10.08 Tf
+216 671.42401 Td
+(Experience) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+216 659.99402 Td
+(Senior Engineer) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+285.021 659.99402 Td
+(, Acme Payments) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9 Tf
+216 648.56403 Td
+(2019-2023) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+218 637.13397 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+228 637.13397 Td
+(Built a settlement service in Java and Spring that processed 2 million transactions a) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+228 625.70398 Td
+(day.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+218 614.27399 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+228 614.27399 Td
+(Led a team of 4 engineers through a migration to PostgreSQL.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+218 602.84399 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+228 602.84399 Td
+(Wrote the on-call runbook.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+216 586.46399 Td
+(Engineer) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+254.511 586.46399 Td
+(, Widget Co) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9 Tf
+216 575.034 Td
+(2015-2019) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+218 563.604 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+228 563.604 Td
+(Maintained the order API in Python.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+218 552.17401 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+228 552.17401 Td
+(Reduced build times by 30% with caching.) Tj
+ET
+0.12157 0.30588 0.47451 sc
+BT
+/F1 10.08 Tf
+216 531.50098 Td
+(Skills) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 520.07098 Td
+(Skill0, Skill1, Skill2, Skill3, Skill4, Skill5, Skill6, Skill7, Skill8, Skill9, Skill10, Skill11,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 508.64099 Td
+(Skill12, Skill13, Skill14, Skill15, Skill16, Skill17, Skill18, Skill19, Skill20, Skill21, Skill22,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 497.211 Td
+(Skill23, Skill24, Skill25, Skill26, Skill27, Skill28, Skill29, Skill30, Skill31, Skill32, Skill33,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 485.78101 Td
+(Skill34, Skill35, Skill36, Skill37, Skill38, Skill39, Skill40, Skill41, Skill42, Skill43, Skill44,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 474.35101 Td
+(Skill45, Skill46, Skill47, Skill48, Skill49, Skill50, Skill51, Skill52, Skill53, Skill54, Skill55,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 462.92099 Td
+(Skill56, Skill57, Skill58, Skill59, Skill60, Skill61, Skill62, Skill63, Skill64, Skill65, Skill66,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 451.491 Td
+(Skill67, Skill68, Skill69, Skill70, Skill71, Skill72, Skill73, Skill74, Skill75, Skill76, Skill77,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 440.061 Td
+(Skill78, Skill79, Skill80, Skill81, Skill82, Skill83, Skill84, Skill85, Skill86, Skill87, Skill88,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 428.63101 Td
+(Skill89, Skill90, Skill91, Skill92, Skill93, Skill94, Skill95, Skill96, Skill97, Skill98, Skill99,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 417.20099 Td
+(Skill100, Skill101, Skill102, Skill103, Skill104, Skill105, Skill106, Skill107, Skill108,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 405.771 Td
+(Skill109, Skill110, Skill111, Skill112, Skill113, Skill114, Skill115, Skill116, Skill117,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 394.341 Td
+(Skill118, Skill119, Skill120, Skill121, Skill122, Skill123, Skill124, Skill125, Skill126,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 382.91101 Td
+(Skill127, Skill128, Skill129, Skill130, Skill131, Skill132, Skill133, Skill134, Skill135,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 371.48099 Td
+(Skill136, Skill137, Skill138, Skill139, Skill140, Skill141, Skill142, Skill143, Skill144,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 360.05099 Td
+(Skill145, Skill146, Skill147, Skill148, Skill149, Skill150, Skill151, Skill152, Skill153,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 348.621 Td
+(Skill154, Skill155, Skill156, Skill157, Skill158, Skill159, Skill160, Skill161, Skill162,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 337.19101 Td
+(Skill163, Skill164, Skill165, Skill166, Skill167, Skill168, Skill169, Skill170, Skill171,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 325.76099 Td
+(Skill172, Skill173, Skill174, Skill175, Skill176, Skill177, Skill178, Skill179, Skill180,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 314.33099 Td
+(Skill181, Skill182, Skill183, Skill184, Skill185, Skill186, Skill187, Skill188, Skill189,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 302.901 Td
+(Skill190, Skill191, Skill192, Skill193, Skill194, Skill195, Skill196, Skill197, Skill198,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 291.47101 Td
+(Skill199, Skill200, Skill201, Skill202, Skill203, Skill204, Skill205, Skill206, Skill207,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 280.04099 Td
+(Skill208, Skill209, Skill210, Skill211, Skill212, Skill213, Skill214, Skill215, Skill216,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 268.61099 Td
+(Skill217, Skill218, Skill219, Skill220, Skill221, Skill222, Skill223, Skill224, Skill225,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 257.181 Td
+(Skill226, Skill227, Skill228, Skill229, Skill230, Skill231, Skill232, Skill233, Skill234,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 245.75101 Td
+(Skill235, Skill236, Skill237, Skill238, Skill239, Skill240, Skill241, Skill242, Skill243,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 234.321 Td
+(Skill244, Skill245, Skill246, Skill247, Skill248, Skill249, Skill250, Skill251, Skill252,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 222.89101 Td
+(Skill253, Skill254, Skill255, Skill256, Skill257, Skill258, Skill259, Skill260, Skill261,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 211.461 Td
+(Skill262, Skill263, Skill264, Skill265, Skill266, Skill267, Skill268, Skill269, Skill270,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 200.03101 Td
+(Skill271, Skill272, Skill273, Skill274, Skill275, Skill276, Skill277, Skill278, Skill279,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 188.601 Td
+(Skill280, Skill281, Skill282, Skill283, Skill284, Skill285, Skill286, Skill287, Skill288,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 177.17101 Td
+(Skill289, Skill290, Skill291, Skill292, Skill293, Skill294, Skill295, Skill296, Skill297,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 165.741 Td
+(Skill298, Skill299, Skill300, Skill301, Skill302, Skill303, Skill304, Skill305, Skill306,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 154.311 Td
+(Skill307, Skill308, Skill309, Skill310, Skill311, Skill312, Skill313, Skill314, Skill315,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 142.881 Td
+(Skill316, Skill317, Skill318, Skill319, Skill320, Skill321, Skill322, Skill323, Skill324,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 131.451 Td
+(Skill325, Skill326, Skill327, Skill328, Skill329, Skill330, Skill331, Skill332, Skill333,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 120.021 Td
+(Skill334, Skill335, Skill336, Skill337, Skill338, Skill339, Skill340, Skill341, Skill342,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 108.591 Td
+(Skill343, Skill344, Skill345, Skill346, Skill347, Skill348, Skill349, Skill350, Skill351,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 97.161 Td
+(Skill352, Skill353, Skill354, Skill355, Skill356, Skill357, Skill358, Skill359, Skill360,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 85.731 Td
+(Skill361, Skill362, Skill363, Skill364, Skill365, Skill366, Skill367, Skill368, Skill369,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 74.301 Td
+(Skill370, Skill371, Skill372, Skill373, Skill374, Skill375, Skill376, Skill377, Skill378,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 62.871 Td
+(Skill379, Skill380, Skill381, Skill382, Skill383, Skill384, Skill385, Skill386, Skill387,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+216 51.441 Td
+(Skill388, Skill389, Skill390, Skill391, Skill392, Skill393, Skill394, Skill395, Skill396,) Tj
+ET
+
+/DeviceRGB cs
+0.12157 0.30588 0.47451 sc
+BT
+/F1 9.45 Tf
+48 705.32703 Td
+(Contact) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 8.55 Tf
+48 694.23993 Td
+(Portland, OR) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 8.55 Tf
+48 683.15277 Td
+(jane.doe@example.com) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 8.55 Tf
+48 672.06567 Td
+(555-0100) Tj
+ET
+0.12157 0.30588 0.47451 sc
+BT
+/F1 9.45 Tf
+48 653.19269 Td
+(Other) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 8.55 Tf
+48 642.10559 Td
+(Languages: English) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 8.55 Tf
+48 631.01849 Td
+(Volunteering: food bank) Tj
+ET
+
+%% page 2
+%% font F1 Helvetica
+%% font F2 Helvetica-Bold
+/DeviceRGB cs
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 732.57001 Td
+(Skill397, Skill398, Skill399) Tj
+ET
+0.12157 0.30588 0.47451 sc
+BT
+/F2 10.08 Tf
+48 713.24701 Td
+(Education) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 701.81702 Td
+(Degree number 0 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 690.38702 Td
+(Degree number 1 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 678.95697 Td
+(Degree number 2 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 667.52698 Td
+(Degree number 3 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 656.09698 Td
+(Degree number 4 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 644.66699 Td
+(Degree number 5 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 633.237 Td
+(Degree number 6 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 621.80701 Td
+(Degree number 7 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 610.37701 Td
+(Degree number 8 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 598.94702 Td
+(Degree number 9 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 587.51703 Td
+(Degree number 10 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 576.08698 Td
+(Degree number 11 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 564.65698 Td
+(Degree number 12 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 553.22699 Td
+(Degree number 13 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 541.797 Td
+(Degree number 14 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 530.367 Td
+(Degree number 15 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 518.93701 Td
+(Degree number 16 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 507.50699 Td
+(Degree number 17 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 496.077 Td
+(Degree number 18 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 484.647 Td
+(Degree number 19 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 473.21701 Td
+(Degree number 20 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 461.78699 Td
+(Degree number 21 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 450.35699 Td
+(Degree number 22 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 438.927 Td
+(Degree number 23 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 427.49701 Td
+(Degree number 24 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 416.06699 Td
+(Degree number 25 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 404.63699 Td
+(Degree number 26 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 393.207 Td
+(Degree number 27 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 381.77701 Td
+(Degree number 28 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 370.34698 Td
+(Degree number 29 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 358.91699 Td
+(Degree number 30 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 347.487 Td
+(Degree number 31 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 336.05701 Td
+(Degree number 32 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 324.62701 Td
+(Degree number 33 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 313.19699 Td
+(Degree number 34 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 301.767 Td
+(Degree number 35 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 290.33701 Td
+(Degree number 36 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 278.90701 Td
+(Degree number 37 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 267.47699 Td
+(Degree number 38 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 256.047 Td
+(Degree number 39 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 244.617 Td
+(Degree number 40 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 233.187 Td
+(Degree number 41 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 221.757 Td
+(Degree number 42 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 210.327 Td
+(Degree number 43 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 198.897 Td
+(Degree number 44 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 187.467 Td
+(Degree number 45 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 176.037 Td
+(Degree number 46 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 164.60699 Td
+(Degree number 47 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 153.177 Td
+(Degree number 48 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 141.74699 Td
+(Degree number 49 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 130.317 Td
+(Degree number 50 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 118.887 Td
+(Degree number 51 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 107.457 Td
+(Degree number 52 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 96.027 Td
+(Degree number 53 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 84.597 Td
+(Degree number 54 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 73.167 Td
+(Degree number 55 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 61.737 Td
+(Degree number 56 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 50.307 Td
+(Degree number 57 from a university) Tj
+ET
+%% page 3
+%% font F1 Helvetica
+/DeviceRGB cs
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 732.57001 Td
+(Degree number 58 from a university) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+48 721.14001 Td
+(Degree number 59 from a university) Tj
+ET

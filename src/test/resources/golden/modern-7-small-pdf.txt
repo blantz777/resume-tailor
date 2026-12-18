@@ -1,0 +1,224 @@
+%% page 1
+%% font F1 Helvetica-Bold
+%% font F2 Helvetica
+%% font F3 Helvetica-Oblique
+/DeviceRGB cs
+0.12157 0.30588 0.47451 sc
+BT
+/F1 20.7 Tf
+48 722.40002 Td
+(Jane Doe) Tj
+ET
+0.12157 0.30588 0.47451 sc
+BT
+/F1 10.08 Tf
+216 702.177 Td
+(Experience) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+216 690.74701 Td
+(Senior Engineer) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+285.021 690.74701 Td
+(, Acme Payments) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9 Tf
+216 679.31702 Td
+(2019-2023) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+218 667.88702 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+228 667.88702 Td
+(Built a settlement service in Java and Spring that processed 2 million transactions a) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+228 656.45697 Td
+(day.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+218 645.02698 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+228 645.02698 Td
+(Led a team of 4 engineers through a migration to PostgreSQL.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+218 633.59698 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+228 633.59698 Td
+(Wrote the on-call runbook.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+216 617.21698 Td
+(Engineer) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+254.511 617.21698 Td
+(, Widget Co) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9 Tf
+216 605.78699 Td
+(2015-2019) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+218 594.35699 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+228 594.35699 Td
+(Maintained the order API in Python.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+218 582.927 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+228 582.927 Td
+(Reduced build times by 30% with caching.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+216 566.547 Td
+(Volunteer) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+257.508 566.547 Td
+() Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9 Tf
+216 550.16699 Td
+(Tutor) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+238.995 550.16699 Td
+(, Library) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9 Tf
+216 538.737 Td
+(2020) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+218 527.30701 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9 Tf
+228 527.30701 Td
+(Taught.) Tj
+ET
+
+/DeviceRGB cs
+0.12157 0.30588 0.47451 sc
+BT
+/F1 9.45 Tf
+48 705.32703 Td
+(Contact) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 8.55 Tf
+48 694.23993 Td
+(Portland, OR) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 8.55 Tf
+48 683.15277 Td
+(jane.doe@example.com) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 8.55 Tf
+48 672.06567 Td
+(555-0100) Tj
+ET
+0.12157 0.30588 0.47451 sc
+BT
+/F1 9.45 Tf
+48 653.19269 Td
+(Skills) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 8.55 Tf
+48 642.10559 Td
+(Java, Spring, PostgreSQL, Python,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 8.55 Tf
+48 631.01849 Td
+(Docker) Tj
+ET
+0.12157 0.30588 0.47451 sc
+BT
+/F1 9.45 Tf
+48 612.14551 Td
+(Education) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 8.55 Tf
+48 601.05841 Td
+(BS Computer Science, State) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 8.55 Tf
+48 589.97131 Td
+(University, 2015) Tj
+ET
+

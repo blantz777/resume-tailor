@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume Tailor</title>
+<style>
+  :root { --ink:#1b1f24; --muted:#5b6470; --line:#d9dee5; --accent:#1F4E79; --bg:#f6f7f9; --ok:#1d6b3a; --warn:#8a5a00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { margin:0 0 4px; font-size: 1.7rem; } .sub { color:var(--muted); margin:0 0 20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; margin:0 0 16px; }
+  label { font-weight:600; display:block; margin:12px 0 4px; }
+  textarea, input[type=text], input[type=file], select { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  textarea { min-height: 150px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap:16px; } @media (max-width:700px){ .row{grid-template-columns:1fr;} }
+  button, .btn { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:10px 16px; font:inherit; cursor:pointer; text-decoration:none; display:inline-block; }
+  button.secondary, .btn.secondary { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+  button:disabled { opacity:.5; cursor:default; }
+  .muted { color:var(--muted); } .err { color:#a40000; font-weight:600; }
+  .styles { display:grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+  .style { border:2px solid var(--line); border-radius:8px; padding:8px; cursor:pointer; background:#fff; }
+  .style.on { border-color:var(--accent); } .style iframe { width:100%; height:280px; border:0; background:#fff; }
+  .style b { display:block; } .style span { font-size:.85rem; color:var(--muted); }
+  table { width:100%; border-collapse: collapse; font-size:.92rem; } td, th { border-top:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
+  .tag { font-size:.75rem; font-weight:700; padding:2px 6px; border-radius:4px; background:#eef2f7; }
+  ins { background:#e6f4ea; text-decoration:none; } del { background:#fde8e8; }
+  ul.plain { margin:6px 0 0; padding-left:20px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Resume Tailor</h1>
+  <p class="sub">Your resume, fitted to a job. It chooses and orders what is already there and invents nothing. Only on the home network; nothing leaves this machine's models and nothing is kept past an hour.</p>
+
+  <section class="card" id="form">
+    <div class="row">
+      <div>
+        <label for="file">Your resume (PDF, Word or text)</label>
+        <input type="file" id="file" accept=".pdf,.docx,.txt,.md">
+        <label for="resumeText">…or paste it</label>
+        <textarea id="resumeText" placeholder="Paste your resume's text here"></textarea>
+      </div>
+      <div>
+        <label for="job">The job description</label>
+        <textarea id="job" placeholder="Paste the job posting here"></textarea>
+        <label for="link">…or a link to it</label>
+        <input type="text" id="link" placeholder="https://…">
+      </div>
+    </div>
+    <label><input type="checkbox" id="letter"> Also write a cover letter</label>
+    <p><button id="go">Tailor my resume</button> <span id="msg" class="muted"></span></p>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <h2 style="margin-top:0">Pick a style</h2>
+      <p>Length: <select id="pages" style="width:auto"><option value="1">one page</option><option value="2">two pages</option></select></p>
+      <div class="styles" id="styles"></div>
+      <p><a class="btn" id="pdf" href="#">Download PDF</a> <a class="btn secondary" id="docx" href="#">Download Word</a>
+         <button class="secondary" id="forget">Delete it now</button></p>
+    </div>
+    <div class="card" id="changesCard"><h2 style="margin-top:0">What changed</h2><div id="changes"></div></div>
+    <div class="card" id="gapsCard"><h2 style="margin-top:0">The job asks for, and your resume does not mention</h2>
+      <p class="muted">Nothing was added. If one of these is true of you, add it yourself.</p><ul class="plain" id="gaps"></ul>
+      <h3>Already shown</h3><ul class="plain" id="matched"></ul></div>
+    <div class="card hidden" id="letterCard"><h2 style="margin-top:0">Cover letter</h2><pre id="letterText" style="white-space:pre-wrap;font:inherit"></pre>
+      <p><a class="btn" id="lpdf" href="#">Download PDF</a> <a class="btn secondary" id="ldocx" href="#">Download Word</a></p></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let id = null, style = 'classic', poll = null;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+$('go').onclick = async () => {
+  const f = new FormData();
+  if ($('file').files[0]) f.append('resume', $('file').files[0]);
+  f.append('resumeText', $('resumeText').value);
+  f.append('job', $('job').value); f.append('link', $('link').value);
+  f.append('letter', $('letter').checked);
+  $('go').disabled = true; $('msg').className = 'muted'; $('msg').textContent = 'Sending…';
+  const r = await fetch('api/works', { method:'POST', body:f });
+  const j = await r.json();
+  if (!r.ok) { $('msg').className = 'err'; $('msg').textContent = j.error; $('go').disabled = false; return; }
+  id = j.id; $('result').classList.add('hidden');
+  poll = setInterval(check, 2000); check();
+};
+
+async function check() {
+  const r = await fetch('api/works/' + id);
+  if (!r.ok) { clearInterval(poll); $('msg').textContent = 'It is gone.'; $('go').disabled = false; return; }
+  const v = await r.json();
+  $('msg').className = v.failed ? 'err' : 'muted';
+  $('msg').textContent = v.failed ? v.error : v.stage + (v.done ? '' : '…');
+  if (v.done || v.failed) { clearInterval(poll); $('go').disabled = false; }
+  if (v.done) show(v);
+}
+
+async function show(v) {
+  $('result').classList.remove('hidden');
+  const styles = await (await fetch('api/styles')).json();
+  const box = $('styles'); box.innerHTML = '';
+  for (const s of styles) {
+    const d = document.createElement('div'); d.className = 'style' + (s.id === style ? ' on' : '');
+    d.innerHTML = '<b>' + esc(s.label) + '</b><span>' + esc(s.blurb) + '</span><iframe loading="lazy" title="' + esc(s.label) + '"></iframe>';
+    d.onclick = () => { style = s.id; refresh(); };
+    box.append(d);
+    d.querySelector('iframe').src = 'api/works/' + id + '/resume.pdf?style=' + s.id + '&pages=' + $('pages').value + '#toolbar=0&navpanes=0';
+    d.dataset.id = s.id;
+  }
+  refresh();
+  $('changes').innerHTML = changes(v);
+  $('gaps').innerHTML = v.gaps.map(g => '<li>' + esc(g) + '</li>').join('') || '<li class="muted">Nothing: every requirement is shown.</li>';
+  $('matched').innerHTML = v.matched.map(g => '<li>' + esc(g) + '</li>').join('') || '<li class="muted">None.</li>';
+  $('letterCard').classList.toggle('hidden', !v.letter && !v.letterNote);
+  $('letterText').textContent = v.letter || v.letterNote;
+  $('lpdf').classList.toggle('hidden', !v.letter); $('ldocx').classList.toggle('hidden', !v.letter);
+}
+function refresh() {
+  document.querySelectorAll('.style').forEach(d => d.classList.toggle('on', d.dataset.id === style));
+  const q = '?style=' + style + '&pages=' + $('pages').value;
+  $('pdf').href = 'api/works/' + id + '/resume.pdf' + q; $('docx').href = 'api/works/' + id + '/resume.docx' + q;
+  $('lpdf').href = 'api/works/' + id + '/letter.pdf?style=' + style; $('ldocx').href = 'api/works/' + id + '/letter.docx?style=' + style;
+}
+$('pages').onchange = () => document.querySelectorAll('.style').forEach(d => {
+  d.querySelector('iframe').src = 'api/works/' + id + '/resume.pdf?style=' + d.dataset.id + '&pages=' + $('pages').value + '#toolbar=0&navpanes=0'; refresh(); });
+function changes(v) {
+  const rows = v.changes.map(c => {
+    const label = {MOVED:'moved', REWORDED:'reworded', LEFT_OUT:'left out'}[c.kind];
+    const body = c.kind === 'REWORDED' ? '<del>' + esc(c.before) + '</del><br><ins>' + esc(c.after) + '</ins>'
+      : c.kind === 'LEFT_OUT' ? '<del>' + esc(c.before) + '</del> ' + esc(c.after) : esc(c.before) + (c.after && c.after !== c.before ? ' → ' + esc(c.after) : '');
+    return '<tr><td><span class="tag">' + label + '</span></td><td>' + esc(c.role) + '</td><td>' + body + '</td></tr>';
+  }).join('');
+  const notes = v.notes.concat(v.warnings).map(n => '<li>' + esc(n) + '</li>').join('');
+  return (rows ? '<table>' + rows + '</table>' : '<p class="muted">Nothing was moved, reworded or left out.</p>')
+    + (notes ? '<h3>Notes</h3><ul class="plain">' + notes + '</ul>' : '');
+}
+$('forget').onclick = async () => { await fetch('api/works/' + id, { method:'DELETE' }); $('result').classList.add('hidden'); $('msg').textContent = 'Deleted.'; id = null; };
+</script>
+</body>
+</html>

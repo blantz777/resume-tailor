@@ -1,0 +1,103 @@
+/*
+ * Copyright (C) 2026 Brian Lantz
+ *
+ * This program is free software: you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License as published by the Free Software
+ * Foundation, either version 3 of the License, or (at your option) any later
+ * version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with
+ * this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.lantz.resumetailor;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.regex.Pattern;
+
+/**
+ * Writes a cover letter from the resume and the job, under the same rule as the resume: nothing
+ * that is not in the resume or the posting, and none of the machine-writing habits. A letter that
+ * breaks either is sent back once with what was wrong, and left out if it breaks them again.
+ */
+public class LetterWriter {
+
+  static final String SYSTEM =
+      """
+      You write a short cover letter for the person whose resume is given, for the job posting \
+      given. At most 220 words, three short paragraphs, plain first person, in the person's own \
+      register. Say only what the resume says about them; do not claim any skill, employer, \
+      number, tool or result that is not in it, and do not promise anything. Start with \
+      "Dear Hiring Manager," and end with "Sincerely," and the person's name. No stock phrases \
+      (passionate, leveraged, spearheaded, dynamic, innovative), no dashes, no exclamation marks. \
+      Answer with the letter only.""";
+
+  private static final Pattern FRAME =
+      Pattern.compile("(?im)^(dear\\b.*|sincerely,?|regards,?|best,?|yours.*|thank you.*)$");
+
+  private final Model model;
+
+  /**
+   * @param model the model that writes
+   */
+  public LetterWriter(final Model model) {
+    this.model = model;
+  }
+
+  /** A letter, or why there is none. */
+  public record Written(Optional<String> letter, Optional<String> note) {}
+
+  /**
+   * Writes a letter.
+   *
+   * @param resume the person's record
+   * @param job the posting's text
+   * @return the letter, or a note saying why not
+   */
+  public Written write(final Resume resume, final String job) {
+    final String material = "Resume:\n" + resume.text() + "\n\nJob posting:\n" + job;
+    final String source = resume.text() + "\n" + job;
+    String request = material;
+    List<String> problems = List.of();
+    for (int attempt = 0; attempt < 2; attempt++) {
+      try {
+        final String letter = model.ask(SYSTEM, request).strip();
+        problems = problems(letter, source, resume.name());
+        if (problems.isEmpty() && !letter.isEmpty()) {
+          return new Written(Optional.of(letter), Optional.empty());
+        }
+        request = material + "\n\nYour last letter was refused: " + String.join("; ", problems);
+      } catch (Model.ModelFailed e) {
+        return new Written(Optional.empty(), Optional.of("The letter could not be written."));
+      }
+    }
+    return new Written(
+        Optional.empty(),
+        Optional.of(
+            "No letter: the model's wording was refused twice ("
+                + String.join("; ", problems)
+                + ")."));
+  }
+
+  static List<String> problems(final String letter, final String source, final String name) {
+    final String body = FRAME.matcher(letter).replaceAll("").replace(name, "");
+    final List<String> found = new ArrayList<>();
+    final List<String> unsupported = Facts.unsupported(body, source);
+    if (!unsupported.isEmpty()) {
+      found.add(
+          "it names "
+              + String.join(", ", unsupported)
+              + ", which are not in the resume or posting");
+    }
+    found.addAll(Phrasing.habits(body, ""));
+    if (Phrasing.words(body) > 300) {
+      found.add("it is too long");
+    }
+    return found;
+  }
+}

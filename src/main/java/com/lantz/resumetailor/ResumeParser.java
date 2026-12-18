@@ -1,0 +1,164 @@
+/*
+ * Copyright (C) 2026 Brian Lantz
+ *
+ * This program is free software: you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License as published by the Free Software
+ * Foundation, either version 3 of the License, or (at your option) any later
+ * version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with
+ * this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.lantz.resumetailor;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Pattern;
+
+/**
+ * Reads a resume's text into a {@link Resume} with a model, and then checks the model's work: every
+ * line it returns must be found in the text it was given. A line that is not is dropped and
+ * reported, so the record holds only what the resume says.
+ */
+public class ResumeParser {
+
+  /** What a read produced. */
+  public record Parsed(Resume resume, List<String> warnings) {}
+
+  /** The resume could not be turned into a record. */
+  public static final class Unparsed extends Exception {
+    private static final long serialVersionUID = 1L;
+
+    Unparsed(final String message) {
+      super(message);
+    }
+  }
+
+  static final String SYSTEM =
+      """
+      You read a resume into JSON. Copy text exactly as the resume has it: do not correct, \
+      shorten, reword, add or infer anything. Answer with one JSON object and nothing else:
+      {"name": "", "contact": ["each contact line"], "summary": "the profile paragraph, or an \
+      empty string", "roles": [{"title": "", "employer": "", "dates": "", "points": ["each bullet \
+      or sentence describing the job, one per entry"]}], "skills": ["each skill, tool or \
+      qualification named, one per entry"], "education": ["each education line"], "other": \
+      ["each other line: certificates, languages, publications, awards"]}
+      Roles are in the order the resume lists them.""";
+
+  private static final double WORDS_FOUND = 0.85;
+  private static final Pattern SPACES = Pattern.compile("\\s+");
+
+  private final Model model;
+
+  /**
+   * @param model the model that reads
+   */
+  public ResumeParser(final Model model) {
+    this.model = model;
+  }
+
+  /**
+   * Reads a resume.
+   *
+   * @param text the resume's text
+   * @return the record and what was left out
+   * @throws Unparsed if the model failed twice to give a usable answer
+   */
+  public Parsed parse(final String text) throws Unparsed {
+    final JsonNode node =
+        JsonAnswer.ask(model, SYSTEM, text)
+            .orElseThrow(
+                () -> new Unparsed("The resume could not be read into its parts. Try again."));
+    return check(node, text);
+  }
+
+  private static Parsed check(final JsonNode node, final String source) {
+    final List<String> warnings = new ArrayList<>();
+    final String name = kept(JsonAnswer.text(node, "name"), source, warnings);
+    final String summary = kept(JsonAnswer.text(node, "summary"), source, warnings);
+    final List<Resume.Role> roles = new ArrayList<>();
+    int n = 0;
+    for (final JsonNode r : node.path("roles")) {
+      final String title = JsonAnswer.text(r, "title");
+      final String employer = JsonAnswer.text(r, "employer");
+      final String dates = JsonAnswer.text(r, "dates");
+      if (!traceable(title + " " + employer + " " + dates, source)) {
+        warnings.add("A job was left out because its heading is not in the resume: " + title);
+        continue;
+      }
+      n++;
+      final List<Resume.Point> points = new ArrayList<>();
+      for (final JsonNode p : r.path("points")) {
+        final String line = tidy(p.asText(""));
+        if (line.isEmpty()) {
+          continue;
+        }
+        if (traceable(line, source)) {
+          points.add(new Resume.Point("r" + n + "p" + (points.size() + 1), line));
+        } else {
+          warnings.add("A line of " + title + " was left out, as it is not in the resume.");
+        }
+      }
+      roles.add(new Resume.Role("r" + n, title, employer, dates, points));
+    }
+    return new Parsed(
+        new Resume(
+            name,
+            lines(node.path("contact"), source, warnings),
+            summary,
+            roles,
+            lines(node.path("skills"), source, warnings),
+            lines(node.path("education"), source, warnings),
+            lines(node.path("other"), source, warnings)),
+        warnings);
+  }
+
+  private static List<String> lines(
+      final JsonNode array, final String source, final List<String> warnings) {
+    final List<String> kept = new ArrayList<>();
+    for (final JsonNode item : array) {
+      final String line = kept(item.asText(""), source, warnings);
+      if (!line.isEmpty()) {
+        kept.add(line);
+      }
+    }
+    return kept;
+  }
+
+  private static String kept(final String raw, final String source, final List<String> warnings) {
+    final String line = tidy(raw);
+    if (line.isEmpty() || traceable(line, source)) {
+      return line;
+    }
+    warnings.add("A line was left out, as it is not in the resume: " + shorten(line));
+    return "";
+  }
+
+  /** Whether a line is the resume's: nothing new in it, and nearly all its words found there. */
+  static boolean traceable(final String line, final String source) {
+    if (!Facts.unsupported(line, source).isEmpty()) {
+      return false;
+    }
+    final var have = Facts.words(source);
+    final var mine = Facts.words(line);
+    if (mine.isEmpty()) {
+      return true;
+    }
+    final long found = mine.stream().filter(have::contains).count();
+    return found >= WORDS_FOUND * mine.size();
+  }
+
+  private static String tidy(final String s) {
+    return SPACES.matcher(s).replaceAll(" ").strip();
+  }
+
+  private static String shorten(final String s) {
+    final int limit = 60;
+    return s.length() <= limit ? s : s.substring(0, limit) + "...";
+  }
+}

@@ -1,0 +1,223 @@
+/*
+ * Copyright (C) 2026 Brian Lantz
+ *
+ * This program is free software: you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License as published by the Free Software
+ * Foundation, either version 3 of the License, or (at your option) any later
+ * version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with
+ * this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.lantz.resumetailor;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
+/** The page's API: start a work, ask how it is going, take the files, forget it. */
+@RestController
+@RequestMapping("/api")
+public class ResumeController {
+
+  private static final MediaType DOCX =
+      MediaType.parseMediaType(
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+
+  private final Works works;
+  private final JobSource jobs;
+
+  /**
+   * @param works the works kept
+   * @param jobs the job posting's source
+   */
+  public ResumeController(final Works works, final JobSource jobs) {
+    this.works = works;
+    this.jobs = jobs;
+  }
+
+  /** What a style is, for the page. */
+  record StyleView(String id, String label, String blurb) {}
+
+  /** What the page shows of a work. */
+  record View(
+      String id,
+      String stage,
+      boolean done,
+      boolean failed,
+      String error,
+      String jobTitle,
+      List<String> warnings,
+      List<Tailored.Change> changes,
+      List<String> gaps,
+      List<String> matched,
+      List<String> notes,
+      String letter,
+      String letterNote) {}
+
+  @GetMapping("/styles")
+  public List<StyleView> styles() {
+    return Style.ALL.stream().map(s -> new StyleView(s.id(), s.label(), s.blurb())).toList();
+  }
+
+  @PostMapping("/works")
+  public ResponseEntity<Map<String, String>> start(
+      @RequestParam(value = "resume", required = false) final MultipartFile file,
+      @RequestParam(value = "resumeText", defaultValue = "") final String resumeText,
+      @RequestParam(value = "job", defaultValue = "") final String job,
+      @RequestParam(value = "link", defaultValue = "") final String link,
+      @RequestParam(value = "letter", defaultValue = "false") final boolean letter) {
+    try {
+      final String resume =
+          file != null && !file.isEmpty()
+              ? ResumeReader.read(String.valueOf(file.getOriginalFilename()), file.getBytes())
+              : ResumeReader.pasted(resumeText);
+      final String posting = jobs.text(job, link);
+      return ResponseEntity.accepted().body(Map.of("id", works.start(resume, posting, letter)));
+    } catch (ResumeReader.Unreadable | JobSource.Unavailable | Works.NoRoom e) {
+      return ResponseEntity.badRequest().body(Map.of("error", String.valueOf(e.getMessage())));
+    } catch (IOException e) {
+      return ResponseEntity.badRequest().body(Map.of("error", "That file could not be read."));
+    }
+  }
+
+  @GetMapping("/works/{id}")
+  public ResponseEntity<View> view(@PathVariable final String id) {
+    return works
+        .find(id)
+        .map(w -> ResponseEntity.ok(show(w)))
+        .orElse(ResponseEntity.notFound().build());
+  }
+
+  @DeleteMapping("/works/{id}")
+  public ResponseEntity<Void> forget(@PathVariable final String id) {
+    works.forget(id);
+    return ResponseEntity.noContent().build();
+  }
+
+  @GetMapping("/works/{id}/resume.pdf")
+  public ResponseEntity<byte[]> pdf(
+      @PathVariable final String id,
+      @RequestParam(defaultValue = "classic") final String style,
+      @RequestParam(defaultValue = "1") final int pages)
+      throws IOException {
+    return done(
+        id,
+        style,
+        (t, s) -> PageFit.fit(t, s, clamp(pages)).pdf().pdf(),
+        MediaType.APPLICATION_PDF,
+        "resume.pdf");
+  }
+
+  @GetMapping("/works/{id}/resume.docx")
+  public ResponseEntity<byte[]> docx(
+      @PathVariable final String id,
+      @RequestParam(defaultValue = "classic") final String style,
+      @RequestParam(defaultValue = "1") final int pages)
+      throws IOException {
+    return done(
+        id,
+        style,
+        (t, s) -> DocxResume.write(PageFit.fit(t, s, clamp(pages)).tailored().resume(), s),
+        DOCX,
+        "resume.docx");
+  }
+
+  @GetMapping("/works/{id}/letter.pdf")
+  public ResponseEntity<byte[]> letterPdf(
+      @PathVariable final String id, @RequestParam(defaultValue = "classic") final String style)
+      throws IOException {
+    return letter(id, style, true);
+  }
+
+  @GetMapping("/works/{id}/letter.docx")
+  public ResponseEntity<byte[]> letterDocx(
+      @PathVariable final String id, @RequestParam(defaultValue = "classic") final String style)
+      throws IOException {
+    return letter(id, style, false);
+  }
+
+  private ResponseEntity<byte[]> letter(final String id, final String styleId, final boolean pdf)
+      throws IOException {
+    final Optional<Style> style = Style.find(styleId);
+    final Optional<WorkItem.Result> result = works.find(id).flatMap(WorkItem::result);
+    if (style.isEmpty() || result.isEmpty() || result.get().letter().isEmpty()) {
+      return ResponseEntity.notFound().build();
+    }
+    final Resume resume = result.get().tailored().resume();
+    final String body = result.get().letter().get();
+    final byte[] bytes =
+        pdf
+            ? PdfLetter.render(resume.name(), resume.contact(), body, style.get())
+            : DocxResume.letter(resume.name(), resume.contact(), body, style.get());
+    return file(bytes, pdf ? MediaType.APPLICATION_PDF : DOCX, pdf ? "letter.pdf" : "letter.docx");
+  }
+
+  /** Makes a file from a work's result in a style. */
+  @FunctionalInterface
+  private interface FileMaker {
+    byte[] make(Tailored tailored, Style style) throws IOException;
+  }
+
+  private ResponseEntity<byte[]> done(
+      final String id,
+      final String styleId,
+      final FileMaker make,
+      final MediaType type,
+      final String name)
+      throws IOException {
+    final Optional<Style> style = Style.find(styleId);
+    final Optional<WorkItem.Result> result = works.find(id).flatMap(WorkItem::result);
+    if (style.isEmpty() || result.isEmpty()) {
+      return ResponseEntity.notFound().build();
+    }
+    return file(make.make(result.get().tailored(), style.get()), type, name);
+  }
+
+  private static ResponseEntity<byte[]> file(
+      final byte[] bytes, final MediaType type, final String name) {
+    return ResponseEntity.ok()
+        .contentType(type)
+        .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + name + "\"")
+        .body(bytes);
+  }
+
+  private static int clamp(final int pages) {
+    return Math.max(1, Math.min(2, pages));
+  }
+
+  private static View show(final WorkItem work) {
+    final Optional<WorkItem.Result> result = work.result();
+    final Tailored t = result.map(WorkItem.Result::tailored).orElse(null);
+    return new View(
+        work.id(),
+        work.stage().label(),
+        work.stage() == WorkItem.Stage.DONE,
+        work.stage() == WorkItem.Stage.FAILED,
+        work.error(),
+        t == null ? "" : t.jobTitle(),
+        result.map(WorkItem.Result::warnings).orElse(List.of()),
+        t == null ? List.of() : t.changes(),
+        t == null ? List.of() : t.gaps(),
+        t == null ? List.of() : t.matched(),
+        t == null ? List.of() : t.notes(),
+        result.flatMap(WorkItem.Result::letter).orElse(""),
+        result.flatMap(WorkItem.Result::note).orElse(""));
+  }
+}

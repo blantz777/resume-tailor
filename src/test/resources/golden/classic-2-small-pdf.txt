@@ -1,0 +1,127 @@
+%% page 1
+%% font F1 Times-Bold
+%% font F2 Times-Roman
+%% font F3 Times-Italic
+/DeviceRGB cs
+0 0 0 sc
+BT
+/F1 21.735 Tf
+263.44287 721.32001 Td
+(Jane Doe) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F2 9.45 Tf
+210.7818 709.31848 Td
+(Portland, OR | jane.doe@example.com | 555-0100) Tj
+ET
+0 0 0 sc
+BT
+/F1 10.584 Tf
+48 688.08435 Td
+(SUMMARY) Tj
+ET
+/DeviceRGB CS
+0 0 0 SC
+0.6 w
+48 685.24933 m
+564 685.24933 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+48 671.35785 Td
+(Backend engineer with experience building payment systems.) Tj
+ET
+0 0 0 sc
+BT
+/F1 10.584 Tf
+48 651.06873 Td
+(EXPERIENCE) Tj
+ET
+0 0 0 SC
+0.6 w
+48 648.2337 m
+564 648.2337 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.45 Tf
+48 634.34222 Td
+(Principal Engineer and Architect of Large Distributed Systems) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+302.34674 634.34222 Td
+(, A Company With A Very Long Name Incorporated Worldwide Holdings) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9.45 Tf
+48 622.3407 Td
+(January 2015 - December 2020 \(contract\)) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+50 610.33917 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+60 610.33917 Td
+(Built things.) Tj
+ET
+0 0 0 sc
+BT
+/F1 10.584 Tf
+48 588.63257 Td
+(SKILLS) Tj
+ET
+0 0 0 SC
+0.6 w
+48 585.79755 m
+564 585.79755 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+48 571.90607 Td
+(Java, Spring, PostgreSQL, Python, Docker) Tj
+ET
+0 0 0 sc
+BT
+/F1 10.584 Tf
+48 551.61688 Td
+(EDUCATION) Tj
+ET
+0 0 0 SC
+0.6 w
+48 548.78192 m
+564 548.78192 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+48 534.89038 Td
+(BS Computer Science, State University, 2015) Tj
+ET
+0 0 0 sc
+BT
+/F1 10.584 Tf
+48 514.60126 Td
+(OTHER) Tj
+ET
+0 0 0 SC
+0.6 w
+48 511.76624 m
+564 511.76624 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+48 497.87476 Td
+(Languages: English) Tj
+ET

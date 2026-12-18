@@ -1,0 +1,280 @@
+/*
+ * Copyright (C) 2026 Brian Lantz
+ *
+ * This program is free software: you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License as published by the Free Software
+ * Foundation, either version 3 of the License, or (at your option) any later
+ * version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with
+ * this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.lantz.resumetailor;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Fits a resume to a job. The model proposes the order of the points, which are reworded and how
+ * the skills are ordered; this class decides what of that to accept. A reworded line is accepted
+ * only if every number, name and count in it is in the original job's own text and its habits are
+ * no worse than the original's ({@link Facts}, {@link Phrasing}); otherwise the original line
+ * stays. Titles, employers and dates are never taken from the model.
+ */
+public class Tailor {
+
+  static final String JOB_SYSTEM =
+      """
+      You read a job posting. Answer with one JSON object and nothing else: {"title": "the job \
+      title", "requirements": ["..."]} where each requirement is one short term of one to four \
+      words: a skill, tool, technology, qualification or kind of experience the posting asks for \
+      (for example "Kubernetes", "PostgreSQL", "leading engineers", "7 years of backend work"), \
+      never a whole sentence.""";
+
+  static final String PLAN_SYSTEM =
+      """
+      You tailor a person's resume to a job by choosing and ordering what is already there. You may \
+      not add anything: no employer, title, date, number, tool, skill, degree or achievement that \
+      is not in the resume. For each job (keep the jobs in the order given) list every point, \
+      the most relevant to the posting first and the least relevant last. Use a point's \
+      text exactly as it is unless a small change helps the match: then change as few words as \
+      possible, keep the person's own words, spelling, tense and formality, use a posting's term \
+      only where the point already means the same thing, never use stock phrases (leveraged, \
+      spearheaded, utilized, passionate, robust, seamless), dashes or exclamation marks, and keep \
+      each point about as long as it was. Also order the person's skills by relevance to the \
+      posting, naming only skills the resume lists, and, only if the resume has a summary, give \
+      that summary with a few words changed at most. Answer with one JSON object and nothing \
+      else: {"summary": "", "roles": [{"id": "r1", "points": [{"id": "r1p1", "text": "..."}]}], \
+      "skills": ["..."]}""";
+
+  private static final ObjectMapper MAPPER = new ObjectMapper();
+  private static final Pattern SPACES = Pattern.compile("\\s+");
+
+  private final Model model;
+
+  /**
+   * @param model the model that proposes
+   */
+  public Tailor(final Model model) {
+    this.model = model;
+  }
+
+  /** The tailoring could not be done. */
+  public static final class Failed extends Exception {
+    private static final long serialVersionUID = 1L;
+
+    Failed(final String message) {
+      super(message);
+    }
+  }
+
+  /**
+   * Fits a resume to a job.
+   *
+   * @param resume the record
+   * @param job the job posting's text
+   * @return the tailored resume and what changed
+   * @throws Failed if the model gave no usable answer
+   */
+  public Tailored tailor(final Resume resume, final String job) throws Failed {
+    final JsonNode posting = ask(JOB_SYSTEM, job);
+    final List<String> requirements = new ArrayList<>();
+    posting.path("requirements").forEach(r -> requirements.add(r.asText("").strip()));
+    final JobGaps.Sorted sorted = JobGaps.sort(requirements, resume);
+    final String material =
+        "Job posting requirements: "
+            + MAPPER.valueToTree(requirements)
+            + "\n\nResume:\n"
+            + MAPPER.valueToTree(resume);
+    final JsonNode plan = ask(PLAN_SYSTEM, material);
+    return apply(resume, plan, sorted, JsonAnswer.text(posting, "title"));
+  }
+
+  private JsonNode ask(final String system, final String user) throws Failed {
+    return JsonAnswer.ask(model, system, user)
+        .orElseThrow(() -> new Failed("The model gave no usable answer. Try again."));
+  }
+
+  static Tailored apply(
+      final Resume resume,
+      final JsonNode plan,
+      final JobGaps.Sorted sorted,
+      final String jobTitle) {
+    final List<Tailored.Change> changes = new ArrayList<>();
+    final List<String> notes = new ArrayList<>();
+    final List<Resume.Role> roles = new ArrayList<>();
+    final String skillsText = String.join("\n", resume.skills());
+    for (final Resume.Role role : resume.roles()) {
+      final JsonNode planned = planned(plan, role.id());
+      final List<Resume.Point> chosen = choose(role, planned, skillsText, changes, notes);
+      roles.add(new Resume.Role(role.id(), role.title(), role.employer(), role.dates(), chosen));
+      if (Phrasing.uniform(chosen.stream().map(Resume.Point::text).toList())) {
+        notes.add(role.title() + ": every point has nearly the same length.");
+      }
+    }
+    final List<String> skills = skills(resume, plan, changes);
+    return new Tailored(
+        new Resume(
+            resume.name(),
+            resume.contact(),
+            summary(resume, plan, notes),
+            roles,
+            skills,
+            resume.education(),
+            resume.other()),
+        List.copyOf(changes),
+        sorted.gaps(),
+        sorted.matched(),
+        List.copyOf(notes),
+        jobTitle);
+  }
+
+  private static JsonNode planned(final JsonNode plan, final String id) {
+    for (final JsonNode r : plan.path("roles")) {
+      if (id.equals(JsonAnswer.text(r, "id"))) {
+        return r.path("points");
+      }
+    }
+    return MAPPER.createArrayNode();
+  }
+
+  private static List<Resume.Point> choose(
+      final Resume.Role role,
+      final JsonNode planned,
+      final String skillsText,
+      final List<Tailored.Change> changes,
+      final List<String> notes) {
+    final String label = role.title() + ", " + role.employer();
+    final String source = role.heading() + "\n" + joined(role) + "\n" + skillsText;
+    final List<Resume.Point> chosen = new ArrayList<>();
+    final Set<String> used = new LinkedHashSet<>();
+    final Set<String> reworded = new LinkedHashSet<>();
+    for (final JsonNode p : planned) {
+      final String id = JsonAnswer.text(p, "id");
+      final Resume.Point original = find(role, id);
+      if (original == null || !used.add(id)) {
+        continue;
+      }
+      final String wanted = tidy(JsonAnswer.text(p, "text"));
+      String text = original.text();
+      if (!wanted.isEmpty() && !wanted.equals(original.text())) {
+        final List<String> bad = refusals(wanted, original.text(), source);
+        if (bad.isEmpty()) {
+          text = wanted;
+          reworded.add(id);
+          changes.add(new Tailored.Change(label, Tailored.Kind.REWORDED, original.text(), wanted));
+        } else {
+          notes.add(
+              "Kept the original of \"" + shorten(original.text()) + "\": " + bad.get(0) + ".");
+        }
+      }
+      chosen.add(new Resume.Point(id, text));
+    }
+    for (final Resume.Point point : role.points()) {
+      if (used.add(point.id())) {
+        chosen.add(point);
+      }
+    }
+    markMoves(role, chosen, reworded, label, changes);
+    return chosen;
+  }
+
+  private static void markMoves(
+      final Resume.Role role,
+      final List<Resume.Point> chosen,
+      final Set<String> reworded,
+      final String label,
+      final List<Tailored.Change> changes) {
+    final List<String> originalOrder =
+        role.points().stream()
+            .map(Resume.Point::id)
+            .filter(id -> chosen.stream().anyMatch(c -> c.id().equals(id)))
+            .toList();
+    for (int i = 0; i < chosen.size(); i++) {
+      final String id = chosen.get(i).id();
+      if (!id.equals(originalOrder.get(i)) && !reworded.contains(id)) {
+        final String before =
+            role.points().stream()
+                .filter(p -> p.id().equals(id))
+                .map(Resume.Point::text)
+                .findFirst()
+                .orElse("");
+        changes.add(new Tailored.Change(label, Tailored.Kind.MOVED, before, chosen.get(i).text()));
+      }
+    }
+  }
+
+  private static List<String> refusals(
+      final String wanted, final String original, final String source) {
+    final List<String> unsupported = Facts.unsupported(wanted, source);
+    if (!unsupported.isEmpty()) {
+      return List.of("it named " + unsupported.get(0) + ", which the resume does not");
+    }
+    return Phrasing.problems(wanted, original);
+  }
+
+  private static List<String> skills(
+      final Resume resume, final JsonNode plan, final List<Tailored.Change> changes) {
+    final List<String> ordered = new ArrayList<>();
+    for (final JsonNode s : plan.path("skills")) {
+      final String wanted = s.asText("").strip();
+      resume.skills().stream()
+          .filter(have -> have.equalsIgnoreCase(wanted) && !ordered.contains(have))
+          .findFirst()
+          .ifPresent(ordered::add);
+    }
+    resume.skills().stream().filter(s -> !ordered.contains(s)).forEach(ordered::add);
+    if (!ordered.equals(resume.skills())) {
+      changes.add(
+          new Tailored.Change(
+              "Skills",
+              Tailored.Kind.MOVED,
+              String.join(", ", resume.skills()),
+              String.join(", ", ordered)));
+    }
+    return ordered;
+  }
+
+  private static String summary(
+      final Resume resume, final JsonNode plan, final List<String> notes) {
+    final String original = resume.summary();
+    final String wanted = tidy(JsonAnswer.text(plan, "summary"));
+    if (original.isBlank() || wanted.isEmpty() || wanted.equals(original)) {
+      return original;
+    }
+    final List<String> bad = refusals(wanted, original, resume.text());
+    if (bad.isEmpty()) {
+      return wanted;
+    }
+    notes.add("Kept the original summary: " + bad.get(0) + ".");
+    return original;
+  }
+
+  private static Resume.@Nullable Point find(final Resume.Role role, final String id) {
+    return role.points().stream().filter(p -> p.id().equals(id)).findFirst().orElse(null);
+  }
+
+  private static String joined(final Resume.Role role) {
+    return String.join("\n", role.points().stream().map(Resume.Point::text).toList());
+  }
+
+  private static String tidy(final String s) {
+    return SPACES.matcher(s).replaceAll(" ").strip();
+  }
+
+  private static String shorten(final String s) {
+    final int limit = 50;
+    return s.length() <= limit ? s : s.substring(0, limit).toLowerCase(Locale.ROOT) + "...";
+  }
+}

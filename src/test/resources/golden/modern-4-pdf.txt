@@ -1,0 +1,85 @@
+%% page 1
+%% font F1 Helvetica-Bold
+%% font F2 Helvetica
+/DeviceRGB cs
+0.12157 0.30588 0.47451 sc
+BT
+/F1 23 Tf
+48 720 Td
+(Jane Doe) Tj
+ET
+0.12157 0.30588 0.47451 sc
+BT
+/F1 11.2 Tf
+216 697.53003 Td
+(Summary) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 10 Tf
+216 684.83002 Td
+(Backend engineer with experience building payment systems.) Tj
+ET
+
+/DeviceRGB cs
+0.12157 0.30588 0.47451 sc
+BT
+/F1 10.5 Tf
+48 701.03003 Td
+(Contact) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+48 688.711 Td
+(Portland, OR) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+48 676.39203 Td
+(jane.doe@example.com) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+48 664.073 Td
+(555-0100) Tj
+ET
+0.12157 0.30588 0.47451 sc
+BT
+/F1 10.5 Tf
+48 643.10303 Td
+(Skills) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+48 630.784 Td
+(Java, Spring, PostgreSQL, Python,) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+48 618.46503 Td
+(Docker) Tj
+ET
+0.12157 0.30588 0.47451 sc
+BT
+/F1 10.5 Tf
+48 597.495 Td
+(Education) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+48 585.17603 Td
+(BS Computer Science, State) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+48 572.85699 Td
+(University, 2015) Tj
+ET
+
