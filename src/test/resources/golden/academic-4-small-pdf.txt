@@ -4,65 +4,55 @@
 /DeviceRGB cs
 0.13333 0.13333 0.13333 sc
 BT
-/F1 21.735 Tf
-48 721.32001 Td
+/F1 22.77 Tf
+48 720.23999 Td
 (Jane Doe) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F2 9.45 Tf
-48 709.31848 Td
+/F2 9.9 Tf
+48 706.974 Td
 (Portland, OR | jane.doe@example.com | 555-0100) Tj
-ET
-0.13333 0.13333 0.13333 sc
-BT
-/F1 10.584 Tf
-48 688.08435 Td
-(Summary) Tj
 ET
 /DeviceRGB CS
 0.13333 0.13333 0.13333 SC
 0.6 w
-48 685.24933 m
-564 685.24933 l
+48 701.52899 m
+564 701.52899 l
 S
+0.13333 0.13333 0.13333 sc
+BT
+/F1 10.89 Tf
+48 678.52142 Td
+(Summary) Tj
+ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-48 671.35785 Td
+/F2 9.9 Tf
+48 664.26538 Td
 (Backend engineer with experience building payment systems.) Tj
 ET
 0.13333 0.13333 0.13333 sc
 BT
-/F1 10.584 Tf
-48 651.06873 Td
+/F1 10.89 Tf
+48 640.26782 Td
 (Education) Tj
 ET
-0.13333 0.13333 0.13333 SC
-0.6 w
-48 648.2337 m
-564 648.2337 l
-S
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-48 634.34222 Td
+/F2 9.9 Tf
+48 626.01178 Td
 (BS Computer Science, State University, 2015) Tj
 ET
 0.13333 0.13333 0.13333 sc
 BT
-/F1 10.584 Tf
-48 614.05304 Td
+/F1 10.89 Tf
+48 602.01422 Td
 (Skills) Tj
 ET
-0.13333 0.13333 0.13333 SC
-0.6 w
-48 611.21808 m
-564 611.21808 l
-S
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-48 597.32654 Td
+/F2 9.9 Tf
+48 587.75818 Td
 (Java, Spring, PostgreSQL, Python, Docker) Tj
 ET

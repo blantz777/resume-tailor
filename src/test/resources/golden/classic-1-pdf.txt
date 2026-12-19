@@ -5,208 +5,213 @@
 /DeviceRGB cs
 0 0 0 sc
 BT
-/F1 24.15 Tf
-258.71429 718.79999 Td
+/F1 25.3 Tf
+256.46259 717.59998 Td
 (Jane Doe) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F2 10.5 Tf
-82.5705 705.46503 Td
+/F2 11 Tf
+71.931 702.85999 Td
 (contact-0@example.com | contact-1@example.com | contact-2@example.com | contact-3@example.com |) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F2 10.5 Tf
-82.5705 692.13 Td
+/F2 11 Tf
+71.931 688.12 Td
 (contact-4@example.com | contact-5@example.com | contact-6@example.com | contact-7@example.com |) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F2 10.5 Tf
-77.3205 678.79498 Td
+/F2 11 Tf
+66.431 673.38 Td
 (contact-8@example.com | contact-9@example.com | contact-10@example.com | contact-11@example.com |) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F2 10.5 Tf
-72.0705 665.46002 Td
+/F2 11 Tf
+60.931 658.64001 Td
 (contact-12@example.com | contact-13@example.com | contact-14@example.com | contact-15@example.com |) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F2 10.5 Tf
-72.0705 652.125 Td
+/F2 11 Tf
+60.931 643.90002 Td
 (contact-16@example.com | contact-17@example.com | contact-18@example.com | contact-19@example.com |) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F2 10.5 Tf
-72.0705 638.78998 Td
+/F2 11 Tf
+60.931 629.15997 Td
 (contact-20@example.com | contact-21@example.com | contact-22@example.com | contact-23@example.com |) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F2 10.5 Tf
-250.8645 625.45502 Td
+/F2 11 Tf
+248.239 614.41998 Td
 (contact-24@example.com) Tj
-ET
-0 0 0 sc
-BT
-/F1 11.76 Tf
-48 601.86151 Td
-(SUMMARY) Tj
 ET
 /DeviceRGB CS
 0 0 0 SC
 0.6 w
-48 598.71149 m
-564 598.71149 l
+48 608.37 m
+564 608.37 l
+S
+0 0 0 sc
+BT
+/F1 12.1 Tf
+48 582.80603 Td
+(SUMMARY) Tj
+ET
+0 0 0 SC
+0.6 w
+48 579.50598 m
+564 579.50598 l
 S
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-48 583.27649 Td
+/F2 11 Tf
+48 564.76599 Td
 (Backend engineer with experience building payment systems.) Tj
 ET
 0 0 0 sc
 BT
-/F1 11.76 Tf
-48 560.73297 Td
+/F1 12.1 Tf
+48 538.10199 Td
 (EXPERIENCE) Tj
 ET
 0 0 0 SC
 0.6 w
-48 557.58301 m
-564 557.58301 l
+48 534.802 m
+564 534.802 l
 S
 0.06667 0.06667 0.06667 sc
 BT
-/F1 10.5 Tf
-48 542.14801 Td
+/F1 11 Tf
+48 520.06201 Td
 (Senior Engineer) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-120.6285 542.14801 Td
+/F2 11 Tf
+124.087 520.06201 Td
 (, Acme Payments) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F3 10.5 Tf
-518.50348 542.14801 Td
+/F3 11 Tf
+516.33698 520.06201 Td
 (2019-2023) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-50 528.81299 Td
+/F2 11 Tf
+50 505.32199 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-60 528.81299 Td
+/F2 11 Tf
+60 505.32199 Td
 (Built a settlement service in Java and Spring that processed 2 million transactions a day.) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-50 515.47803 Td
+/F2 11 Tf
+50 490.582 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-60 515.47803 Td
+/F2 11 Tf
+60 490.582 Td
 (Led a team of 4 engineers through a migration to PostgreSQL.) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-50 502.14301 Td
+/F2 11 Tf
+50 475.84201 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-60 502.14301 Td
+/F2 11 Tf
+60 475.84201 Td
 (Wrote the on-call runbook.) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F1 10.5 Tf
-48 483.03299 Td
+/F1 11 Tf
+48 453.40201 Td
 (Engineer) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-88.8345 483.03299 Td
+/F2 11 Tf
+90.779 453.40201 Td
 (, Widget Co) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F3 10.5 Tf
-518.50348 483.03299 Td
+/F3 11 Tf
+516.33698 453.40201 Td
 (2015-2019) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-50 469.698 Td
+/F2 11 Tf
+50 438.66199 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-60 469.698 Td
+/F2 11 Tf
+60 438.66199 Td
 (Maintained the order API in Python.) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-50 456.36301 Td
+/F2 11 Tf
+50 423.922 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-60 456.36301 Td
+/F2 11 Tf
+60 423.922 Td
 (Reduced build times by 30% with caching.) Tj
 ET
 0 0 0 sc
 BT
-/F1 11.76 Tf
-48 432.24451 Td
+/F1 12.1 Tf
+48 391.758 Td
 (SKILLS) Tj
 ET
 0 0 0 SC
 0.6 w
-48 429.09451 m
-564 429.09451 l
+48 388.45801 m
+564 388.45801 l
 S
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-48 413.65948 Td
+/F2 11 Tf
+48 373.71799 Td
 (Java, Spring, PostgreSQL, Python, Docker) Tj
 ET
 0 0 0 sc
 BT
-/F1 11.76 Tf
-48 391.116 Td
+/F1 12.1 Tf
+48 347.05399 Td
 (EDUCATION) Tj
 ET
 0 0 0 SC
 0.6 w
-48 387.966 m
-564 387.966 l
+48 343.754 m
+564 343.754 l
 S
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-48 372.53101 Td
+/F2 11 Tf
+48 329.01401 Td
 (BS Computer Science, State University, 2015) Tj
 ET

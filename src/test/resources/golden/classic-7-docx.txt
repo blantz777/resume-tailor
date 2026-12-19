@@ -3,14 +3,14 @@
 <w:body>
 <w:p>
 <w:pPr>
-<w:spacing w:after="92"/>
+<w:spacing w:after="97"/>
 <w:jc w:val="center"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
-<w:sz w:val="46"/>
+<w:sz w:val="48"/>
 <w:color w:val="000000"/>
 </w:rPr>
 <w:t>Jane Doe</w:t>
@@ -18,7 +18,7 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="44"/>
 <w:jc w:val="center"/>
 </w:pPr>
 <w:r>
@@ -33,14 +33,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="47"/>
+<w:spacing w:after="49"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
-<w:sz w:val="24"/>
+<w:sz w:val="25"/>
 <w:color w:val="000000"/>
 </w:rPr>
 <w:t>EXPERIENCE</w:t>
@@ -48,7 +48,7 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="44"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
@@ -102,7 +102,7 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="44"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
@@ -143,7 +143,7 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="44"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
@@ -158,7 +158,7 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="44"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
@@ -186,14 +186,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="47"/>
+<w:spacing w:after="49"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
-<w:sz w:val="24"/>
+<w:sz w:val="25"/>
 <w:color w:val="000000"/>
 </w:rPr>
 <w:t>SKILLS</w:t>
@@ -201,7 +201,7 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="44"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
@@ -216,14 +216,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="47"/>
+<w:spacing w:after="49"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
-<w:sz w:val="24"/>
+<w:sz w:val="25"/>
 <w:color w:val="000000"/>
 </w:rPr>
 <w:t>EDUCATION</w:t>
@@ -231,7 +231,7 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="44"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
@@ -244,5 +244,9 @@
 <w:t>BS Computer Science, State University, 2015</w:t>
 </w:r>
 </w:p>
+<w:sectPr>
+<w:pgSz w:w="12240" w:h="15840"/>
+<w:pgMar w:top="960" w:bottom="960" w:left="960" w:right="960"/>
+</w:sectPr>
 </w:body>
 </w:document>

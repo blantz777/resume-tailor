@@ -5,123 +5,103 @@
 /DeviceRGB cs
 0.13333 0.13333 0.13333 sc
 BT
-/F1 24.15 Tf
-48 718.79999 Td
+/F1 25.3 Tf
+48 717.59998 Td
 (Jane Doe) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F2 10.5 Tf
-48 705.46503 Td
+/F2 11 Tf
+48 702.85999 Td
 (Portland, OR | jane.doe@example.com | 555-0100) Tj
-ET
-0.13333 0.13333 0.13333 sc
-BT
-/F1 11.76 Tf
-48 681.87152 Td
-(Summary) Tj
 ET
 /DeviceRGB CS
 0.13333 0.13333 0.13333 SC
 0.6 w
-48 678.7215 m
-564 678.7215 l
+48 696.81 m
+564 696.81 l
 S
+0.13333 0.13333 0.13333 sc
+BT
+/F1 12.1 Tf
+48 671.24597 Td
+(Summary) Tj
+ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-48 663.2865 Td
+/F2 11 Tf
+48 655.40601 Td
 (Backend engineer with experience building payment systems.) Tj
 ET
 0.13333 0.13333 0.13333 sc
 BT
-/F1 11.76 Tf
-48 640.74298 Td
+/F1 12.1 Tf
+48 628.742 Td
 (Education) Tj
 ET
-0.13333 0.13333 0.13333 SC
-0.6 w
-48 637.59302 m
-564 637.59302 l
-S
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-48 622.15802 Td
+/F2 11 Tf
+48 612.90198 Td
 (BS Computer Science, State University, 2015) Tj
 ET
 0.13333 0.13333 0.13333 sc
 BT
-/F1 11.76 Tf
-48 599.6145 Td
+/F1 12.1 Tf
+48 586.23798 Td
 (Experience) Tj
 ET
-0.13333 0.13333 0.13333 SC
-0.6 w
-48 596.46448 m
-564 596.46448 l
-S
 0.06667 0.06667 0.06667 sc
 BT
-/F1 10.5 Tf
-48 581.02948 Td
+/F1 11 Tf
+48 570.39801 Td
 (Principal Engineer and Architect of Large Distributed Systems) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-330.60751 581.02948 Td
+/F2 11 Tf
+344.065 570.39801 Td
 (, A Company With A Very Long Name Incorporated Worldwide Holdings) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F3 10.5 Tf
-48 567.69452 Td
+/F3 11 Tf
+48 555.65802 Td
 (January 2015 - December 2020 \(contract\)) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-50 554.3595 Td
+/F2 11 Tf
+50 540.91803 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-60 554.3595 Td
+/F2 11 Tf
+60 540.91803 Td
 (Built things.) Tj
 ET
 0.13333 0.13333 0.13333 sc
 BT
-/F1 11.76 Tf
-48 530.24103 Td
+/F1 12.1 Tf
+48 508.754 Td
 (Skills) Tj
 ET
-0.13333 0.13333 0.13333 SC
-0.6 w
-48 527.091 m
-564 527.091 l
-S
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-48 511.65601 Td
+/F2 11 Tf
+48 492.914 Td
 (Java, Spring, PostgreSQL, Python, Docker) Tj
 ET
 0.13333 0.13333 0.13333 sc
 BT
-/F1 11.76 Tf
-48 489.11249 Td
+/F1 12.1 Tf
+48 466.25 Td
 (Other) Tj
 ET
-0.13333 0.13333 0.13333 SC
-0.6 w
-48 485.96249 m
-564 485.96249 l
-S
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10.5 Tf
-48 470.5275 Td
+/F2 11 Tf
+48 450.41 Td
 (Languages: English) Tj
 ET

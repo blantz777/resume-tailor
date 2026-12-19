@@ -3,192 +3,195 @@
 %% font F2 Helvetica
 %% font F3 Helvetica-Oblique
 /DeviceRGB cs
+0.92941 0.94118 0.95686 sc
+0 0 207 792 re
+f
 0.12157 0.30588 0.47451 sc
 BT
-/F1 20.7 Tf
-48 722.40002 Td
+/F1 19.845 Tf
+216 722.26501 Td
 (Jane Doe) Tj
 ET
 0.12157 0.30588 0.47451 sc
 BT
-/F1 10.08 Tf
-216 702.177 Td
+/F1 10.395 Tf
+216 698.41321 Td
 (Summary) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9 Tf
-216 690.74701 Td
+/F2 9.45 Tf
+216 684.80518 Td
 (Backend engineer with experience building payment systems.) Tj
 ET
 0.12157 0.30588 0.47451 sc
 BT
-/F1 10.08 Tf
-216 671.42401 Td
+/F1 10.395 Tf
+216 661.89838 Td
 (Experience) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F1 9 Tf
-216 659.99402 Td
+/F1 9.45 Tf
+216 648.29041 Td
 (Senior Engineer) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9 Tf
-285.021 659.99402 Td
+/F2 9.45 Tf
+288.47205 648.29041 Td
 (, Acme Payments) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F3 9 Tf
-216 648.56403 Td
+/F3 9.45 Tf
+216 635.62738 Td
 (2019-2023) Tj
 ET
-0.06667 0.06667 0.06667 sc
+0.12157 0.30588 0.47451 sc
 BT
-/F2 9 Tf
-218 637.13397 Td
+/F2 9.45 Tf
+218 622.96442 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9 Tf
-228 637.13397 Td
-(Built a settlement service in Java and Spring that processed 2 million transactions a) Tj
+/F2 9.45 Tf
+228 622.96442 Td
+(Built a settlement service in Java and Spring that processed 2 million) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9 Tf
-228 625.70398 Td
-(day.) Tj
+/F2 9.45 Tf
+228 610.30139 Td
+(transactions a day.) Tj
 ET
-0.06667 0.06667 0.06667 sc
+0.12157 0.30588 0.47451 sc
 BT
-/F2 9 Tf
-218 614.27399 Td
+/F2 9.45 Tf
+218 597.63843 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9 Tf
-228 614.27399 Td
+/F2 9.45 Tf
+228 597.63843 Td
 (Led a team of 4 engineers through a migration to PostgreSQL.) Tj
 ET
-0.06667 0.06667 0.06667 sc
+0.12157 0.30588 0.47451 sc
 BT
-/F2 9 Tf
-218 602.84399 Td
+/F2 9.45 Tf
+218 584.9754 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9 Tf
-228 602.84399 Td
+/F2 9.45 Tf
+228 584.9754 Td
 (Wrote the on-call runbook.) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F1 9 Tf
-216 586.46399 Td
+/F1 9.45 Tf
+216 565.69739 Td
 (Engineer) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9 Tf
-254.511 586.46399 Td
+/F2 9.45 Tf
+256.43655 565.69739 Td
 (, Widget Co) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F3 9 Tf
-216 575.034 Td
+/F3 9.45 Tf
+216 553.03442 Td
 (2015-2019) Tj
 ET
-0.06667 0.06667 0.06667 sc
+0.12157 0.30588 0.47451 sc
 BT
-/F2 9 Tf
-218 563.604 Td
+/F2 9.45 Tf
+218 540.3714 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9 Tf
-228 563.604 Td
+/F2 9.45 Tf
+228 540.3714 Td
 (Maintained the order API in Python.) Tj
 ET
-0.06667 0.06667 0.06667 sc
+0.12157 0.30588 0.47451 sc
 BT
-/F2 9 Tf
-218 552.17401 Td
+/F2 9.45 Tf
+218 527.70837 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9 Tf
-228 552.17401 Td
+/F2 9.45 Tf
+228 527.70837 Td
 (Reduced build times by 30% with caching.) Tj
 ET
 
 /DeviceRGB cs
 0.12157 0.30588 0.47451 sc
 BT
-/F1 9.45 Tf
-48 705.32703 Td
+/F1 9.9225 Tf
+48 730.07068 Td
 (Contact) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 8.55 Tf
-48 694.23993 Td
+/F2 8.9775 Tf
+48 717.7876 Td
 (Portland, OR) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 8.55 Tf
-48 683.15277 Td
+/F2 8.9775 Tf
+48 705.50446 Td
 (jane.doe@example.com) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 8.55 Tf
-48 672.06567 Td
+/F2 8.9775 Tf
+48 693.22137 Td
 (555-0100) Tj
 ET
 0.12157 0.30588 0.47451 sc
 BT
-/F1 9.45 Tf
-48 653.19269 Td
+/F1 9.9225 Tf
+48 670.78705 Td
 (Skills) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 8.55 Tf
-48 642.10559 Td
+/F2 8.9775 Tf
+48 658.50397 Td
 (Java, Spring, PostgreSQL, Python,) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 8.55 Tf
-48 631.01849 Td
+/F2 8.9775 Tf
+48 646.22083 Td
 (Docker) Tj
 ET
 0.12157 0.30588 0.47451 sc
 BT
-/F1 9.45 Tf
-48 612.14551 Td
+/F1 9.9225 Tf
+48 623.78656 Td
 (Education) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 8.55 Tf
-48 601.05841 Td
+/F2 8.9775 Tf
+48 611.50342 Td
 (BS Computer Science, State) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 8.55 Tf
-48 589.97131 Td
+/F2 8.9775 Tf
+48 599.22034 Td
 (University, 2015) Tj
 ET
 

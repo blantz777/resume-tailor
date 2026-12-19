@@ -67,7 +67,7 @@ public record Style(
               false,
               false,
               true,
-              10.5),
+              11),
           new Style(
               "modern",
               "Modern",
@@ -81,7 +81,7 @@ public record Style(
               false,
               false,
               false,
-              10),
+              10.5),
           new Style(
               "academic",
               "Academic",
@@ -89,13 +89,13 @@ public record Style(
               true,
               0x222222,
               false,
-              true,
               false,
               false,
               false,
+              false,
               true,
               true,
-              10.5),
+              11),
           new Style(
               "bold",
               "Bold",
@@ -103,13 +103,13 @@ public record Style(
               false,
               0x7A1F3D,
               false,
-              false,
+              true,
               true,
               false,
               true,
               false,
               true,
-              10));
+              10.5));
 
   /** The style with an id. */
   public static Optional<Style> find(final String id) {

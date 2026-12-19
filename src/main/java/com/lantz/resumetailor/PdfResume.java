@@ -32,7 +32,8 @@ final class PdfResume {
   private static final int TEXT = 0x111111;
   private static final int MUTED = 0x555555;
   private static final int WHITE = 0xFFFFFF;
-  private static final double BAND = 74;
+  private static final double BAND = 92;
+  private static final int BAND_MUTED = 0xF3E3E9;
 
   private final Resume resume;
   private final Style style;
@@ -47,7 +48,7 @@ final class PdfResume {
     this.w = w;
     this.fonts = style.serif() ? PdfWriter.SERIF : PdfWriter.SANS;
     this.size = style.size() * scale;
-    this.leading = size * 1.27;
+    this.leading = size * 1.34;
   }
 
   /**
@@ -70,8 +71,8 @@ final class PdfResume {
   }
 
   private void draw() throws IOException {
-    header();
     final double sideTop = w.top();
+    header();
     final Block summary = new Block("Summary", List.of(resume.summary()));
     final Block contact = new Block("Contact", resume.contact());
     final Block skills = new Block("Skills", List.of(String.join(", ", resume.skills())));
@@ -121,27 +122,57 @@ final class PdfResume {
     final String name = resume.name();
     if (style.band()) {
       w.fill(0, 0, w.width(), BAND, style.accent());
-      w.moveTo(22);
-      w.write(name, fonts.bold(), size * 2.3, MARGIN, WHITE, size * 2.3);
-      w.moveTo(BAND + 6);
-    } else {
+      w.moveTo(20);
+      w.write(name, fonts.bold(), size * 2.3, MARGIN, WHITE, size * 2.4);
+      contact(BAND_MUTED, MARGIN);
+      w.moveTo(BAND + size * 0.4);
+      return;
+    }
+    if (style.sidebar()) {
+      w.fill(0, 0, MARGIN + SIDE + GAP / 2, w.height(), tint(style.accent()));
+      w.write(name, fonts.bold(), size * 2.1, mainX(), style.accent(), size * 2.3);
+      w.gap(size * 0.3);
+      return;
+    }
+    w.write(
+        name,
+        fonts.bold(),
+        size * 2.3,
+        centeredX(name, fonts.bold(), size * 2.3),
+        style.accent(),
+        size * 2.4);
+    contact(MUTED, -1);
+    w.gap(size * 0.55);
+    w.line(MARGIN, w.width() - MARGIN, style.accent());
+    w.gap(size * 0.1);
+  }
+
+  /** The contact lines under the name, at x, or centred or left as the style says if x is -1. */
+  private void contact(final int rgb, final double x) throws IOException {
+    if (resume.contact().isEmpty()) {
+      return;
+    }
+    final String joined = String.join("  |  ", resume.contact());
+    for (final String line :
+        PdfWriter.wrap(joined, fonts.regular(), size, w.width() - 2 * MARGIN)) {
       w.write(
-          name,
-          fonts.bold(),
-          size * 2.3,
-          centeredX(name, fonts.bold(), size * 2.3),
-          style.accent(),
-          size * 2.4);
+          line,
+          fonts.regular(),
+          size,
+          x < 0 ? centeredX(line, fonts.regular(), size) : x,
+          rgb,
+          leading);
     }
-    if (!style.sidebar() && !resume.contact().isEmpty()) {
-      final String joined = String.join("  |  ", resume.contact());
-      for (final String line :
-          PdfWriter.wrap(joined, fonts.regular(), size, w.width() - 2 * MARGIN)) {
-        w.write(
-            line, fonts.regular(), size, centeredX(line, fonts.regular(), size), MUTED, leading);
-      }
+  }
+
+  /** The colour mixed 92% into white: the Modern style's side panel. */
+  private static int tint(final int rgb) {
+    int out = 0;
+    for (int shift = 16; shift >= 0; shift -= 8) {
+      final int c = (rgb >> shift) & 0xFF;
+      out |= (c + (255 - c) * 92 / 100) << shift;
     }
-    w.gap(size * 0.5);
+    return out;
   }
 
   private double centeredX(final String text, final PDFont font, final double fontSize) {
@@ -187,7 +218,7 @@ final class PdfResume {
     for (final Resume.Point point : role.points()) {
       bullet(point.text());
     }
-    w.gap(size * 0.55);
+    w.gap(size * 0.7);
   }
 
   private void bullet(final String text) throws IOException {
@@ -197,7 +228,7 @@ final class PdfResume {
       w.need(leading);
       final double x = mainX();
       if (first) {
-        w.write("•", fonts.regular(), size, x + 2, TEXT, leading);
+        w.write("•", fonts.regular(), size, x + 2, bulletColour(), leading);
         w.gap(-leading);
         first = false;
       }
@@ -205,15 +236,20 @@ final class PdfResume {
     }
   }
 
+  private int bulletColour() {
+    return style.band() || style.sidebar() ? style.accent() : TEXT;
+  }
+
   private void heading(final String title) throws IOException {
     w.need(leading * 3);
-    w.gap(size * 0.35);
+    w.gap(size * 0.75);
     final String shown = style.upperHeadings() ? title.toUpperCase(Locale.ROOT) : title;
-    w.write(shown, fonts.bold(), size * 1.12, mainX(), style.accent(), leading * 1.1);
+    w.write(shown, fonts.bold(), size * 1.1, mainX(), style.accent(), leading * 1.1);
     if (style.rule()) {
       w.gap(size * 0.3);
       w.line(mainX(), mainX() + mainWidth(), style.accent());
-      w.gap(size * 0.2);
+    } else {
+      w.gap(size * 0.1);
     }
   }
 
@@ -228,7 +264,7 @@ final class PdfResume {
         w.write(line, fonts.regular(), size, mainX(), TEXT, leading);
       }
     }
-    w.gap(size * 0.4);
+    w.gap(size * 0.2);
   }
 
   private void sideBlock(final Block b) throws IOException {
@@ -241,7 +277,7 @@ final class PdfResume {
         w.write(line, fonts.regular(), size * 0.95, MARGIN, TEXT, leading * 0.97);
       }
     }
-    w.gap(size * 0.7);
+    w.gap(size * 0.9);
   }
 
   /** A titled group of lines. */

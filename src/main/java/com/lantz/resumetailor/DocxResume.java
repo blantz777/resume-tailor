@@ -17,12 +17,16 @@ package com.lantz.resumetailor;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.math.BigInteger;
 import java.util.List;
 import java.util.Locale;
 import org.apache.poi.xwpf.usermodel.ParagraphAlignment;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
 import org.apache.poi.xwpf.usermodel.XWPFRun;
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTPageMar;
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTPageSz;
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTSectPr;
 
 /**
  * Writes a resume as a Word file the person can edit. One column in every style (a table would not
@@ -31,6 +35,7 @@ import org.apache.poi.xwpf.usermodel.XWPFRun;
 final class DocxResume {
 
   private static final int TWIPS_PER_POINT = 20;
+  private static final long MARGIN_TWIPS = 960;
 
   private DocxResume() {}
 
@@ -43,12 +48,27 @@ final class DocxResume {
    * @throws IOException if writing fails
    */
   static byte[] write(final Resume resume, final Style style) throws IOException {
+    return write(resume, style, 1.0);
+  }
+
+  /**
+   * Writes a resume at a type scale, with the margins of the PDF, so the pages the PDF fitted in
+   * are the pages Word makes.
+   *
+   * @param resume what to write
+   * @param style its font, colour and heading habits
+   * @param scale the type scale the PDF fitted at (1 for full size)
+   * @return the .docx file's bytes
+   * @throws IOException if writing fails
+   */
+  static byte[] write(final Resume resume, final Style style, final double scale)
+      throws IOException {
     try (XWPFDocument doc = new XWPFDocument();
         ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-      final Writer w = new Writer(doc, style);
-      w.line(resume.name(), true, style.size() * 2.2, color(style), style.centered());
-      w.line(
-          String.join("  |  ", resume.contact()), false, style.size(), "555555", style.centered());
+      final Writer w = new Writer(doc, style, scale);
+      margins(doc);
+      w.line(resume.name(), true, w.base() * 2.2, color(style), style.centered());
+      w.line(String.join("  |  ", resume.contact()), false, w.base(), "555555", style.centered());
       w.paragraphs("Summary", List.of(resume.summary()));
       if (style.educationFirst()) {
         w.paragraphs("Education", resume.education());
@@ -75,15 +95,29 @@ final class DocxResume {
       throws IOException {
     try (XWPFDocument doc = new XWPFDocument();
         ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-      final Writer w = new Writer(doc, style);
-      w.line(name, true, style.size() * 1.6, color(style), false);
-      w.line(String.join("  |  ", contact), false, style.size(), "555555", false);
+      final Writer w = new Writer(doc, style, 1.0);
+      margins(doc);
+      w.line(name, true, w.base() * 1.6, color(style), false);
+      w.line(String.join("  |  ", contact), false, w.base(), "555555", false);
       for (final String paragraph : body.split("\\n\\s*\\n")) {
-        w.line(paragraph.strip(), false, style.size() + 1, "111111", false);
+        w.line(paragraph.strip(), false, w.base() + 1, "111111", false);
       }
       doc.write(out);
       return out.toByteArray();
     }
+  }
+
+  /** Letter paper with 0.67 inch margins, as the PDF has (Word's own are an inch). */
+  private static void margins(final XWPFDocument doc) {
+    final CTSectPr sect = doc.getDocument().getBody().addNewSectPr();
+    final CTPageSz size = sect.addNewPgSz();
+    size.setW(BigInteger.valueOf(12240));
+    size.setH(BigInteger.valueOf(15840));
+    final CTPageMar mar = sect.addNewPgMar();
+    mar.setTop(BigInteger.valueOf(MARGIN_TWIPS));
+    mar.setBottom(BigInteger.valueOf(MARGIN_TWIPS));
+    mar.setLeft(BigInteger.valueOf(MARGIN_TWIPS));
+    mar.setRight(BigInteger.valueOf(MARGIN_TWIPS));
   }
 
   private static String color(final Style style) {
@@ -94,10 +128,17 @@ final class DocxResume {
   private static final class Writer {
     private final XWPFDocument doc;
     private final Style style;
+    private final double scale;
 
-    Writer(final XWPFDocument doc, final Style style) {
+    Writer(final XWPFDocument doc, final Style style, final double scale) {
       this.doc = doc;
       this.style = style;
+      this.scale = scale;
+    }
+
+    /** The body text size at the scale. */
+    double base() {
+      return style.size() * scale;
     }
 
     void line(
@@ -116,7 +157,7 @@ final class DocxResume {
       run.setText(text);
       run.setBold(bold);
       run.setFontFamily(style.serif() ? "Times New Roman" : "Arial");
-      run.setFontSize((int) Math.round(size));
+      run.setFontSize(size);
       run.setColor(rgb);
     }
 
@@ -124,7 +165,7 @@ final class DocxResume {
       line(
           style.upperHeadings() ? title.toUpperCase(Locale.ROOT) : title,
           true,
-          style.size() * 1.12,
+          base() * 1.12,
           color(style),
           false);
     }
@@ -134,7 +175,7 @@ final class DocxResume {
         return;
       }
       heading(title);
-      lines.forEach(l -> line(l, false, style.size(), "111111", false));
+      lines.forEach(l -> line(l, false, base(), "111111", false));
     }
 
     void role(final Resume.Role role) {
@@ -142,7 +183,7 @@ final class DocxResume {
           role.title()
               + (role.employer().isBlank() ? "" : ", " + role.employer())
               + (role.dates().isBlank() ? "" : "  (" + role.dates() + ")");
-      line(head, true, style.size(), "111111", false);
+      line(head, true, base(), "111111", false);
       for (final Resume.Point point : role.points()) {
         final XWPFParagraph p = doc.createParagraph();
         p.setIndentationLeft(360);
@@ -151,7 +192,7 @@ final class DocxResume {
         final XWPFRun run = p.createRun();
         run.setText("•\t" + point.text());
         run.setFontFamily(style.serif() ? "Times New Roman" : "Arial");
-        run.setFontSize((int) Math.round(style.size()));
+        run.setFontSize(base());
       }
     }
   }

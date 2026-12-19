@@ -5,172 +5,157 @@
 /DeviceRGB cs
 0.13333 0.13333 0.13333 sc
 BT
-/F1 21.735 Tf
-48 721.32001 Td
+/F1 22.77 Tf
+48 720.23999 Td
 (Jane Doe) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F2 9.45 Tf
-48 709.31848 Td
+/F2 9.9 Tf
+48 706.974 Td
 (Portland, OR | jane.doe@example.com | 555-0100) Tj
-ET
-0.13333 0.13333 0.13333 sc
-BT
-/F1 10.584 Tf
-48 688.08435 Td
-(Summary) Tj
 ET
 /DeviceRGB CS
 0.13333 0.13333 0.13333 SC
 0.6 w
-48 685.24933 m
-564 685.24933 l
+48 701.52899 m
+564 701.52899 l
 S
+0.13333 0.13333 0.13333 sc
+BT
+/F1 10.89 Tf
+48 678.52142 Td
+(Summary) Tj
+ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-48 671.35785 Td
+/F2 9.9 Tf
+48 664.26538 Td
 (Backend engineer with experience building payment systems.) Tj
 ET
 0.13333 0.13333 0.13333 sc
 BT
-/F1 10.584 Tf
-48 651.06873 Td
+/F1 10.89 Tf
+48 640.26782 Td
 (Education) Tj
 ET
-0.13333 0.13333 0.13333 SC
-0.6 w
-48 648.2337 m
-564 648.2337 l
-S
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-48 634.34222 Td
+/F2 9.9 Tf
+48 626.01178 Td
 (BS Computer Science, State University, 2015) Tj
 ET
 0.13333 0.13333 0.13333 sc
 BT
-/F1 10.584 Tf
-48 614.05304 Td
+/F1 10.89 Tf
+48 602.01422 Td
 (Experience) Tj
 ET
-0.13333 0.13333 0.13333 SC
-0.6 w
-48 611.21808 m
-564 611.21808 l
-S
 0.06667 0.06667 0.06667 sc
 BT
-/F1 9.45 Tf
-48 597.32654 Td
+/F1 9.9 Tf
+48 587.75818 Td
 (Senior Engineer) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-113.36565 597.32654 Td
+/F2 9.9 Tf
+116.4783 587.75818 Td
 (, Acme Payments) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F3 9.45 Tf
-523.05316 597.32654 Td
+/F3 9.9 Tf
+521.10327 587.75818 Td
 (2019-2023) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-50 585.32507 Td
+/F2 9.9 Tf
+50 574.49219 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-60 585.32507 Td
+/F2 9.9 Tf
+60 574.49219 Td
 (Built a settlement service in Java and Spring that processed 2 million transactions a day.) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-50 573.32355 Td
+/F2 9.9 Tf
+50 561.2262 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-60 573.32355 Td
+/F2 9.9 Tf
+60 561.2262 Td
 (Led a team of 4 engineers through a migration to PostgreSQL.) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-50 561.32202 Td
+/F2 9.9 Tf
+50 547.96021 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-60 561.32202 Td
+/F2 9.9 Tf
+60 547.96021 Td
 (Wrote the on-call runbook.) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F1 9.45 Tf
-48 544.12305 Td
+/F1 9.9 Tf
+48 527.76422 Td
 (Engineer) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-84.75105 544.12305 Td
+/F2 9.9 Tf
+86.5011 527.76422 Td
 (, Widget Co) Tj
 ET
 0.33333 0.33333 0.33333 sc
 BT
-/F3 9.45 Tf
-523.05316 544.12305 Td
+/F3 9.9 Tf
+521.10327 527.76422 Td
 (2015-2019) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-50 532.12152 Td
+/F2 9.9 Tf
+50 514.49823 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-60 532.12152 Td
+/F2 9.9 Tf
+60 514.49823 Td
 (Maintained the order API in Python.) Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-50 520.12006 Td
+/F2 9.9 Tf
+50 501.23221 Td
 <95> Tj
 ET
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-60 520.12006 Td
+/F2 9.9 Tf
+60 501.23221 Td
 (Reduced build times by 30% with caching.) Tj
 ET
 0.13333 0.13333 0.13333 sc
 BT
-/F1 10.584 Tf
-48 498.41339 Td
+/F1 10.89 Tf
+48 472.28461 Td
 (Skills) Tj
 ET
-0.13333 0.13333 0.13333 SC
-0.6 w
-48 495.5784 m
-564 495.5784 l
-S
 0.06667 0.06667 0.06667 sc
 BT
-/F2 9.45 Tf
-48 481.68689 Td
+/F2 9.9 Tf
+48 458.02859 Td
 (Java, Spring, PostgreSQL, Python, Docker) Tj
 ET

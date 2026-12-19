@@ -3,53 +3,69 @@
 %% font F2 Helvetica
 /DeviceRGB cs
 0.47843 0.12157 0.23922 sc
-0 718 612 74 re
+0 700 612 92 re
 f
 1 1 1 sc
 BT
-/F1 23 Tf
-48 747 Td
+/F1 24.15 Tf
+48 746.79999 Td
 (Jane Doe) Tj
 ET
-0.33333 0.33333 0.33333 sc
+0.95294 0.8902 0.91373 sc
 BT
-/F2 10 Tf
-48 699.29999 Td
+/F2 10.5 Tf
+48 732.72998 Td
 (Portland, OR | jane.doe@example.com | 555-0100) Tj
 ET
 0.47843 0.12157 0.23922 sc
 BT
-/F1 11.2 Tf
-48 676.83002 Td
+/F1 11.55 Tf
+48 672.448 Td
 (SUMMARY) Tj
 ET
+/DeviceRGB CS
+0.47843 0.12157 0.23922 SC
+0.6 w
+48 669.29797 m
+564 669.29797 l
+S
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10 Tf
-48 664.13 Td
+/F2 10.5 Tf
+48 655.22803 Td
 (Backend engineer with experience building payment systems.) Tj
 ET
 0.47843 0.12157 0.23922 sc
 BT
-/F1 11.2 Tf
-48 642.65997 Td
+/F1 11.55 Tf
+48 629.776 Td
 (SKILLS) Tj
 ET
+0.47843 0.12157 0.23922 SC
+0.6 w
+48 626.62598 m
+564 626.62598 l
+S
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10 Tf
-48 629.96002 Td
+/F2 10.5 Tf
+48 612.55603 Td
 (Java, Spring, PostgreSQL, Python, Docker) Tj
 ET
 0.47843 0.12157 0.23922 sc
 BT
-/F1 11.2 Tf
-48 608.48999 Td
+/F1 11.55 Tf
+48 587.104 Td
 (EDUCATION) Tj
 ET
+0.47843 0.12157 0.23922 SC
+0.6 w
+48 583.95398 m
+564 583.95398 l
+S
 0.06667 0.06667 0.06667 sc
 BT
-/F2 10 Tf
-48 595.78998 Td
+/F2 10.5 Tf
+48 569.88397 Td
 (BS Computer Science, State University, 2015) Tj
 ET

@@ -176,6 +176,29 @@ class RenderTest {
   }
 
   @Test
+  void aWordDocumentKeepsThePdfsMarginsAndTypeScaleSoItFitsTheSamePages() throws Exception {
+    final Resume resume = Fixtures.tailored().resume();
+    final Style style = Style.ALL.get(0);
+    final String full = documentXml(DocxResume.write(resume, style, 1.0));
+    final String small = documentXml(DocxResume.write(resume, style, 0.9));
+    assertThat(full).contains("w:pgSz", "w:w=\"12240\"", "w:left=\"960\"", "w:top=\"960\"");
+    assertThat(full).contains("w:sz w:val=\"48\"");
+    assertThat(small).contains("w:sz w:val=\"44\"").doesNotContain("w:sz w:val=\"48\"");
+  }
+
+  private static String documentXml(final byte[] docx) throws Exception {
+    try (java.util.zip.ZipInputStream zip =
+        new java.util.zip.ZipInputStream(new java.io.ByteArrayInputStream(docx))) {
+      for (var e = zip.getNextEntry(); e != null; e = zip.getNextEntry()) {
+        if ("word/document.xml".equals(e.getName())) {
+          return new String(zip.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        }
+      }
+    }
+    throw new IllegalStateException("no document.xml");
+  }
+
+  @Test
   void aWordLetterAndAPdfLetterHoldTheText() throws Exception {
     final Resume resume = Fixtures.resume();
     final String body = Fixtures.LETTER;

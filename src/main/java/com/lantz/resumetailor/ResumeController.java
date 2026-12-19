@@ -134,7 +134,10 @@ public class ResumeController {
     return done(
         id,
         style,
-        (t, s) -> DocxResume.write(PageFit.fit(t, s, clamp(pages)).tailored().resume(), s),
+        (t, s) -> {
+          final PageFit.Fitted fitted = PageFit.fit(t, s, clamp(pages));
+          return DocxResume.write(fitted.tailored().resume(), s, fitted.scale());
+        },
         DOCX,
         "resume.docx");
   }
