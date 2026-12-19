@@ -43,6 +43,10 @@ public class LetterWriter {
   private static final Pattern PLACEHOLDER =
       Pattern.compile("(?i)[\\[<{(]\\s*(?:your|my|full)?\\s*(?:full\\s+)?name\\s*[\\]>})]");
 
+  private static final Pattern SENTENCE = Pattern.compile("(?<=[.!?])\\s+");
+
+  private static final int MIN_WORDS = 30;
+
   private final Model model;
 
   /**
@@ -73,24 +77,55 @@ public class LetterWriter {
     final String source = resume.text() + "\n" + job;
     String request = material;
     List<String> problems = List.of();
-    for (int attempt = 0; attempt < 2; attempt++) {
+    String last = "";
+    for (int attempt = 0; attempt < 3; attempt++) {
       try {
         final String letter = named(model.ask(SYSTEM, request).strip(), resume.name());
         problems = problems(letter, source, resume.name());
         if (problems.isEmpty() && !letter.isEmpty()) {
           return new Written(Optional.of(letter), Optional.empty());
         }
-        request = material + "\n\nYour last letter was refused: " + String.join("; ", problems);
+        last = letter;
+        request =
+            material
+                + "\n\nYour last letter was refused: "
+                + String.join("; ", problems)
+                + ". Write it again without them: use no number, tool, product or name that is not"
+                + " written in the resume or the posting above.";
       } catch (Model.ModelFailed e) {
         return new Written(Optional.empty(), Optional.of("The letter could not be written."));
       }
     }
+    final String trimmed = withoutUnsupported(last, source, resume.name());
+    if (Phrasing.words(trimmed) >= MIN_WORDS
+        && problems(trimmed, source, resume.name()).isEmpty()) {
+      return new Written(Optional.of(trimmed), Optional.empty());
+    }
     return new Written(
         Optional.empty(),
         Optional.of(
-            "No letter: the model's wording was refused twice ("
+            "No letter: the model's wording was refused three times ("
                 + String.join("; ", problems)
                 + ")."));
+  }
+
+  /** Drops each sentence that claims something the resume and posting do not say. */
+  static String withoutUnsupported(final String letter, final String source, final String name) {
+    final StringBuilder out = new StringBuilder();
+    for (final String line : letter.split("\n", -1)) {
+      if (FRAME.matcher(line.strip()).matches() || line.strip().equals(name)) {
+        out.append(line).append('\n');
+        continue;
+      }
+      final StringBuilder kept = new StringBuilder();
+      for (final String sentence : SENTENCE.split(line)) {
+        if (Facts.unsupported(sentence, source).isEmpty()) {
+          kept.append(kept.length() == 0 ? "" : " ").append(sentence);
+        }
+      }
+      out.append(kept).append('\n');
+    }
+    return out.toString().strip();
   }
 
   /** A placeholder such as "[Your Name]" is the person's name: the model was told it. */

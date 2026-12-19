@@ -31,7 +31,7 @@ class LetterWriterTest {
   }
 
   @Test
-  void aLetterThatInventsIsSentBackOnceAndThenLeftOut() {
+  void aLetterThatInventsIsSentBackTwiceAndThenLeftOut() {
     final AtomicInteger asked = new AtomicInteger();
     final Model inventing =
         (system, user) -> {
@@ -44,7 +44,7 @@ class LetterWriterTest {
     assertThat(w.letter()).isEmpty();
     assertThat(w.note())
         .hasValueSatisfying(n -> assertThat(n).contains("400", "globex", "passionate"));
-    assertThat(asked).hasValue(2);
+    assertThat(asked).hasValue(3);
   }
 
   @Test
@@ -65,6 +65,28 @@ class LetterWriterTest {
     }
     assertThat(LetterWriter.named("The name of the role", "Jane Doe"))
         .isEqualTo("The name of the role");
+  }
+
+  @Test
+  void aLetterThatInventsInOneSentenceLosesOnlyThatSentence() {
+    final String padded =
+        Fixtures.LETTER.replace(
+            "\n\nSincerely,", " I also ran 100 ECS/EKS clusters at Globex.\n\nSincerely,");
+    final AtomicInteger asked = new AtomicInteger();
+    final Model model =
+        (system, user) -> {
+          asked.incrementAndGet();
+          return padded;
+        };
+    final LetterWriter.Written w = new LetterWriter(model).write(Fixtures.resume(), Fixtures.JOB);
+    assertThat(asked).hasValue(3);
+    assertThat(w.letter())
+        .hasValueSatisfying(
+            l ->
+                assertThat(l)
+                    .startsWith("Dear Hiring Manager,")
+                    .endsWith("Jane Doe")
+                    .doesNotContain("ECS", "Globex"));
   }
 
   @Test
