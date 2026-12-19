@@ -40,6 +40,9 @@ public class LetterWriter {
   private static final Pattern FRAME =
       Pattern.compile("(?im)^(dear\\b.*|sincerely,?|regards,?|best,?|yours.*|thank you.*)$");
 
+  private static final Pattern PLACEHOLDER =
+      Pattern.compile("(?i)[\\[<{(]\\s*(?:your|my|full)?\\s*(?:full\\s+)?name\\s*[\\]>})]");
+
   private final Model model;
 
   /**
@@ -60,13 +63,19 @@ public class LetterWriter {
    * @return the letter, or a note saying why not
    */
   public Written write(final Resume resume, final String job) {
-    final String material = "Resume:\n" + resume.text() + "\n\nJob posting:\n" + job;
+    final String material =
+        "The person's name is "
+            + resume.name()
+            + ". Sign with it; write no placeholders in square brackets.\n\nResume:\n"
+            + resume.text()
+            + "\n\nJob posting:\n"
+            + job;
     final String source = resume.text() + "\n" + job;
     String request = material;
     List<String> problems = List.of();
     for (int attempt = 0; attempt < 2; attempt++) {
       try {
-        final String letter = model.ask(SYSTEM, request).strip();
+        final String letter = named(model.ask(SYSTEM, request).strip(), resume.name());
         problems = problems(letter, source, resume.name());
         if (problems.isEmpty() && !letter.isEmpty()) {
           return new Written(Optional.of(letter), Optional.empty());
@@ -82,6 +91,11 @@ public class LetterWriter {
             "No letter: the model's wording was refused twice ("
                 + String.join("; ", problems)
                 + ")."));
+  }
+
+  /** A placeholder such as "[Your Name]" is the person's name: the model was told it. */
+  static String named(final String letter, final String name) {
+    return PLACEHOLDER.matcher(letter).replaceAll(java.util.regex.Matcher.quoteReplacement(name));
   }
 
   static List<String> problems(final String letter, final String source, final String name) {

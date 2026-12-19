@@ -48,6 +48,26 @@ class LetterWriterTest {
   }
 
   @Test
+  void aPlaceholderForTheNameIsTheNameAndTheModelIsToldIt() {
+    final java.util.List<String> asked = new java.util.ArrayList<>();
+    final Model model =
+        (system, user) -> {
+          asked.add(user);
+          return Fixtures.LETTER.replace("Jane Doe", "[Your Name]");
+        };
+    final LetterWriter.Written w = new LetterWriter(model).write(Fixtures.resume(), Fixtures.JOB);
+    assertThat(w.letter()).hasValueSatisfying(l -> assertThat(l).endsWith("Jane Doe"));
+    assertThat(asked).hasSize(1);
+    assertThat(asked.get(0)).startsWith("The person's name is Jane Doe.");
+    for (final String p : new String[] {"[Name]", "(your name)", "<Full Name>", "{ My Name }"}) {
+      assertThat(LetterWriter.named("Sincerely,\n" + p, "Jane Doe"))
+          .isEqualTo("Sincerely,\nJane Doe");
+    }
+    assertThat(LetterWriter.named("The name of the role", "Jane Doe"))
+        .isEqualTo("The name of the role");
+  }
+
+  @Test
   void theSecondTryIsTakenWhenItIsClean() {
     final AtomicInteger asked = new AtomicInteger();
     final Model model =
