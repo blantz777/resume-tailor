@@ -39,7 +39,7 @@ dependencies {
 
 appConventions {
     coverageExcludes = ['**/ResumeTailorApplication.class']
-    containerJvmFlags = ['-Xmx512m', '-XX:+ExitOnOutOfMemoryError']
+    containerJvmFlags = ['-Xmx384m', '-XX:+ExitOnOutOfMemoryError']
 }
 
 bootJar { enabled = true }
