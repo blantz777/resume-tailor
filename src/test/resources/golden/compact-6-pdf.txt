@@ -1,0 +1,1236 @@
+%% page 1
+%% font F1 Helvetica-Bold
+%% font F2 Helvetica
+%% font F3 Helvetica-Oblique
+/DeviceRGB cs
+0.05882 0.46275 0.43137 sc
+BT
+/F1 21.85 Tf
+48 721.20001 Td
+(Jane Doe) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F2 9.5 Tf
+48 708.46997 Td
+(Portland, OR | jane.doe@example.com | 555-0100) Tj
+ET
+/DeviceRGB CS
+0.05882 0.46275 0.43137 SC
+0.6 w
+48 703.245 m
+564 703.245 l
+S
+0.05882 0.46275 0.43137 sc
+BT
+/F1 10.45 Tf
+48 681.16699 Td
+(Summary) Tj
+ET
+0.05882 0.46275 0.43137 SC
+0.6 w
+48 678.31702 m
+564 678.31702 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+48 665.58698 Td
+(Backend engineer with experience building payment systems.) Tj
+ET
+0.05882 0.46275 0.43137 sc
+BT
+/F1 10.45 Tf
+48 642.55902 Td
+(Experience) Tj
+ET
+0.05882 0.46275 0.43137 SC
+0.6 w
+48 639.70898 m
+564 639.70898 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+48 626.979 Td
+(Title 1) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+75.455 626.979 Td
+(, Employer 1) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9.5 Tf
+542.87201 626.979 Td
+(2011) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 614.24902 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 614.24902 Td
+(Point 1 of job 1 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 601.51898 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 588.789 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 588.789 Td
+(Point 2 of job 1 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 576.05902 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 563.32898 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 563.32898 Td
+(Point 3 of job 1 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 550.599 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 537.86902 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 537.86902 Td
+(Point 4 of job 1 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 525.13898 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 512.409 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 512.409 Td
+(Point 5 of job 1 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 499.67899 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 486.94901 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 486.94901 Td
+(Point 6 of job 1 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 474.21899 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+48 454.83899 Td
+(Title 2) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+75.455 454.83899 Td
+(, Employer 2) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9.5 Tf
+542.87201 454.83899 Td
+(2012) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 442.10901 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 442.10901 Td
+(Point 1 of job 2 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 429.379 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 416.64899 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 416.64899 Td
+(Point 2 of job 2 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 403.91901 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 391.189 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 391.189 Td
+(Point 3 of job 2 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 378.45901 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 365.729 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 365.729 Td
+(Point 4 of job 2 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 352.99899 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 340.26901 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 340.26901 Td
+(Point 5 of job 2 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 327.539 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 314.80899 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 314.80899 Td
+(Point 6 of job 2 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 302.07901 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+48 282.69901 Td
+(Title 3) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+75.455 282.69901 Td
+(, Employer 3) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9.5 Tf
+542.87201 282.69901 Td
+(2013) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 269.96899 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 269.96899 Td
+(Point 1 of job 3 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 257.23901 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 244.509 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 244.509 Td
+(Point 2 of job 3 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 231.77901 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 219.049 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 219.049 Td
+(Point 3 of job 3 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 206.319 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 193.589 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 193.589 Td
+(Point 4 of job 3 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 180.85899 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 168.129 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 168.129 Td
+(Point 5 of job 3 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 155.399 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 142.66901 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 142.66901 Td
+(Point 6 of job 3 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 129.939 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+48 110.559 Td
+(Title 4) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+75.455 110.559 Td
+(, Employer 4) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9.5 Tf
+542.87201 110.559 Td
+(2014) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 97.829 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 97.829 Td
+(Point 1 of job 4 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 85.099 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+50 72.369 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 72.369 Td
+(Point 2 of job 4 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+60 59.639 Td
+(page.) Tj
+ET
+%% page 2
+%% font F1 Helvetica
+%% font F2 Helvetica-Bold
+%% font F3 Helvetica-Oblique
+/DeviceRGB cs
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 731.27002 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 731.27002 Td
+(Point 3 of job 4 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 718.53998 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 705.81 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 705.81 Td
+(Point 4 of job 4 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 693.08002 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 680.34998 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 680.34998 Td
+(Point 5 of job 4 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 667.62 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 654.89001 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 654.89001 Td
+(Point 6 of job 4 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 642.15997 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+48 622.78003 Td
+(Title 5) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+75.455 622.78003 Td
+(, Employer 5) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9.5 Tf
+542.87201 622.78003 Td
+(2015) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 610.04999 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 610.04999 Td
+(Point 1 of job 5 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 597.32001 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 584.59003 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 584.59003 Td
+(Point 2 of job 5 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 571.85999 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 559.13 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 559.13 Td
+(Point 3 of job 5 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 546.40002 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 533.66998 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 533.66998 Td
+(Point 4 of job 5 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 520.94 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 508.20999 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 508.20999 Td
+(Point 5 of job 5 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 495.48001 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 482.75 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 482.75 Td
+(Point 6 of job 5 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 470.01999 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+48 450.64001 Td
+(Title 6) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+75.455 450.64001 Td
+(, Employer 6) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9.5 Tf
+542.87201 450.64001 Td
+(2016) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 437.91 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 437.91 Td
+(Point 1 of job 6 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 425.17999 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 412.45001 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 412.45001 Td
+(Point 2 of job 6 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 399.72 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 386.98999 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 386.98999 Td
+(Point 3 of job 6 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 374.26001 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 361.53 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 361.53 Td
+(Point 4 of job 6 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 348.79999 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 336.07001 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 336.07001 Td
+(Point 5 of job 6 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 323.34 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 310.60999 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 310.60999 Td
+(Point 6 of job 6 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 297.88 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+48 278.5 Td
+(Title 7) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+75.455 278.5 Td
+(, Employer 7) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9.5 Tf
+542.87201 278.5 Td
+(2017) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 265.76999 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 265.76999 Td
+(Point 1 of job 7 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 253.03999 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 240.31 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 240.31 Td
+(Point 2 of job 7 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 227.58 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 214.85001 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 214.85001 Td
+(Point 3 of job 7 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 202.12 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 189.39 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 189.39 Td
+(Point 4 of job 7 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 176.66 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 163.92999 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 163.92999 Td
+(Point 5 of job 7 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 151.2 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 138.47 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 138.47 Td
+(Point 6 of job 7 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 125.74 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+48 106.36 Td
+(Title 8) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+75.455 106.36 Td
+(, Employer 8) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9.5 Tf
+542.87201 106.36 Td
+(2018) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 93.63 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 93.63 Td
+(Point 1 of job 8 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 80.9 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 68.17 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 68.17 Td
+(Point 2 of job 8 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 55.44 Td
+(page.) Tj
+ET
+%% page 3
+%% font F1 Helvetica
+%% font F2 Helvetica-Bold
+%% font F3 Helvetica-Oblique
+/DeviceRGB cs
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 731.27002 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 731.27002 Td
+(Point 3 of job 8 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 718.53998 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 705.81 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 705.81 Td
+(Point 4 of job 8 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 693.08002 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 680.34998 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 680.34998 Td
+(Point 5 of job 8 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 667.62 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 654.89001 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 654.89001 Td
+(Point 6 of job 8 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 642.15997 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.5 Tf
+48 622.78003 Td
+(Title 9) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+75.455 622.78003 Td
+(, Employer 9) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9.5 Tf
+542.87201 622.78003 Td
+(2019) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 610.04999 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 610.04999 Td
+(Point 1 of job 9 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 597.32001 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 584.59003 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 584.59003 Td
+(Point 2 of job 9 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 571.85999 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 559.13 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 559.13 Td
+(Point 3 of job 9 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 546.40002 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 533.66998 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 533.66998 Td
+(Point 4 of job 9 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 520.94 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 508.20999 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 508.20999 Td
+(Point 5 of job 9 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 495.48001 Td
+(page.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+50 482.75 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 482.75 Td
+(Point 6 of job 9 describes work done with care and a good deal of detail so that the line wraps onto a second line of the) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+60 470.01999 Td
+(page.) Tj
+ET
+0.05882 0.46275 0.43137 sc
+BT
+/F2 10.45 Tf
+48 442.242 Td
+(Skills) Tj
+ET
+/DeviceRGB CS
+0.05882 0.46275 0.43137 SC
+0.6 w
+48 439.392 m
+564 439.392 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+48 426.66199 Td
+(Skill number 1, Skill number 2, Skill number 3, Skill number 4, Skill number 5, Skill number 6, Skill number 7, Skill number) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+48 413.93201 Td
+(8, Skill number 9, Skill number 10, Skill number 11, Skill number 12, Skill number 13, Skill number 14) Tj
+ET
+0.05882 0.46275 0.43137 sc
+BT
+/F2 10.45 Tf
+48 390.90399 Td
+(Education) Tj
+ET
+0.05882 0.46275 0.43137 SC
+0.6 w
+48 388.05399 m
+564 388.05399 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.5 Tf
+48 375.32401 Td
+(BS Computer Science, State University, 2015) Tj
+ET

@@ -63,10 +63,27 @@ final class DocxResume {
    */
   static byte[] write(final Resume resume, final Style style, final double scale)
       throws IOException {
+    return write(resume, style, scale, new byte[0]);
+  }
+
+  /**
+   * Writes a resume with a photo at the top, above the name and contact lines.
+   *
+   * @param resume what to write
+   * @param style its font, colour and heading habits
+   * @param scale the type scale the PDF fitted at
+   * @param photo the prepared headshot, empty for none
+   * @return the .docx file's bytes
+   * @throws IOException if writing fails
+   */
+  static byte[] write(
+      final Resume resume, final Style style, final double scale, final byte[] photo)
+      throws IOException {
     try (XWPFDocument doc = new XWPFDocument();
         ByteArrayOutputStream out = new ByteArrayOutputStream()) {
       final Writer w = new Writer(doc, style, scale);
       margins(doc);
+      w.photo(photo);
       w.line(resume.name(), true, w.base() * 2.2, color(style), style.centered());
       w.line(String.join("  |  ", resume.contact()), false, w.base(), "555555", style.centered());
       w.paragraphs("Summary", List.of(resume.summary()));
@@ -159,6 +176,26 @@ final class DocxResume {
       run.setFontFamily(style.serif() ? "Times New Roman" : "Arial");
       run.setFontSize(size);
       run.setColor(rgb);
+    }
+
+    /** A round headshot on its own line at the top. */
+    void photo(final byte[] png) throws IOException {
+      if (png.length == 0) {
+        return;
+      }
+      final XWPFParagraph p = doc.createParagraph();
+      p.setAlignment(style.centered() ? ParagraphAlignment.CENTER : ParagraphAlignment.LEFT);
+      try {
+        p.createRun()
+            .addPicture(
+                new java.io.ByteArrayInputStream(png),
+                org.apache.poi.xwpf.usermodel.Document.PICTURE_TYPE_PNG,
+                "photo.png",
+                org.apache.poi.util.Units.toEMU(72),
+                org.apache.poi.util.Units.toEMU(72));
+      } catch (org.apache.poi.openxml4j.exceptions.InvalidFormatException e) {
+        throw new IOException(e);
+      }
     }
 
     void heading(final String title) {

@@ -32,6 +32,10 @@ final class PdfResume {
   private static final int TEXT = 0x111111;
   private static final int MUTED = 0x555555;
   private static final int WHITE = 0xFFFFFF;
+  private static final double DATES = 96;
+  private static final double HEAD_PHOTO = 72;
+  private static final double BAND_PHOTO = 68;
+  private static final double SIDE_PHOTO = 96;
   private static final double BAND = 92;
   private static final int BAND_MUTED = 0xF3E3E9;
 
@@ -41,9 +45,16 @@ final class PdfResume {
   private final PdfWriter.Fonts fonts;
   private final double size;
   private final double leading;
+  private final byte[] photo;
 
-  private PdfResume(final Resume resume, final Style style, final double scale, final PdfWriter w) {
+  private PdfResume(
+      final Resume resume,
+      final Style style,
+      final double scale,
+      final byte[] photo,
+      final PdfWriter w) {
     this.resume = resume;
+    this.photo = photo;
     this.style = style;
     this.w = w;
     this.fonts = style.serif() ? PdfWriter.SERIF : PdfWriter.SANS;
@@ -62,8 +73,24 @@ final class PdfResume {
    */
   static Rendered render(final Resume resume, final Style style, final double scale)
       throws IOException {
+    return render(resume, style, scale, new byte[0]);
+  }
+
+  /**
+   * Draws a resume with a photo.
+   *
+   * @param resume what to draw
+   * @param style how
+   * @param scale 1 for the style's own sizes; smaller to fit more on a page
+   * @param photo the prepared headshot, empty for none
+   * @return the PDF and its page count
+   * @throws IOException if drawing fails
+   */
+  static Rendered render(
+      final Resume resume, final Style style, final double scale, final byte[] photo)
+      throws IOException {
     try (PdfWriter writer = new PdfWriter(MARGIN)) {
-      final PdfResume drawing = new PdfResume(resume, style, scale, writer);
+      final PdfResume drawing = new PdfResume(resume, style, scale, photo, writer);
       drawing.draw();
       final int pages = writer.pages();
       return new Rendered(writer.finish(), pages);
@@ -81,7 +108,8 @@ final class PdfResume {
     if (style.sidebar()) {
       final List<Block> side = List.of(contact, skills, education, other);
       double used = 0;
-      final double room = w.height() - MARGIN - sideTop;
+      final double sideStart = sideTop + (photo.length > 0 ? SIDE_PHOTO + 16 : 0);
+      final double room = w.height() - MARGIN - sideStart;
       for (final Block b : side) {
         final double h = b.height(fonts, size, leading, SIDE);
         if (used + h > room) {
@@ -98,7 +126,10 @@ final class PdfResume {
         }
       }
       w.backToFirstPage();
-      w.moveTo(sideTop);
+      if (photo.length > 0) {
+        w.image(photo, MARGIN, sideTop, SIDE_PHOTO);
+      }
+      w.moveTo(sideStart);
       for (final Block b : side) {
         if (!b.inMain) {
           sideBlock(b);
@@ -122,6 +153,9 @@ final class PdfResume {
     final String name = resume.name();
     if (style.band()) {
       w.fill(0, 0, w.width(), BAND, style.accent());
+      if (photo.length > 0) {
+        w.image(photo, w.width() - MARGIN - BAND_PHOTO, (BAND - BAND_PHOTO) / 2, BAND_PHOTO);
+      }
       w.moveTo(20);
       w.write(name, fonts.bold(), size * 2.3, MARGIN, WHITE, size * 2.4);
       contact(BAND_MUTED, MARGIN);
@@ -129,10 +163,19 @@ final class PdfResume {
       return;
     }
     if (style.sidebar()) {
-      w.fill(0, 0, MARGIN + SIDE + GAP / 2, w.height(), tint(style.accent()));
+      w.fill(
+          0,
+          0,
+          MARGIN + SIDE + GAP / 2,
+          w.height(),
+          style.darkSide() ? style.accent() : tint(style.accent()));
       w.write(name, fonts.bold(), size * 2.1, mainX(), style.accent(), size * 2.3);
       w.gap(size * 0.3);
       return;
+    }
+    final double headTop = w.top();
+    if (photo.length > 0) {
+      w.image(photo, w.width() - MARGIN - HEAD_PHOTO, headTop, HEAD_PHOTO);
     }
     w.write(
         name,
@@ -142,6 +185,9 @@ final class PdfResume {
         style.accent(),
         size * 2.4);
     contact(MUTED, -1);
+    if (photo.length > 0) {
+      w.moveTo(Math.max(w.top(), headTop + HEAD_PHOTO - size * 0.4));
+    }
     w.gap(size * 0.55);
     w.line(MARGIN, w.width() - MARGIN, style.accent());
     w.gap(size * 0.1);
@@ -154,7 +200,7 @@ final class PdfResume {
     }
     final String joined = String.join("  |  ", resume.contact());
     for (final String line :
-        PdfWriter.wrap(joined, fonts.regular(), size, w.width() - 2 * MARGIN)) {
+        PdfWriter.wrap(joined, fonts.regular(), size, w.width() - 2 * MARGIN - beside())) {
       w.write(
           line,
           fonts.regular(),
@@ -163,6 +209,14 @@ final class PdfResume {
           rgb,
           leading);
     }
+  }
+
+  /** The width the photo takes from the header's lines, if it sits beside them. */
+  private double beside() {
+    if (photo.length == 0 || style.sidebar()) {
+      return 0;
+    }
+    return (style.band() ? BAND_PHOTO : HEAD_PHOTO) + GAP;
   }
 
   /** The colour mixed 92% into white: the Modern style's side panel. */
@@ -176,7 +230,9 @@ final class PdfResume {
   }
 
   private double centeredX(final String text, final PDFont font, final double fontSize) {
-    return style.centered() ? (w.width() - PdfWriter.measure(text, font, fontSize)) / 2 : MARGIN;
+    return style.centered() && photo.length == 0
+        ? (w.width() - PdfWriter.measure(text, font, fontSize)) / 2
+        : MARGIN;
   }
 
   private double mainX() {
@@ -201,16 +257,19 @@ final class PdfResume {
   private void role(final Resume.Role role) throws IOException {
     final String left = role.title();
     final String right = role.employer().isBlank() ? "" : ", " + role.employer();
-    final double x = mainX();
-    final double width = mainWidth();
+    final double x = roleX();
+    final double width = w.width() - MARGIN - x;
     final double dates = PdfWriter.measure(role.dates(), fonts.italic(), size);
+    final boolean column = style.datesLeft() && dates < DATES - 6;
     final double titleWidth =
         PdfWriter.measure(left, fonts.bold(), size)
             + PdfWriter.measure(right, fonts.regular(), size);
-    final boolean sameLine = style.datesRight() && titleWidth + dates + GAP < width;
+    final boolean sameLine = !column && style.datesRight() && titleWidth + dates + GAP < width;
     w.write(left, fonts.bold(), size, x, TEXT, leading);
     w.put(right, fonts.regular(), size, x + PdfWriter.measure(left, fonts.bold(), size), TEXT);
-    if (sameLine && !role.dates().isBlank()) {
+    if (column) {
+      w.put(role.dates(), fonts.italic(), size, mainX(), MUTED);
+    } else if (sameLine && !role.dates().isBlank()) {
       w.put(role.dates(), fonts.italic(), size, x + width - dates, MUTED);
     } else if (!role.dates().isBlank()) {
       w.write(role.dates(), fonts.italic(), size, x, MUTED, leading);
@@ -221,12 +280,17 @@ final class PdfResume {
     w.gap(size * 0.7);
   }
 
+  private double roleX() {
+    return mainX() + (style.datesLeft() ? DATES : 0);
+  }
+
   private void bullet(final String text) throws IOException {
     final double indent = 12;
     boolean first = true;
-    for (final String line : PdfWriter.wrap(text, fonts.regular(), size, mainWidth() - indent)) {
+    for (final String line :
+        PdfWriter.wrap(text, fonts.regular(), size, w.width() - MARGIN - roleX() - indent)) {
       w.need(leading);
-      final double x = mainX();
+      final double x = roleX();
       if (first) {
         w.write("•", fonts.regular(), size, x + 2, bulletColour(), leading);
         w.gap(-leading);
@@ -237,7 +301,7 @@ final class PdfResume {
   }
 
   private int bulletColour() {
-    return style.band() || style.sidebar() ? style.accent() : TEXT;
+    return style.band() || style.sidebar() || style.datesLeft() ? style.accent() : TEXT;
   }
 
   private void heading(final String title) throws IOException {
@@ -271,10 +335,17 @@ final class PdfResume {
     if (b.lines.isEmpty() || String.join("", b.lines).isBlank()) {
       return;
     }
-    w.write(b.title, fonts.bold(), size * 1.05, MARGIN, style.accent(), leading * 1.1);
+    final int ink = style.darkSide() ? WHITE : TEXT;
+    w.write(
+        b.title,
+        fonts.bold(),
+        size * 1.05,
+        MARGIN,
+        style.darkSide() ? WHITE : style.accent(),
+        leading * 1.1);
     for (final String text : b.lines) {
       for (final String line : PdfWriter.wrap(text, fonts.regular(), size * 0.95, SIDE)) {
-        w.write(line, fonts.regular(), size * 0.95, MARGIN, TEXT, leading * 0.97);
+        w.write(line, fonts.regular(), size * 0.95, MARGIN, ink, leading * 0.97);
       }
     }
     w.gap(size * 0.9);

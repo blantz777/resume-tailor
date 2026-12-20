@@ -93,6 +93,22 @@ public class Works {
    */
   public String start(final String resumeText, final String jobText, final boolean letter)
       throws NoRoom {
+    return start(resumeText, jobText, letter, new byte[0]);
+  }
+
+  /**
+   * Starts a work with a photo.
+   *
+   * @param resumeText the resume's text
+   * @param jobText the posting's text
+   * @param letter whether a cover letter is wanted too
+   * @param photo the prepared headshot, empty for none
+   * @return the work's address
+   * @throws NoRoom if the limit is reached
+   */
+  public String start(
+      final String resumeText, final String jobText, final boolean letter, final byte[] photo)
+      throws NoRoom {
     purge();
     if (kept.size() >= most) {
       throw new NoRoom();
@@ -100,7 +116,7 @@ public class Works {
     final byte[] bits = new byte[16];
     random.nextBytes(bits);
     final WorkItem work =
-        new WorkItem(HexFormat.of().formatHex(bits), clock.instant(), jobText, letter);
+        new WorkItem(HexFormat.of().formatHex(bits), clock.instant(), jobText, letter, photo);
     kept.put(work.id(), work);
     try {
       worker.execute(() -> run(work, resumeText));

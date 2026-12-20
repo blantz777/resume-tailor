@@ -51,6 +51,51 @@ public record Resume(
   /** One bullet of a job, as the resume words it. */
   public record Point(String id, String text) {}
 
+  private static final java.util.regex.Pattern YEAR =
+      java.util.regex.Pattern.compile("\\b(?:19|20)\\d{2}\\b");
+  private static final java.util.regex.Pattern PRESENT =
+      java.util.regex.Pattern.compile("(?i)present|current|now|today|ongoing");
+
+  /**
+   * The resume with only the jobs that ended in the last years (a job still held counts as ending
+   * this year). A job with no year in its dates is kept, and the newest job always is.
+   *
+   * @param years how many years back; 0 or less keeps everything
+   * @param thisYear the year to count back from
+   * @return the shorter resume
+   */
+  public Resume lastYears(final int years, final int thisYear) {
+    if (years <= 0 || roles.isEmpty()) {
+      return this;
+    }
+    final List<Role> kept = new java.util.ArrayList<>();
+    for (final Role role : roles) {
+      if (endYear(role.dates(), thisYear) >= thisYear - years) {
+        kept.add(role);
+      }
+    }
+    if (kept.isEmpty()) {
+      kept.add(roles.get(0));
+    }
+    return new Resume(name, contact, summary, kept, skills, education, other);
+  }
+
+  private static int endYear(final String dates, final int thisYear) {
+    if (PRESENT.matcher(dates).find()) {
+      return thisYear;
+    }
+    int latest = Integer.MAX_VALUE;
+    final var m = YEAR.matcher(dates);
+    int seen = Integer.MIN_VALUE;
+    while (m.find()) {
+      seen = Math.max(seen, Integer.parseInt(m.group()));
+    }
+    if (seen != Integer.MIN_VALUE) {
+      latest = seen;
+    }
+    return latest;
+  }
+
   /** Every line of the record as one text, the source a tailored line is checked against. */
   public String text() {
     return Stream.of(

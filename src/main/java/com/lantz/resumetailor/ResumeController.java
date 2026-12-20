@@ -16,6 +16,7 @@
 package com.lantz.resumetailor;
 
 import java.io.IOException;
+import java.time.Year;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -82,15 +83,19 @@ public class ResumeController {
       @RequestParam(value = "resumeText", defaultValue = "") final String resumeText,
       @RequestParam(value = "job", defaultValue = "") final String job,
       @RequestParam(value = "link", defaultValue = "") final String link,
-      @RequestParam(value = "letter", defaultValue = "false") final boolean letter) {
+      @RequestParam(value = "letter", defaultValue = "false") final boolean letter,
+      @RequestParam(value = "photo", required = false) final MultipartFile photo) {
     try {
+      final byte[] headshot =
+          photo != null && !photo.isEmpty() ? Photo.prepare(photo.getBytes()) : new byte[0];
       final String resume =
           file != null && !file.isEmpty()
               ? ResumeReader.read(String.valueOf(file.getOriginalFilename()), file.getBytes())
               : ResumeReader.pasted(resumeText);
       final String posting = jobs.text(job, link);
-      return ResponseEntity.accepted().body(Map.of("id", works.start(resume, posting, letter)));
-    } catch (ResumeReader.Unreadable | JobSource.Unavailable | Works.NoRoom e) {
+      return ResponseEntity.accepted()
+          .body(Map.of("id", works.start(resume, posting, letter, headshot)));
+    } catch (ResumeReader.Unreadable | JobSource.Unavailable | Works.NoRoom | Photo.Unusable e) {
       return ResponseEntity.badRequest().body(Map.of("error", String.valueOf(e.getMessage())));
     } catch (IOException e) {
       return ResponseEntity.badRequest().body(Map.of("error", "That file could not be read."));
@@ -115,12 +120,14 @@ public class ResumeController {
   public ResponseEntity<byte[]> pdf(
       @PathVariable final String id,
       @RequestParam(defaultValue = "classic") final String style,
-      @RequestParam(defaultValue = "1") final int pages)
+      @RequestParam(defaultValue = "1") final int pages,
+      @RequestParam(defaultValue = "0") final int years)
       throws IOException {
     return done(
         id,
         style,
-        (t, s) -> PageFit.fit(t, s, clamp(pages)).pdf().pdf(),
+        years,
+        (t, s, photo) -> PageFit.fit(t, s, clamp(pages), photo).pdf().pdf(),
         MediaType.APPLICATION_PDF,
         "resume.pdf");
   }
@@ -129,14 +136,16 @@ public class ResumeController {
   public ResponseEntity<byte[]> docx(
       @PathVariable final String id,
       @RequestParam(defaultValue = "classic") final String style,
-      @RequestParam(defaultValue = "1") final int pages)
+      @RequestParam(defaultValue = "1") final int pages,
+      @RequestParam(defaultValue = "0") final int years)
       throws IOException {
     return done(
         id,
         style,
-        (t, s) -> {
-          final PageFit.Fitted fitted = PageFit.fit(t, s, clamp(pages));
-          return DocxResume.write(fitted.tailored().resume(), s, fitted.scale());
+        years,
+        (t, s, photo) -> {
+          final PageFit.Fitted fitted = PageFit.fit(t, s, clamp(pages), photo);
+          return DocxResume.write(fitted.tailored().resume(), s, fitted.scale(), photo);
         },
         DOCX,
         "resume.docx");
@@ -175,22 +184,33 @@ public class ResumeController {
   /** Makes a file from a work's result in a style. */
   @FunctionalInterface
   private interface FileMaker {
-    byte[] make(Tailored tailored, Style style) throws IOException;
+    byte[] make(Tailored tailored, Style style, byte[] photo) throws IOException;
   }
 
   private ResponseEntity<byte[]> done(
       final String id,
       final String styleId,
+      final int years,
       final FileMaker make,
       final MediaType type,
       final String name)
       throws IOException {
     final Optional<Style> style = Style.find(styleId);
-    final Optional<WorkItem.Result> result = works.find(id).flatMap(WorkItem::result);
+    final Optional<WorkItem> work = works.find(id);
+    final Optional<WorkItem.Result> result = work.flatMap(WorkItem::result);
     if (style.isEmpty() || result.isEmpty()) {
       return ResponseEntity.notFound().build();
     }
-    return file(make.make(result.get().tailored(), style.get()), type, name);
+    final Tailored tailored = result.get().tailored();
+    final Tailored shown =
+        years > 0
+            ? tailored.with(
+                tailored
+                    .resume()
+                    .lastYears(years, Year.now(java.time.ZoneId.systemDefault()).getValue()),
+                List.of())
+            : tailored;
+    return file(make.make(shown, style.get(), work.get().photo()), type, name);
   }
 
   private static ResponseEntity<byte[]> file(

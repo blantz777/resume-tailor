@@ -106,16 +106,47 @@ public class ResumeParser {
       }
       roles.add(new Resume.Role("r" + n, title, employer, dates, points));
     }
+    final List<String> contact = lines(node.path("contact"), source, warnings);
+    addMissingContact(contact, source);
     return new Parsed(
         new Resume(
-            name,
-            lines(node.path("contact"), source, warnings),
+            name.isEmpty() ? firstLineName(source) : name,
+            contact,
             summary,
             roles,
             lines(node.path("skills"), source, warnings),
             lines(node.path("education"), source, warnings),
             lines(node.path("other"), source, warnings)),
         warnings);
+  }
+
+  private static final Pattern CONTACT =
+      Pattern.compile(
+          "[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+"
+              + "|(?:\\+?\\d{1,2}[\\s.-]?)?(?:\\(\\d{3}\\)|\\d{3})[\\s.-]?\\d{3}[\\s.-]?\\d{4}"
+              + "|(?:https?://|www\\.|linkedin\\.com|github\\.com)[^\\s|,;]+");
+  private static final int HEAD_LINES = 15;
+  private static final int NAME_WORDS = 5;
+
+  /** An email, phone number or link in the head of the resume that the model left out is added. */
+  private static void addMissingContact(final List<String> contact, final String source) {
+    final String head =
+        String.join("\n", java.util.Arrays.stream(source.split("\n")).limit(HEAD_LINES).toList());
+    final String have = String.join("\n", contact).toLowerCase(java.util.Locale.ROOT);
+    final var m = CONTACT.matcher(head);
+    while (m.find()) {
+      final String found = m.group().replaceAll("[.)]+$", "");
+      if (!have.contains(found.toLowerCase(java.util.Locale.ROOT))) {
+        contact.add(found);
+      }
+    }
+  }
+
+  /** The resume's first line, when it is short enough to be a name and has no digits or marks. */
+  private static String firstLineName(final String source) {
+    final String first = tidy(source.strip().split("\n", 2)[0]);
+    final boolean plain = first.chars().noneMatch(c -> Character.isDigit(c) || c == '@');
+    return plain && !first.isEmpty() && first.split(" ").length <= NAME_WORDS ? first : "";
   }
 
   private static List<String> lines(

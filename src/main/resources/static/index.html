@@ -50,6 +50,9 @@
         <input type="text" id="link" placeholder="https://…">
       </div>
     </div>
+    <label for="photo">A photo of you (optional)</label>
+    <input type="file" id="photo" accept="image/jpeg,image/png">
+    <p class="muted" style="margin:4px 0 0">Cut to a round headshot from the middle of the picture. A head-and-shoulders photo in good light works best. It is used only on the resume you download and is not kept.</p>
     <label><input type="checkbox" id="letter"> Also write a cover letter</label>
     <p><button id="go">Tailor my resume</button> <span id="msg" class="muted"></span></p>
   </section>
@@ -57,17 +60,18 @@
   <section id="result" class="hidden">
     <div class="card">
       <h2 style="margin-top:0">Pick a style</h2>
-      <p>Length: <select id="pages" style="width:auto"><option value="1">one page</option><option value="2">two pages</option></select></p>
+      <p>Length: <select id="pages" style="width:auto"><option value="1">one page</option><option value="2">two pages</option></select>
+        &nbsp; Years of work: <select id="years" style="width:auto"><option value="0">all of it</option><option value="5">the last 5</option><option value="10">the last 10</option><option value="15">the last 15</option><option value="20">the last 20</option></select></p>
       <div class="styles" id="styles"></div>
       <p><a class="btn" id="pdf" href="#">Download PDF</a> <a class="btn secondary" id="docx" href="#">Download Word</a>
          <button class="secondary" id="forget">Delete it now</button></p>
     </div>
+    <div class="card hidden" id="letterCard"><h2 style="margin-top:0">Cover letter</h2><pre id="letterText" style="white-space:pre-wrap;font:inherit"></pre>
+      <p><a class="btn" id="lpdf" href="#">Download PDF</a> <a class="btn secondary" id="ldocx" href="#">Download Word</a></p></div>
     <div class="card" id="changesCard"><h2 style="margin-top:0">What changed</h2><div id="changes"></div></div>
     <div class="card" id="gapsCard"><h2 style="margin-top:0">The job asks for, and your resume does not mention</h2>
       <p class="muted">Nothing was added. If one of these is true of you, add it yourself.</p><ul class="plain" id="gaps"></ul>
       <h3>Already shown</h3><ul class="plain" id="matched"></ul></div>
-    <div class="card hidden" id="letterCard"><h2 style="margin-top:0">Cover letter</h2><pre id="letterText" style="white-space:pre-wrap;font:inherit"></pre>
-      <p><a class="btn" id="lpdf" href="#">Download PDF</a> <a class="btn secondary" id="ldocx" href="#">Download Word</a></p></div>
   </section>
 </main>
 <script>
@@ -81,6 +85,7 @@ $('go').onclick = async () => {
   f.append('resumeText', $('resumeText').value);
   f.append('job', $('job').value); f.append('link', $('link').value);
   f.append('letter', $('letter').checked);
+  if ($('photo').files[0]) f.append('photo', $('photo').files[0]);
   $('go').disabled = true; $('msg').className = 'muted'; $('msg').textContent = 'Sending…';
   const r = await fetch('api/works', { method:'POST', body:f });
   const j = await r.json();
@@ -108,7 +113,7 @@ async function show(v) {
     d.innerHTML = '<b>' + esc(s.label) + '</b><span>' + esc(s.blurb) + '</span><iframe loading="lazy" title="' + esc(s.label) + '"></iframe>';
     d.onclick = () => { style = s.id; refresh(); };
     box.append(d);
-    d.querySelector('iframe').src = 'api/works/' + id + '/resume.pdf?style=' + s.id + '&pages=' + $('pages').value + '#toolbar=0&navpanes=0';
+    d.querySelector('iframe').src = 'api/works/' + id + '/resume.pdf?style=' + s.id + '&pages=' + $('pages').value + '&years=' + $('years').value + '#toolbar=0&navpanes=0';
     d.dataset.id = s.id;
   }
   refresh();
@@ -121,12 +126,12 @@ async function show(v) {
 }
 function refresh() {
   document.querySelectorAll('.style').forEach(d => d.classList.toggle('on', d.dataset.id === style));
-  const q = '?style=' + style + '&pages=' + $('pages').value;
+  const q = '?style=' + style + '&pages=' + $('pages').value + '&years=' + $('years').value;
   $('pdf').href = 'api/works/' + id + '/resume.pdf' + q; $('docx').href = 'api/works/' + id + '/resume.docx' + q;
   $('lpdf').href = 'api/works/' + id + '/letter.pdf?style=' + style; $('ldocx').href = 'api/works/' + id + '/letter.docx?style=' + style;
 }
-$('pages').onchange = () => document.querySelectorAll('.style').forEach(d => {
-  d.querySelector('iframe').src = 'api/works/' + id + '/resume.pdf?style=' + d.dataset.id + '&pages=' + $('pages').value + '#toolbar=0&navpanes=0'; refresh(); });
+$('pages').onchange = $('years').onchange = () => document.querySelectorAll('.style').forEach(d => {
+  d.querySelector('iframe').src = 'api/works/' + id + '/resume.pdf?style=' + d.dataset.id + '&pages=' + $('pages').value + '&years=' + $('years').value + '#toolbar=0&navpanes=0'; refresh(); });
 function changes(v) {
   const rows = v.changes.map(c => {
     const label = {MOVED:'moved', REWORDED:'reworded', LEFT_OUT:'left out'}[c.kind];

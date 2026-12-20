@@ -55,11 +55,22 @@ final class WorkItem {
   private final Instant made;
   private final String jobText;
   private final boolean wantsLetter;
+  private final byte[] photo;
   private volatile Stage stage = Stage.WAITING;
   private volatile String error = "";
   private volatile @Nullable Result result;
 
   WorkItem(final String id, final Instant made, final String jobText, final boolean wantsLetter) {
+    this(id, made, jobText, wantsLetter, new byte[0]);
+  }
+
+  WorkItem(
+      final String id,
+      final Instant made,
+      final String jobText,
+      final boolean wantsLetter,
+      final byte[] photo) {
+    this.photo = photo.clone();
     this.id = id;
     this.made = made;
     this.jobText = jobText;
@@ -76,6 +87,11 @@ final class WorkItem {
 
   String jobText() {
     return jobText;
+  }
+
+  /** The prepared headshot, empty if there is none. */
+  byte[] photo() {
+    return photo.clone();
   }
 
   boolean wantsLetter() {

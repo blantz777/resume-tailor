@@ -3,16 +3,16 @@
 %% font F2 Helvetica
 %% font F3 Helvetica-Oblique
 /DeviceRGB cs
-0.92941 0.94118 0.95686 sc
+0.16863 0.22745 0.2902 sc
 0 0 207 792 re
 f
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F1 22.05 Tf
 216 719.84998 Td
 (Jane Doe) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F1 11.55 Tf
 216 693.34802 Td
@@ -24,7 +24,7 @@ BT
 216 678.22803 Td
 (Backend engineer with experience building payment systems.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F1 11.55 Tf
 216 652.776 Td
@@ -48,7 +48,7 @@ BT
 216 623.586 Td
 (2011) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 10.5 Tf
 218 609.51599 Td
@@ -66,7 +66,7 @@ BT
 228 595.44598 Td
 (so that the line wraps onto a second line of the page.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 10.5 Tf
 218 581.37598 Td
@@ -84,7 +84,7 @@ BT
 228 567.30603 Td
 (so that the line wraps onto a second line of the page.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 10.5 Tf
 218 553.23602 Td
@@ -102,7 +102,7 @@ BT
 228 539.16602 Td
 (so that the line wraps onto a second line of the page.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 10.5 Tf
 218 525.09601 Td
@@ -138,7 +138,7 @@ BT
 216 475.53601 Td
 (2012) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 10.5 Tf
 218 461.466 Td
@@ -156,7 +156,7 @@ BT
 228 447.396 Td
 (so that the line wraps onto a second line of the page.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 10.5 Tf
 218 433.32599 Td
@@ -174,7 +174,7 @@ BT
 228 419.25601 Td
 (so that the line wraps onto a second line of the page.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 10.5 Tf
 218 405.186 Td
@@ -192,7 +192,7 @@ BT
 228 391.116 Td
 (so that the line wraps onto a second line of the page.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 10.5 Tf
 218 377.04599 Td
@@ -228,7 +228,7 @@ BT
 216 327.48599 Td
 (2013) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 10.5 Tf
 218 313.41599 Td
@@ -246,7 +246,7 @@ BT
 228 299.34601 Td
 (so that the line wraps onto a second line of the page.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 10.5 Tf
 218 285.276 Td
@@ -264,7 +264,7 @@ BT
 228 271.20599 Td
 (so that the line wraps onto a second line of the page.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 10.5 Tf
 218 257.13599 Td
@@ -282,7 +282,7 @@ BT
 228 243.06599 Td
 (so that the line wraps onto a second line of the page.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 10.5 Tf
 218 228.996 Td
@@ -302,67 +302,67 @@ BT
 ET
 
 /DeviceRGB cs
-0.12157 0.30588 0.47451 sc
+1 1 1 sc
 BT
 /F1 11.025 Tf
 48 728.52301 Td
 (Contact) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 714.87512 Td
 (Portland, OR) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 701.22717 Td
 (jane.doe@example.com) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 687.57928 Td
 (555-0100) Tj
 ET
-0.12157 0.30588 0.47451 sc
+1 1 1 sc
 BT
 /F1 11.025 Tf
 48 662.65228 Td
 (Skills) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 649.00439 Td
 (Skill number 1, Skill number 2,) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 635.35651 Td
 (Skill number 3, Skill number 4,) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 621.70862 Td
 (Skill number 5) Tj
 ET
-0.12157 0.30588 0.47451 sc
+1 1 1 sc
 BT
 /F1 11.025 Tf
 48 596.78162 Td
 (Education) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 583.13373 Td
 (BS Computer Science, State) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 569.48578 Td

@@ -114,6 +114,9 @@ public final class ResumeReader {
   private static String docx(final byte[] bytes) throws IOException {
     final StringBuilder out = new StringBuilder();
     try (XWPFDocument document = new XWPFDocument(new ByteArrayInputStream(bytes))) {
+      for (final var header : document.getHeaderList()) {
+        out.append(header.getText()).append('\n');
+      }
       for (final XWPFParagraph p : document.getParagraphs()) {
         out.append(p.getText()).append('\n');
       }

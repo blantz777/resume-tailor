@@ -71,10 +71,15 @@ class RenderTest {
   }
 
   @Test
-  void educationComesFirstInTheAcademicStyleAndLastInTheClassicOne() throws Exception {
+  void educationComesFirstInAStyleThatSaysSoAndLastInTheClassicOne() throws Exception {
     final Resume resume = Fixtures.tailored().resume();
-    final String academic =
-        textOf(PdfResume.render(resume, Style.find("academic").orElseThrow(), 1.0).pdf());
+    final Style plain = Style.find("classic").orElseThrow();
+    final Style first =
+        new Style(
+            "first", "First", "", true, 0, false, false, false, false, false, true, true, false,
+            false, 11);
+    assertThat(plain.educationFirst()).isFalse();
+    final String academic = textOf(PdfResume.render(resume, first, 1.0).pdf());
     final String classic =
         textOf(PdfResume.render(resume, Style.find("classic").orElseThrow(), 1.0).pdf());
     assertThat(academic.indexOf("State University"))
@@ -232,6 +237,6 @@ class RenderTest {
   void stylesCanBeLookedUp() {
     assertThat(Style.find("bold")).isPresent();
     assertThat(Style.find("nope")).isEmpty();
-    assertThat(Style.ALL).hasSize(4);
+    assertThat(Style.ALL).hasSize(7);
   }
 }

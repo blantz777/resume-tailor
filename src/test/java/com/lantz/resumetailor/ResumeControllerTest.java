@@ -78,10 +78,58 @@ class ResumeControllerTest {
   }
 
   @Test
+  void aPhotoAndAYearsLimitShapeTheFiles() throws Exception {
+    final String body =
+        mvc.perform(
+                multipart("/api/works")
+                    .file(
+                        new MockMultipartFile(
+                            "resume",
+                            "cv.txt",
+                            "text/plain",
+                            Fixtures.RESUME.getBytes(StandardCharsets.UTF_8)))
+                    .file(
+                        new MockMultipartFile(
+                            "photo", "me.jpg", "image/jpeg", PhotoTest.jpeg(300, 300)))
+                    .param("job", Fixtures.JOB))
+            .andExpect(status().isAccepted())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    final String id = body.replaceAll(".*\"id\":\"([0-9a-f]+)\".*", "$1");
+    final byte[] all =
+        mvc.perform(get("/api/works/" + id + "/resume.pdf?style=modern"))
+            .andExpect(status().isOk())
+            .andReturn()
+            .getResponse()
+            .getContentAsByteArray();
+    final byte[] recent =
+        mvc.perform(get("/api/works/" + id + "/resume.pdf?style=modern&years=3"))
+            .andExpect(status().isOk())
+            .andReturn()
+            .getResponse()
+            .getContentAsByteArray();
+    assertThat(new String(all, StandardCharsets.ISO_8859_1)).contains("/Subtype /Image");
+    assertThat(recent).isNotEqualTo(all);
+    mvc.perform(get("/api/works/" + id + "/resume.docx?style=modern&years=3"))
+        .andExpect(status().isOk());
+  }
+
+  @Test
+  void aPhotoThatIsNotAPictureIsTurnedDown() throws Exception {
+    mvc.perform(
+            multipart("/api/works")
+                .file(new MockMultipartFile("photo", "me.jpg", "image/jpeg", new byte[] {1, 2, 3}))
+                .param("resumeText", Fixtures.RESUME)
+                .param("job", Fixtures.JOB))
+        .andExpect(status().isBadRequest());
+  }
+
+  @Test
   void listsTheStyles() throws Exception {
     mvc.perform(get("/api/styles"))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.length()").value(4))
+        .andExpect(jsonPath("$.length()").value(7))
         .andExpect(jsonPath("$[0].id").value("classic"));
   }
 
@@ -100,7 +148,7 @@ class ResumeControllerTest {
         new String[] {
           "resume.pdf?style=modern&pages=2",
           "resume.docx?style=bold",
-          "letter.pdf?style=academic",
+          "letter.pdf?style=executive",
           "letter.docx"
         }) {
       final byte[] bytes =

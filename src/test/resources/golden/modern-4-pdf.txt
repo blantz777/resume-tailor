@@ -2,16 +2,16 @@
 %% font F1 Helvetica-Bold
 %% font F2 Helvetica
 /DeviceRGB cs
-0.92941 0.94118 0.95686 sc
+0.16863 0.22745 0.2902 sc
 0 0 207 792 re
 f
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F1 22.05 Tf
 216 719.84998 Td
 (Jane Doe) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F1 11.55 Tf
 216 693.34802 Td
@@ -25,61 +25,61 @@ BT
 ET
 
 /DeviceRGB cs
-0.12157 0.30588 0.47451 sc
+1 1 1 sc
 BT
 /F1 11.025 Tf
 48 728.52301 Td
 (Contact) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 714.87512 Td
 (Portland, OR) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 701.22717 Td
 (jane.doe@example.com) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 687.57928 Td
 (555-0100) Tj
 ET
-0.12157 0.30588 0.47451 sc
+1 1 1 sc
 BT
 /F1 11.025 Tf
 48 662.65228 Td
 (Skills) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 649.00439 Td
 (Java, Spring, PostgreSQL,) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 635.35651 Td
 (Python, Docker) Tj
 ET
-0.12157 0.30588 0.47451 sc
+1 1 1 sc
 BT
 /F1 11.025 Tf
 48 610.4295 Td
 (Education) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 596.78162 Td
 (BS Computer Science, State) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 9.975 Tf
 48 583.13373 Td

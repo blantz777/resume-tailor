@@ -1,0 +1,206 @@
+%% page 1
+%% font F1 Times-Bold
+%% font F2 Times-Roman
+%% font F3 Times-Italic
+/DeviceRGB cs
+0.10588 0.21176 0.36471 sc
+BT
+/F1 25.3 Tf
+48 717.59998 Td
+(Jane Doe) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F2 11 Tf
+48 702.85999 Td
+(Portland, OR | jane.doe@example.com | 555-0100) Tj
+ET
+/DeviceRGB CS
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 696.81 m
+564 696.81 l
+S
+0.10588 0.21176 0.36471 sc
+BT
+/F1 12.1 Tf
+48 671.24597 Td
+(EXPERIENCE) Tj
+ET
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 667.94598 m
+564 667.94598 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F1 11 Tf
+48 653.20599 Td
+(Senior Engineer) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+124.087 653.20599 Td
+(, Acme Payments) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 11 Tf
+516.33698 653.20599 Td
+(2019-2023) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+50 638.466 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+60 638.466 Td
+(Built a settlement service in Java and Spring that processed 2 million transactions a day.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+50 623.72601 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+60 623.72601 Td
+(Led a team of 4 engineers through a migration to PostgreSQL.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+50 608.98602 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+60 608.98602 Td
+(Wrote the on-call runbook.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 11 Tf
+48 586.54602 Td
+(Engineer) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+90.779 586.54602 Td
+(, Widget Co) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 11 Tf
+516.33698 586.54602 Td
+(2015-2019) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+50 571.80603 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+60 571.80603 Td
+(Maintained the order API in Python.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+50 557.06598 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+60 557.06598 Td
+(Reduced build times by 30% with caching.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 11 Tf
+48 534.62598 Td
+(Volunteer) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+95.047 534.62598 Td
+() Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 11 Tf
+48 512.18597 Td
+(Tutor) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+75.5 512.18597 Td
+(, Library) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 11 Tf
+542 512.18597 Td
+(2020) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+50 497.44601 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+60 497.44601 Td
+(Taught.) Tj
+ET
+0.10588 0.21176 0.36471 sc
+BT
+/F1 12.1 Tf
+48 465.28201 Td
+(SKILLS) Tj
+ET
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 461.98199 m
+564 461.98199 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+48 447.242 Td
+(Java, Spring, PostgreSQL, Python, Docker) Tj
+ET
+0.10588 0.21176 0.36471 sc
+BT
+/F1 12.1 Tf
+48 420.578 Td
+(EDUCATION) Tj
+ET
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 417.27802 m
+564 417.27802 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+48 402.53799 Td
+(BS Computer Science, State University, 2015) Tj
+ET

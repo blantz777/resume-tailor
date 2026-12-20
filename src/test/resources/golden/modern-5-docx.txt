@@ -11,7 +11,7 @@
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
 <w:sz w:val="46"/>
-<w:color w:val="1F4E79"/>
+<w:color w:val="2B3A4A"/>
 </w:rPr>
 <w:t>Jane Doe</w:t>
 </w:r>
@@ -41,7 +41,7 @@
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
 <w:sz w:val="24"/>
-<w:color w:val="1F4E79"/>
+<w:color w:val="2B3A4A"/>
 </w:rPr>
 <w:t>Summary</w:t>
 </w:r>
@@ -71,7 +71,7 @@
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
 <w:sz w:val="24"/>
-<w:color w:val="1F4E79"/>
+<w:color w:val="2B3A4A"/>
 </w:rPr>
 <w:t>Experience</w:t>
 </w:r>
@@ -287,7 +287,7 @@
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
 <w:sz w:val="24"/>
-<w:color w:val="1F4E79"/>
+<w:color w:val="2B3A4A"/>
 </w:rPr>
 <w:t>Skills</w:t>
 </w:r>
@@ -317,7 +317,7 @@
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
 <w:sz w:val="24"/>
-<w:color w:val="1F4E79"/>
+<w:color w:val="2B3A4A"/>
 </w:rPr>
 <w:t>Education</w:t>
 </w:r>

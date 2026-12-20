@@ -1,0 +1,161 @@
+%% page 1
+%% font F1 Helvetica-Bold
+%% font F2 Helvetica
+%% font F3 Helvetica-Oblique
+/DeviceRGB cs
+0.26667 0.26667 0.26667 sc
+BT
+/F1 21.735 Tf
+48 721.32001 Td
+(Jane Doe) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F2 9.45 Tf
+48 708.65698 Td
+(Portland, OR | jane.doe@example.com | 555-0100) Tj
+ET
+/DeviceRGB CS
+0.26667 0.26667 0.26667 SC
+0.6 w
+48 703.45947 m
+564 703.45947 l
+S
+0.26667 0.26667 0.26667 sc
+BT
+/F1 10.395 Tf
+48 681.49768 Td
+(SUMMARY) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+48 667.88971 Td
+(Backend engineer with experience building payment systems.) Tj
+ET
+0.26667 0.26667 0.26667 sc
+BT
+/F1 10.395 Tf
+48 644.98291 Td
+(EXPERIENCE) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.45 Tf
+48 631.37488 Td
+(Senior Engineer) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+120.47205 631.37488 Td
+(, Acme Payments) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9.45 Tf
+48 618.71191 Td
+(2019-2023) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+50 606.04889 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+60 606.04889 Td
+(Built a settlement service in Java and Spring that processed 2 million transactions a day.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+50 593.38593 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+60 593.38593 Td
+(Led a team of 4 engineers through a migration to PostgreSQL.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+50 580.7229 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+60 580.7229 Td
+(Wrote the on-call runbook.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.45 Tf
+48 561.44489 Td
+(Engineer) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+88.43655 561.44489 Td
+(, Widget Co) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9.45 Tf
+48 548.78192 Td
+(2015-2019) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+50 536.1189 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+60 536.1189 Td
+(Maintained the order API in Python.) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+50 523.45587 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+60 523.45587 Td
+(Reduced build times by 30% with caching.) Tj
+ET
+0.26667 0.26667 0.26667 sc
+BT
+/F1 10.395 Tf
+48 495.8241 Td
+(SKILLS) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+48 482.21609 Td
+(Java, Spring, PostgreSQL, Python, Docker) Tj
+ET
+0.26667 0.26667 0.26667 sc
+BT
+/F1 10.395 Tf
+48 459.3093 Td
+(EDUCATION) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.45 Tf
+48 445.70129 Td
+(BS Computer Science, State University, 2015) Tj
+ET

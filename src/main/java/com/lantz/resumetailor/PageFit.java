@@ -45,14 +45,29 @@ final class PageFit {
    */
   static Fitted fit(final Tailored tailored, final Style style, final int pages)
       throws IOException {
+    return fit(tailored, style, pages, new byte[0]);
+  }
+
+  /**
+   * Draws a tailored resume with a photo in at most a number of pages.
+   *
+   * @param tailored the resume
+   * @param style how it looks
+   * @param pages the most pages wanted
+   * @param photo the prepared headshot, empty for none
+   * @return the PDF, and the resume as it was drawn
+   * @throws IOException if drawing fails
+   */
+  static Fitted fit(final Tailored tailored, final Style style, final int pages, final byte[] photo)
+      throws IOException {
     Tailored current = tailored;
     while (true) {
-      PdfResume.Rendered last = PdfResume.render(current.resume(), style, SCALES[0]);
+      PdfResume.Rendered last = PdfResume.render(current.resume(), style, SCALES[0], photo);
       if (last.pages() <= pages) {
         return new Fitted(last, current, SCALES[0]);
       }
       for (int i = 1; i < SCALES.length; i++) {
-        last = PdfResume.render(current.resume(), style, SCALES[i]);
+        last = PdfResume.render(current.resume(), style, SCALES[i], photo);
         if (last.pages() <= pages) {
           return new Fitted(last, current, SCALES[i]);
         }

@@ -1,0 +1,132 @@
+%% page 1
+%% font F1 Times-Bold
+%% font F2 Times-Roman
+%% font F3 Times-Italic
+/DeviceRGB cs
+0.10588 0.21176 0.36471 sc
+BT
+/F1 25.3 Tf
+48 717.59998 Td
+(Jane Doe) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F2 11 Tf
+48 702.85999 Td
+(Portland, OR | jane.doe@example.com | 555-0100) Tj
+ET
+/DeviceRGB CS
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 696.81 m
+564 696.81 l
+S
+0.10588 0.21176 0.36471 sc
+BT
+/F1 12.1 Tf
+48 671.24597 Td
+(SUMMARY) Tj
+ET
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 667.94598 m
+564 667.94598 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+48 653.20599 Td
+(Backend engineer with experience building payment systems.) Tj
+ET
+0.10588 0.21176 0.36471 sc
+BT
+/F1 12.1 Tf
+48 626.54199 Td
+(EXPERIENCE) Tj
+ET
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 623.242 m
+564 623.242 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F1 11 Tf
+48 608.50201 Td
+(Principal Engineer and Architect of Large Distributed Systems) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+344.065 608.50201 Td
+(, A Company With A Very Long Name Incorporated Worldwide Holdings) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 11 Tf
+48 593.76202 Td
+(January 2015 - December 2020 \(contract\)) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+50 579.02197 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+60 579.02197 Td
+(Built things.) Tj
+ET
+0.10588 0.21176 0.36471 sc
+BT
+/F1 12.1 Tf
+48 546.85797 Td
+(SKILLS) Tj
+ET
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 543.55798 m
+564 543.55798 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+48 528.81799 Td
+(Java, Spring, PostgreSQL, Python, Docker) Tj
+ET
+0.10588 0.21176 0.36471 sc
+BT
+/F1 12.1 Tf
+48 502.15399 Td
+(EDUCATION) Tj
+ET
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 498.854 m
+564 498.854 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+48 484.11401 Td
+(BS Computer Science, State University, 2015) Tj
+ET
+0.10588 0.21176 0.36471 sc
+BT
+/F1 12.1 Tf
+48 457.45001 Td
+(OTHER) Tj
+ET
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 454.14999 m
+564 454.14999 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 11 Tf
+48 439.41 Td
+(Languages: English) Tj
+ET

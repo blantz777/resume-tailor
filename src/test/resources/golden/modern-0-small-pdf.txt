@@ -3,16 +3,16 @@
 %% font F2 Helvetica
 %% font F3 Helvetica-Oblique
 /DeviceRGB cs
-0.92941 0.94118 0.95686 sc
+0.16863 0.22745 0.2902 sc
 0 0 207 792 re
 f
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F1 19.845 Tf
 216 722.26501 Td
 (Jane Doe) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F1 10.395 Tf
 216 698.41321 Td
@@ -24,7 +24,7 @@ BT
 216 684.80518 Td
 (Backend engineer with experience building payment systems.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F1 10.395 Tf
 216 661.89838 Td
@@ -48,7 +48,7 @@ BT
 216 635.62738 Td
 (2019-2023) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 9.45 Tf
 218 622.96442 Td
@@ -66,7 +66,7 @@ BT
 228 610.30139 Td
 (transactions a day.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 9.45 Tf
 218 597.63843 Td
@@ -78,7 +78,7 @@ BT
 228 597.63843 Td
 (Led a team of 4 engineers through a migration to PostgreSQL.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 9.45 Tf
 218 584.9754 Td
@@ -108,7 +108,7 @@ BT
 216 553.03442 Td
 (2015-2019) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 9.45 Tf
 218 540.3714 Td
@@ -120,7 +120,7 @@ BT
 228 540.3714 Td
 (Maintained the order API in Python.) Tj
 ET
-0.12157 0.30588 0.47451 sc
+0.16863 0.22745 0.2902 sc
 BT
 /F2 9.45 Tf
 218 527.70837 Td
@@ -134,61 +134,61 @@ BT
 ET
 
 /DeviceRGB cs
-0.12157 0.30588 0.47451 sc
+1 1 1 sc
 BT
 /F1 9.9225 Tf
 48 730.07068 Td
 (Contact) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 8.9775 Tf
 48 717.7876 Td
 (Portland, OR) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 8.9775 Tf
 48 705.50446 Td
 (jane.doe@example.com) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 8.9775 Tf
 48 693.22137 Td
 (555-0100) Tj
 ET
-0.12157 0.30588 0.47451 sc
+1 1 1 sc
 BT
 /F1 9.9225 Tf
 48 670.78705 Td
 (Skills) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 8.9775 Tf
 48 658.50397 Td
 (Java, Spring, PostgreSQL, Python,) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 8.9775 Tf
 48 646.22083 Td
 (Docker) Tj
 ET
-0.12157 0.30588 0.47451 sc
+1 1 1 sc
 BT
 /F1 9.9225 Tf
 48 623.78656 Td
 (Education) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 8.9775 Tf
 48 611.50342 Td
 (BS Computer Science, State) Tj
 ET
-0.06667 0.06667 0.06667 sc
+1 1 1 sc
 BT
 /F2 8.9775 Tf
 48 599.22034 Td

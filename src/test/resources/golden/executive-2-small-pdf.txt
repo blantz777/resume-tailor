@@ -1,0 +1,132 @@
+%% page 1
+%% font F1 Times-Bold
+%% font F2 Times-Roman
+%% font F3 Times-Italic
+/DeviceRGB cs
+0.10588 0.21176 0.36471 sc
+BT
+/F1 22.77 Tf
+48 720.23999 Td
+(Jane Doe) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F2 9.9 Tf
+48 706.974 Td
+(Portland, OR | jane.doe@example.com | 555-0100) Tj
+ET
+/DeviceRGB CS
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 701.52899 m
+564 701.52899 l
+S
+0.10588 0.21176 0.36471 sc
+BT
+/F1 10.89 Tf
+48 678.52142 Td
+(SUMMARY) Tj
+ET
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 675.55139 m
+564 675.55139 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.9 Tf
+48 662.2854 Td
+(Backend engineer with experience building payment systems.) Tj
+ET
+0.10588 0.21176 0.36471 sc
+BT
+/F1 10.89 Tf
+48 638.28778 Td
+(EXPERIENCE) Tj
+ET
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 635.31781 m
+564 635.31781 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F1 9.9 Tf
+48 622.05182 Td
+(Principal Engineer and Architect of Large Distributed Systems) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.9 Tf
+314.4585 622.05182 Td
+(, A Company With A Very Long Name Incorporated Worldwide Holdings) Tj
+ET
+0.33333 0.33333 0.33333 sc
+BT
+/F3 9.9 Tf
+48 608.78583 Td
+(January 2015 - December 2020 \(contract\)) Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.9 Tf
+50 595.51978 Td
+<95> Tj
+ET
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.9 Tf
+60 595.51978 Td
+(Built things.) Tj
+ET
+0.10588 0.21176 0.36471 sc
+BT
+/F1 10.89 Tf
+48 566.5722 Td
+(SKILLS) Tj
+ET
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 563.60217 m
+564 563.60217 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.9 Tf
+48 550.33618 Td
+(Java, Spring, PostgreSQL, Python, Docker) Tj
+ET
+0.10588 0.21176 0.36471 sc
+BT
+/F1 10.89 Tf
+48 526.33862 Td
+(EDUCATION) Tj
+ET
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 523.36859 m
+564 523.36859 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.9 Tf
+48 510.1026 Td
+(BS Computer Science, State University, 2015) Tj
+ET
+0.10588 0.21176 0.36471 sc
+BT
+/F1 10.89 Tf
+48 486.10501 Td
+(OTHER) Tj
+ET
+0.10588 0.21176 0.36471 SC
+0.6 w
+48 483.13501 m
+564 483.13501 l
+S
+0.06667 0.06667 0.06667 sc
+BT
+/F2 9.9 Tf
+48 469.86899 Td
+(Languages: English) Tj
+ET

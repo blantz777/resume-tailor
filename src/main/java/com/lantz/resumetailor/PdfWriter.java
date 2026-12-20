@@ -28,6 +28,7 @@ import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDFont;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
+import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 
 /**
  * Draws text onto Letter pages with PDFBox's standard fonts, a line at a time from the top down,
@@ -115,6 +116,18 @@ final class PdfWriter implements AutoCloseable {
     stream.setNonStrokingColor(new Color(rgb));
     stream.addRect((float) x, (float) (PAGE.getHeight() - fromTop - h), (float) w, (float) h);
     stream.fill();
+  }
+
+  /** Draws a square picture (top-left corner x and from-top distance) on the current page. */
+  void image(final byte[] png, final double x, final double fromTop, final double side)
+      throws IOException {
+    final PDImageXObject picture = PDImageXObject.createFromByteArray(document, png, "photo");
+    stream.drawImage(
+        picture,
+        (float) x,
+        (float) (PAGE.getHeight() - fromTop - side),
+        (float) side,
+        (float) side);
   }
 
   /** A horizontal line at the cursor's height. */
