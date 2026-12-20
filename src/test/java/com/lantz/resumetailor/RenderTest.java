@@ -89,7 +89,7 @@ class RenderTest {
   }
 
   @Test
-  void aLongResumeRunsToTwoPagesAndFitsOneByLeavingPointsOut() throws Exception {
+  void aLongResumeRunsToTwoPagesAndFitsOneByLeavingTheOldestJobsOff() throws Exception {
     final Resume resume = big(8, 6, 8);
     final Tailored tailored = new Tailored(resume, List.of(), List.of(), List.of(), List.of(), "");
     for (final Style style : Style.ALL) {
@@ -98,6 +98,15 @@ class RenderTest {
       assertThat(one.pdf().pages()).as(style.id()).isEqualTo(1);
       assertThat(one.tailored().changes()).as(style.id()).isNotEmpty();
       assertThat(one.tailored().changes().get(0).after()).contains("left out to fit 1 page");
+      assertThat(one.tailored().changes().get(0).before()).isEqualTo("the whole job");
+      assertThat(one.tailored().resume().earlier()).as(style.id()).isTrue();
+      assertThat(one.tailored().resume().roles())
+          .as(style.id())
+          .allSatisfy(r -> assertThat(r.points()).hasSize(6));
+      assertThat(textOf(one.pdf().pdf())).as(style.id()).contains(Resume.EARLIER);
+      assertThat(textOf(PdfResume.render(resume, style, 1.0).pdf()))
+          .as(style.id())
+          .doesNotContain(Resume.EARLIER);
       final PageFit.Fitted two =
           PageFit.fit(
               new Tailored(big(20, 6, 8), List.of(), List.of(), List.of(), List.of(), ""),
@@ -119,11 +128,67 @@ class RenderTest {
   }
 
   @Test
-  void whenNothingMoreCanGoItReturnsWhatItHas() throws Exception {
+  void manyShortJobsStillFitOnePageByLeavingTheOldestOff() throws Exception {
     final Resume resume = big(40, 1, 5);
     final Tailored tailored = new Tailored(resume, List.of(), List.of(), List.of(), List.of(), "");
     final PageFit.Fitted fitted = PageFit.fit(tailored, Style.find("classic").orElseThrow(), 1);
+    assertThat(fitted.pdf().pages()).isEqualTo(1);
+    assertThat(fitted.tailored().resume().roles().get(0).title()).isEqualTo("Title 1");
+  }
+
+  @Test
+  void whenNothingMoreCanGoItReturnsWhatItHas() throws Exception {
+    final Resume base = big(1, 1, 5);
+    final Resume heavy =
+        new Resume(
+            base.name(),
+            base.contact(),
+            base.summary(),
+            base.roles(),
+            base.skills(),
+            base.education(),
+            java.util.Collections.nCopies(120, "A certificate of some length."));
+    final Tailored tailored = new Tailored(heavy, List.of(), List.of(), List.of(), List.of(), "");
+    final PageFit.Fitted fitted = PageFit.fit(tailored, Style.find("classic").orElseThrow(), 1);
     assertThat(fitted.pdf().pages()).isGreaterThan(1);
+  }
+
+  @Test
+  void aSingleLongJobLosesPointsFromItsEndAsALastResort() throws Exception {
+    final Resume resume = big(1, 60, 5);
+    final Tailored tailored = new Tailored(resume, List.of(), List.of(), List.of(), List.of(), "");
+    final PageFit.Fitted fitted = PageFit.fit(tailored, Style.find("classic").orElseThrow(), 1);
+    assertThat(fitted.pdf().pages()).isEqualTo(1);
+    assertThat(fitted.tailored().resume().roles()).hasSize(1);
+    assertThat(fitted.tailored().resume().roles().get(0).points().size()).isLessThan(60);
+    assertThat(fitted.tailored().resume().earlier()).isFalse();
+  }
+
+  @Test
+  void theYearsLimitAndTheWordFileSayEarlierWorkIsOnRequest() throws Exception {
+    final Resume r = Fixtures.resume();
+    final Resume shorter = r.lastYears(1, 2026);
+    assertThat(shorter.roles()).hasSize(1);
+    assertThat(shorter.earlier()).isTrue();
+    assertThat(r.lastYears(0, 2026).earlier()).isFalse();
+    assertThat(r.lastYears(50, 2026).earlier()).isFalse();
+    final String docx =
+        new org.apache.poi.xwpf.extractor.XWPFWordExtractor(
+                new org.apache.poi.xwpf.usermodel.XWPFDocument(
+                    new java.io.ByteArrayInputStream(DocxResume.write(shorter, Style.ALL.get(0)))))
+            .getText();
+    assertThat(docx).contains(Resume.EARLIER);
+    assertThat(
+            new org.apache.poi.xwpf.extractor.XWPFWordExtractor(
+                    new org.apache.poi.xwpf.usermodel.XWPFDocument(
+                        new java.io.ByteArrayInputStream(DocxResume.write(r, Style.ALL.get(0)))))
+                .getText())
+        .doesNotContain(Resume.EARLIER);
+    for (final Style style : Style.ALL) {
+      assertThat(textOf(PdfResume.render(shorter, style, 1.0).pdf()))
+          .as(style.id())
+          .contains(Resume.EARLIER);
+    }
   }
 
   @Test

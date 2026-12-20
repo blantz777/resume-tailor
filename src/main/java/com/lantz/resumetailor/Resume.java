@@ -29,6 +29,8 @@ import java.util.stream.Stream;
  * @param skills the skills, tools and qualifications named, one each
  * @param education the education lines, one each
  * @param other anything else the resume has (certificates, publications, languages), one line each
+ * @param earlier older jobs were left off (to fit the pages or the years asked for), so the resume
+ *     says earlier work is available on request
  */
 public record Resume(
     String name,
@@ -37,7 +39,36 @@ public record Resume(
     List<Role> roles,
     List<String> skills,
     List<String> education,
-    List<String> other) {
+    List<String> other,
+    boolean earlier) {
+
+  /** The line that says older jobs were left off. */
+  public static final String EARLIER = "Prior work history available on request.";
+
+  /** A resume that leaves nothing off. */
+  public Resume(
+      final String name,
+      final List<String> contact,
+      final String summary,
+      final List<Role> roles,
+      final List<String> skills,
+      final List<String> education,
+      final List<String> other) {
+    this(name, contact, summary, roles, skills, education, other, false);
+  }
+
+  /** The same with other jobs; if some are gone it says so. */
+  public Resume withRoles(final List<Role> kept) {
+    return new Resume(
+        name,
+        contact,
+        summary,
+        kept,
+        skills,
+        education,
+        other,
+        earlier || kept.size() < roles.size());
+  }
 
   /** One job. */
   public record Role(String id, String title, String employer, String dates, List<Point> points) {
@@ -77,7 +108,7 @@ public record Resume(
     if (kept.isEmpty()) {
       kept.add(roles.get(0));
     }
-    return new Resume(name, contact, summary, kept, skills, education, other);
+    return withRoles(kept);
   }
 
   private static int endYear(final String dates, final int thisYear) {

@@ -21,9 +21,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Makes a resume fit the pages the person asked for: first by smaller type, then by leaving out the
- * last point of the oldest job that has more than one, which is the least relevant of the points
- * the tailoring kept. Nothing is reworded to fit.
+ * Makes a resume fit the pages the person asked for: first by smaller type, then by leaving off the
+ * oldest job whole until it fits, so no job is cut halfway. Nothing is reworded to fit.
  */
 final class PageFit {
 
@@ -80,32 +79,39 @@ final class PageFit {
     }
   }
 
+  /**
+   * Leaves off the oldest job whole (a job is never cut halfway), and only when one job is left
+   * takes points from its end.
+   */
   private static Optional<Tailored> dropOne(final Tailored tailored, final int pages) {
+    final String why = "(left out to fit " + pages + (pages == 1 ? " page)" : " pages)");
     final List<Resume.Role> roles = new ArrayList<>(tailored.resume().roles());
-    for (int i = roles.size() - 1; i >= 0; i--) {
-      final Resume.Role role = roles.get(i);
-      if (role.points().size() > 1) {
-        final List<Resume.Point> kept = role.points().subList(0, role.points().size() - 1);
-        final Resume.Point gone = role.points().get(role.points().size() - 1);
-        roles.set(i, new Resume.Role(role.id(), role.title(), role.employer(), role.dates(), kept));
-        final Resume r = tailored.resume();
-        return Optional.of(
-            tailored.with(
-                new Resume(
-                    r.name(),
-                    r.contact(),
-                    r.summary(),
-                    roles,
-                    r.skills(),
-                    r.education(),
-                    r.other()),
-                List.of(
-                    new Tailored.Change(
-                        role.title() + ", " + role.employer(),
-                        Tailored.Kind.LEFT_OUT,
-                        gone.text(),
-                        "(left out to fit " + pages + (pages == 1 ? " page)" : " pages)")))));
-      }
+    if (roles.size() > 1) {
+      final Resume.Role gone = roles.remove(roles.size() - 1);
+      return Optional.of(
+          tailored.with(
+              tailored.resume().withRoles(roles),
+              List.of(
+                  new Tailored.Change(
+                      gone.title() + ", " + gone.employer(),
+                      Tailored.Kind.LEFT_OUT,
+                      "the whole job",
+                      why))));
+    }
+    if (roles.size() == 1 && roles.get(0).points().size() > 1) {
+      final Resume.Role role = roles.get(0);
+      final List<Resume.Point> kept = role.points().subList(0, role.points().size() - 1);
+      final Resume.Point gone = role.points().get(role.points().size() - 1);
+      roles.set(0, new Resume.Role(role.id(), role.title(), role.employer(), role.dates(), kept));
+      return Optional.of(
+          tailored.with(
+              tailored.resume().withRoles(roles),
+              List.of(
+                  new Tailored.Change(
+                      role.title() + ", " + role.employer(),
+                      Tailored.Kind.LEFT_OUT,
+                      gone.text(),
+                      why))));
     }
     return Optional.empty();
   }

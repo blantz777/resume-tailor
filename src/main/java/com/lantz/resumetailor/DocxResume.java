@@ -101,6 +101,9 @@ final class DocxResume {
         w.paragraphs("Education", resume.education());
       }
       w.paragraphs("Other", resume.other());
+      if (resume.earlier()) {
+        w.line(Resume.EARLIER, false, w.base(), "555555", false);
+      }
       doc.write(out);
       return out.toByteArray();
     }

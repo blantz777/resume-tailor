@@ -125,6 +125,7 @@ final class PdfResume {
           block(b);
         }
       }
+      earlier();
       w.backToFirstPage();
       if (photo.length > 0) {
         w.image(photo, MARGIN, sideTop, SIDE_PHOTO);
@@ -146,7 +147,17 @@ final class PdfResume {
         block(education);
       }
       block(other);
+      earlier();
     }
+  }
+
+  /** A line at the bottom saying older jobs were left off and can be had on request. */
+  private void earlier() throws IOException {
+    if (!resume.earlier()) {
+      return;
+    }
+    w.gap(size * 0.6);
+    w.write(Resume.EARLIER, fonts.italic(), size, mainX(), MUTED, leading);
   }
 
   private void header() throws IOException {
