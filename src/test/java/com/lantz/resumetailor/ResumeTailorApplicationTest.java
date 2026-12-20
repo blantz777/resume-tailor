@@ -35,7 +35,7 @@ class ResumeTailorApplicationTest {
 
   @Test
   void startsWithItsStylesAndTheModelAtTheGateway() {
-    assertThat(controller.styles()).hasSize(7);
+    assertThat(controller.styles()).hasSize(6);
     assertThat(properties.gatewayUrl()).endsWith("/ollama/ultra128");
     assertThat(properties.model()).isEqualTo("gpt-oss:120b");
     assertThat(properties.keepMinutes()).isEqualTo(60);

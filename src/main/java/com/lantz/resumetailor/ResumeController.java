@@ -165,6 +165,18 @@ public class ResumeController {
     return letter(id, style, false);
   }
 
+  @GetMapping("/works/{id}/letter.txt")
+  public ResponseEntity<byte[]> letterText(@PathVariable final String id) {
+    final Optional<WorkItem.Result> result = works.find(id).flatMap(WorkItem::result);
+    if (result.isEmpty() || result.get().letter().isEmpty()) {
+      return ResponseEntity.notFound().build();
+    }
+    return file(
+        (result.get().letter().get() + "\n").getBytes(java.nio.charset.StandardCharsets.UTF_8),
+        MediaType.parseMediaType("text/plain;charset=UTF-8"),
+        "letter.txt");
+  }
+
   private ResponseEntity<byte[]> letter(final String id, final String styleId, final boolean pdf)
       throws IOException {
     final Optional<Style> style = Style.find(styleId);

@@ -109,8 +109,7 @@ class EdgeCasesTest {
   @Test
   void aRepeatedSkillInThePlanIsListedOnce() throws Exception {
     final Tailored t = with(Fixtures.resume(), "{\"skills\": [\"Java\", \"java\", \"Python\"]}");
-    assertThat(t.resume().skills())
-        .containsExactly("Java", "Python", "Spring", "PostgreSQL", "Docker");
+    assertThat(t.resume().skills()).containsExactly("Java", "Python");
   }
 
   @Test

@@ -52,8 +52,9 @@ public class Tailor {
       possible, keep the person's own words, spelling, tense and formality, use a posting's term \
       only where the point already means the same thing, never use stock phrases (leveraged, \
       spearheaded, utilized, passionate, robust, seamless), dashes or exclamation marks, and keep \
-      each point about as long as it was. Also order the person's skills by relevance to the \
-      posting, naming only skills the resume lists, and, only if the resume has a summary, give \
+      each point about as long as it was. Also choose the person's skills that the posting \
+      mentions or that are closely related to what it mentions, at most twelve, the most relevant \
+      first, naming only skills the resume lists (leave out the rest), and, only if the resume has a summary, give \
       that summary with a few words changed at most. Answer with one JSON object and nothing \
       else: {"summary": "", "roles": [{"id": "r1", "points": [{"id": "r1p1", "text": "..."}]}], \
       "skills": ["..."]}""";
@@ -224,6 +225,8 @@ public class Tailor {
     return Phrasing.problems(wanted, original);
   }
 
+  private static final int MOST_SKILLS = 12;
+
   private static List<String> skills(
       final Resume resume, final JsonNode plan, final List<Tailored.Change> changes) {
     final List<String> ordered = new ArrayList<>();
@@ -234,16 +237,28 @@ public class Tailor {
           .findFirst()
           .ifPresent(ordered::add);
     }
-    resume.skills().stream().filter(s -> !ordered.contains(s)).forEach(ordered::add);
-    if (!ordered.equals(resume.skills())) {
+    final List<String> kept =
+        ordered.isEmpty()
+            ? resume.skills()
+            : ordered.subList(0, Math.min(ordered.size(), MOST_SKILLS));
+    final List<String> dropped = resume.skills().stream().filter(s -> !kept.contains(s)).toList();
+    if (!dropped.isEmpty()) {
+      changes.add(
+          new Tailored.Change(
+              "Skills",
+              Tailored.Kind.LEFT_OUT,
+              String.join(", ", dropped),
+              "(not in the job or related to it)"));
+    }
+    if (!kept.equals(resume.skills().stream().filter(kept::contains).toList())) {
       changes.add(
           new Tailored.Change(
               "Skills",
               Tailored.Kind.MOVED,
-              String.join(", ", resume.skills()),
-              String.join(", ", ordered)));
+              String.join(", ", resume.skills().stream().filter(kept::contains).toList()),
+              String.join(", ", kept)));
     }
-    return ordered;
+    return List.copyOf(kept);
   }
 
   private static String summary(

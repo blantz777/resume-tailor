@@ -60,18 +60,18 @@
   <section id="result" class="hidden">
     <div class="card">
       <h2 style="margin-top:0">Pick a style</h2>
-      <p>Length: <select id="pages" style="width:auto"><option value="1">one page</option><option value="2">two pages</option></select>
-        &nbsp; Years of work: <select id="years" style="width:auto"><option value="0">all of it</option><option value="5">the last 5</option><option value="10">the last 10</option><option value="15">the last 15</option><option value="20">the last 20</option></select></p>
+      <p><b>Length:</b> <select id="pages" style="width:auto"><option value="1">one page</option><option value="2">two pages</option></select>
+        &nbsp;&nbsp; <b>Years of work to show:</b> <select id="years" style="width:auto"><option value="0">all of it</option><option value="5">the last 5 years</option><option value="10">the last 10 years</option><option value="15">the last 15 years</option><option value="20">the last 20 years</option></select></p>
       <div class="styles" id="styles"></div>
       <p><a class="btn" id="pdf" href="#">Download PDF</a> <a class="btn secondary" id="docx" href="#">Download Word</a>
          <button class="secondary" id="forget">Delete it now</button></p>
     </div>
     <div class="card hidden" id="letterCard"><h2 style="margin-top:0">Cover letter</h2><pre id="letterText" style="white-space:pre-wrap;font:inherit"></pre>
-      <p><a class="btn" id="lpdf" href="#">Download PDF</a> <a class="btn secondary" id="ldocx" href="#">Download Word</a></p></div>
-    <div class="card" id="changesCard"><h2 style="margin-top:0">What changed</h2><div id="changes"></div></div>
+      <p><a class="btn" id="lpdf" href="#">Download PDF</a> <a class="btn secondary" id="ldocx" href="#">Download Word</a> <a class="btn secondary" id="ltxt" href="#">Download text</a></p></div>
     <div class="card" id="gapsCard"><h2 style="margin-top:0">The job asks for, and your resume does not mention</h2>
       <p class="muted">Nothing was added. If one of these is true of you, add it yourself.</p><ul class="plain" id="gaps"></ul>
       <h3>Already shown</h3><ul class="plain" id="matched"></ul></div>
+    <div class="card" id="changesCard"><h2 style="margin-top:0">What changed</h2><div id="changes"></div></div>
   </section>
 </main>
 <script>
@@ -122,13 +122,13 @@ async function show(v) {
   $('matched').innerHTML = v.matched.map(g => '<li>' + esc(g) + '</li>').join('') || '<li class="muted">None.</li>';
   $('letterCard').classList.toggle('hidden', !v.letter && !v.letterNote);
   $('letterText').textContent = v.letter || v.letterNote;
-  $('lpdf').classList.toggle('hidden', !v.letter); $('ldocx').classList.toggle('hidden', !v.letter);
+  $('lpdf').classList.toggle('hidden', !v.letter); $('ldocx').classList.toggle('hidden', !v.letter); $('ltxt').classList.toggle('hidden', !v.letter);
 }
 function refresh() {
   document.querySelectorAll('.style').forEach(d => d.classList.toggle('on', d.dataset.id === style));
   const q = '?style=' + style + '&pages=' + $('pages').value + '&years=' + $('years').value;
   $('pdf').href = 'api/works/' + id + '/resume.pdf' + q; $('docx').href = 'api/works/' + id + '/resume.docx' + q;
-  $('lpdf').href = 'api/works/' + id + '/letter.pdf?style=' + style; $('ldocx').href = 'api/works/' + id + '/letter.docx?style=' + style;
+  $('lpdf').href = 'api/works/' + id + '/letter.pdf?style=' + style; $('ldocx').href = 'api/works/' + id + '/letter.docx?style=' + style; $('ltxt').href = 'api/works/' + id + '/letter.txt';
 }
 $('pages').onchange = $('years').onchange = () => document.querySelectorAll('.style').forEach(d => {
   d.querySelector('iframe').src = 'api/works/' + id + '/resume.pdf?style=' + d.dataset.id + '&pages=' + $('pages').value + '&years=' + $('years').value + '#toolbar=0&navpanes=0'; refresh(); });

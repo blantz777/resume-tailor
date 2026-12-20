@@ -131,6 +131,37 @@ class ChoicesTest {
   }
 
   @Test
+  void aPhotoAtTheLeftPushesTheNameAlongAndAtTheRightLeavesItAtTheMargin() throws Exception {
+    final byte[] photo = Photo.prepare(PhotoTest.jpeg(400, 500));
+    final Resume resume = Fixtures.tailored().resume();
+    assertThat(nameX(resume, "executive", photo)).isGreaterThan(48 + 72);
+    assertThat(nameX(resume, "timeline", photo)).isGreaterThan(48 + 72);
+    assertThat(nameX(resume, "classic", photo))
+        .isEqualTo(48, org.assertj.core.data.Offset.offset(1.0));
+    assertThat(nameX(resume, "compact", photo))
+        .isEqualTo(48, org.assertj.core.data.Offset.offset(1.0));
+    assertThat(nameX(resume, "executive", new byte[0]))
+        .isEqualTo(48, org.assertj.core.data.Offset.offset(1.0));
+  }
+
+  private static double nameX(final Resume resume, final String style, final byte[] photo)
+      throws Exception {
+    final byte[] pdf = PdfResume.render(resume, Style.find(style).orElseThrow(), 1.0, photo).pdf();
+    final double[] x = {-1};
+    try (PDDocument doc = Loader.loadPDF(pdf)) {
+      new org.apache.pdfbox.text.PDFTextStripper() {
+        @Override
+        protected void processTextPosition(final org.apache.pdfbox.text.TextPosition t) {
+          if (x[0] < 0 && "J".equals(t.getUnicode())) {
+            x[0] = t.getXDirAdj();
+          }
+        }
+      }.getText(doc);
+    }
+    return x[0];
+  }
+
+  @Test
   void aWordHeaderIsReadWithTheBody() throws Exception {
     try (XWPFDocument doc = new XWPFDocument();
         ByteArrayOutputStream out = new ByteArrayOutputStream()) {

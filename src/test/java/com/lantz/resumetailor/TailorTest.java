@@ -50,7 +50,33 @@ class TailorTest {
   @Test
   void skillsAreOrderedAndNoneIsAdded() {
     assertThat(Fixtures.tailored().resume().skills())
-        .containsExactly("Spring", "Java", "PostgreSQL", "Python", "Docker");
+        .containsExactly("Spring", "Java", "PostgreSQL");
+    assertThat(Fixtures.tailored().changes())
+        .contains(
+            new Tailored.Change(
+                "Skills",
+                Tailored.Kind.LEFT_OUT,
+                "Python, Docker",
+                "(not in the job or related to it)"));
+  }
+
+  @Test
+  void noMoreThanTwelveSkillsAreKept() throws Exception {
+    final java.util.List<String> many =
+        java.util.stream.IntStream.rangeClosed(1, 15).mapToObj(i -> "Skill" + i).toList();
+    final Resume r = Fixtures.resume();
+    final Resume wide =
+        new Resume(r.name(), r.contact(), r.summary(), r.roles(), many, r.education(), r.other());
+    final String plan =
+        "{\"roles\": [], \"skills\": ["
+            + many.stream()
+                .map(x -> "\"" + x + "\"")
+                .collect(java.util.stream.Collectors.joining(","))
+            + "]}";
+    final Tailored t =
+        new Tailor(Fixtures.model(Fixtures.PARSED, Fixtures.JOB_JSON, plan, ""))
+            .tailor(wide, Fixtures.JOB);
+    assertThat(t.resume().skills()).hasSize(12).startsWith("Skill1").endsWith("Skill12");
   }
 
   @Test

@@ -129,7 +129,7 @@ class ResumeControllerTest {
   void listsTheStyles() throws Exception {
     mvc.perform(get("/api/styles"))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.length()").value(7))
+        .andExpect(jsonPath("$.length()").value(6))
         .andExpect(jsonPath("$[0].id").value("classic"));
   }
 
@@ -149,7 +149,8 @@ class ResumeControllerTest {
           "resume.pdf?style=modern&pages=2",
           "resume.docx?style=bold",
           "letter.pdf?style=executive",
-          "letter.docx"
+          "letter.docx",
+          "letter.txt"
         }) {
       final byte[] bytes =
           mvc.perform(get("/api/works/" + id + "/" + path))
@@ -157,7 +158,7 @@ class ResumeControllerTest {
               .andReturn()
               .getResponse()
               .getContentAsByteArray();
-      assertThat(bytes.length).as(path).isGreaterThan(500);
+      assertThat(bytes.length).as(path).isGreaterThan(path.endsWith(".txt") ? 50 : 500);
     }
     mvc.perform(get("/api/works/" + id + "/resume.pdf?pages=9")).andExpect(status().isOk());
     mvc.perform(get("/api/works/" + id + "/resume.pdf?pages=0")).andExpect(status().isOk());

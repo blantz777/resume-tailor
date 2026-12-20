@@ -25,8 +25,9 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 /**
- * A headshot made ready for a resume: cut square from the middle, scaled down and masked to a
- * circle, as a PNG whose corners are clear. Kept in memory with the work and never written to disk.
+ * A headshot made ready for a resume: cut square from the middle and scaled down, as a PNG; {@link
+ * #shaped} makes it round for the styles that want that. Kept in memory with the work and never
+ * written to disk.
  */
 final class Photo {
 
@@ -44,7 +45,7 @@ final class Photo {
   }
 
   static final int SIDE = 360;
-  private static final int MOST_BYTES = 8_000_000;
+  private static final int MOST_BYTES = 5_000_000;
 
   private Photo() {}
 
@@ -52,12 +53,12 @@ final class Photo {
    * Makes a headshot.
    *
    * @param bytes the uploaded image (JPEG, PNG or GIF)
-   * @return the circular PNG
+   * @return the square PNG
    * @throws Unusable if it is too big or is not an image
    */
   static byte[] prepare(final byte[] bytes) throws Unusable {
     if (bytes.length > MOST_BYTES) {
-      throw new Unusable("That photo is too big; use one under 8 MB.");
+      throw new Unusable("That photo is too big; use one under 5 MB.");
     }
     final BufferedImage source;
     try {
@@ -73,16 +74,43 @@ final class Photo {
     final int y = (source.getHeight() - square) / 4;
     final BufferedImage out = new BufferedImage(SIDE, SIDE, BufferedImage.TYPE_INT_ARGB);
     final var g = out.createGraphics();
-    g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
     g.setRenderingHint(
         RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-    g.setClip(new Ellipse2D.Double(0, 0, SIDE, SIDE));
     g.setColor(Color.WHITE);
     g.fillRect(0, 0, SIDE, SIDE);
     g.drawImage(source.getSubimage(x, y, square, square), 0, 0, SIDE, SIDE, null);
     g.dispose();
+    return png(out);
+  }
+
+  /**
+   * The photo as a style wants it.
+   *
+   * @param square the prepared square PNG
+   * @param style the style it goes in
+   * @return the same, or masked to a circle with clear corners
+   */
+  static byte[] shaped(final byte[] square, final Style style) {
+    if (square.length == 0 || style.photoSquare()) {
+      return square;
+    }
+    try {
+      final BufferedImage in = ImageIO.read(new ByteArrayInputStream(square));
+      final BufferedImage out = new BufferedImage(SIDE, SIDE, BufferedImage.TYPE_INT_ARGB);
+      final var g = out.createGraphics();
+      g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+      g.setClip(new Ellipse2D.Double(0, 0, SIDE, SIDE));
+      g.drawImage(in, 0, 0, null);
+      g.dispose();
+      return png(out);
+    } catch (IOException | Unusable e) {
+      throw new IllegalStateException(e);
+    }
+  }
+
+  private static byte[] png(final BufferedImage image) throws Unusable {
     try (ByteArrayOutputStream png = new ByteArrayOutputStream()) {
-      ImageIO.write(out, "png", png);
+      ImageIO.write(image, "png", png);
       return png.toByteArray();
     } catch (IOException e) {
       throw new Unusable("That photo could not be used.", e);

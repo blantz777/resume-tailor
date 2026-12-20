@@ -39,12 +39,20 @@ class PhotoTest {
   }
 
   @Test
-  void aPhotoBecomesARoundSquarePngWithClearCorners() throws Exception {
-    final BufferedImage out = ImageIO.read(new ByteArrayInputStream(Photo.prepare(jpeg(800, 500))));
+  void aPhotoBecomesASquarePngAndRoundWhereTheStyleSaysSo() throws Exception {
+    final byte[] square = Photo.prepare(jpeg(800, 500));
+    final BufferedImage out = ImageIO.read(new ByteArrayInputStream(square));
     assertThat(out.getWidth()).isEqualTo(Photo.SIDE);
     assertThat(out.getHeight()).isEqualTo(Photo.SIDE);
-    assertThat(out.getRGB(0, 0) >>> 24).isZero();
-    assertThat(out.getRGB(Photo.SIDE / 2, Photo.SIDE / 2) >>> 24).isEqualTo(255);
+    assertThat(out.getRGB(0, 0) >>> 24).isEqualTo(255);
+    final BufferedImage round =
+        ImageIO.read(
+            new ByteArrayInputStream(Photo.shaped(square, Style.find("classic").orElseThrow())));
+    assertThat(round.getRGB(0, 0) >>> 24).isZero();
+    assertThat(round.getRGB(Photo.SIDE / 2, Photo.SIDE / 2) >>> 24).isEqualTo(255);
+    assertThat(Photo.shaped(square, Style.find("executive").orElseThrow())).isSameAs(square);
+    final byte[] none = new byte[0];
+    assertThat(Photo.shaped(none, Style.find("classic").orElseThrow())).isSameAs(none);
     assertThat(Photo.prepare(jpeg(300, 900))).isNotEmpty();
   }
 
@@ -54,7 +62,7 @@ class PhotoTest {
             () -> Photo.prepare("not a picture".getBytes(java.nio.charset.StandardCharsets.UTF_8)))
         .isInstanceOf(Photo.Unusable.class)
         .hasMessageContaining("could not be read");
-    assertThatThrownBy(() -> Photo.prepare(new byte[8_000_001]))
+    assertThatThrownBy(() -> Photo.prepare(new byte[5_000_001]))
         .isInstanceOf(Photo.Unusable.class)
         .hasMessageContaining("too big");
   }

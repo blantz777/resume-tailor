@@ -36,6 +36,8 @@ import java.util.Optional;
  * @param datesRight a job's dates at the right edge of its title line (else on a line of their own)
  * @param datesLeft a job's dates in a column at the left, its title and points beside them
  * @param darkSide the side column is filled with the accent colour, its text white
+ * @param photoLeft a photo sits at the left of the name and contact lines (else at the right)
+ * @param photoSquare a photo is cropped square (else round)
  * @param size the text size in points at full scale
  */
 public record Style(
@@ -53,6 +55,8 @@ public record Style(
     boolean datesRight,
     boolean datesLeft,
     boolean darkSide,
+    boolean photoLeft,
+    boolean photoSquare,
     double size) {
 
   /** The styles on offer. */
@@ -61,7 +65,7 @@ public record Style(
           new Style(
               "classic",
               "Classic",
-              "Plain and conservative: law, finance, government, most traditional employers.",
+              "Plain and conservative, photo at the right: law, finance, government, most traditional employers.",
               true,
               0x000000,
               true,
@@ -71,6 +75,8 @@ public record Style(
               false,
               false,
               true,
+              false,
+              false,
               false,
               false,
               11),
@@ -89,11 +95,13 @@ public record Style(
               false,
               false,
               true,
+              false,
+              false,
               10.5),
           new Style(
               "timeline",
               "Timeline",
-              "Dates in a column down the left, jobs beside them, a green accent: clear career progression.",
+              "Dates in a column down the left, jobs beside them, a green accent, photo at the left: clear career progression.",
               false,
               0x2F6B3F,
               false,
@@ -102,6 +110,8 @@ public record Style(
               false,
               false,
               false,
+              false,
+              true,
               false,
               true,
               false,
@@ -121,11 +131,13 @@ public record Style(
               true,
               false,
               false,
+              false,
+              false,
               10.5),
           new Style(
               "executive",
               "Executive",
-              "Serif with a navy name and ruled capital headings, left aligned: senior management, consulting, finance.",
+              "Serif with a navy name and ruled capital headings, a square photo at the left: senior management, consulting, finance.",
               true,
               0x1B365D,
               false,
@@ -137,11 +149,13 @@ public record Style(
               true,
               false,
               false,
+              true,
+              true,
               11),
           new Style(
               "compact",
               "Compact",
-              "Small, dense and teal: a long career that has to fit two pages.",
+              "Small, dense and teal, photo at the right: a long career that has to fit two pages.",
               false,
               0x0F766E,
               false,
@@ -153,23 +167,9 @@ public record Style(
               true,
               false,
               false,
-              9.5),
-          new Style(
-              "minimal",
-              "Minimal",
-              "Spaced capital headings in grey, no lines, lots of air: design, writing, a short resume.",
-              false,
-              0x444444,
               false,
               false,
-              true,
-              false,
-              false,
-              false,
-              false,
-              false,
-              false,
-              10.5));
+              9.5));
 
   /** The style with an id. */
   public static Optional<Style> find(final String id) {

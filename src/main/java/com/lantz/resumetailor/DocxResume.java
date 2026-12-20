@@ -83,7 +83,7 @@ final class DocxResume {
         ByteArrayOutputStream out = new ByteArrayOutputStream()) {
       final Writer w = new Writer(doc, style, scale);
       margins(doc);
-      w.photo(photo);
+      w.photo(Photo.shaped(photo, style));
       w.line(resume.name(), true, w.base() * 2.2, color(style), style.centered());
       w.line(String.join("  |  ", resume.contact()), false, w.base(), "555555", style.centered());
       w.paragraphs("Summary", List.of(resume.summary()));
@@ -184,7 +184,10 @@ final class DocxResume {
         return;
       }
       final XWPFParagraph p = doc.createParagraph();
-      p.setAlignment(style.centered() ? ParagraphAlignment.CENTER : ParagraphAlignment.LEFT);
+      p.setAlignment(
+          style.photoLeft() || style.sidebar()
+              ? ParagraphAlignment.LEFT
+              : ParagraphAlignment.RIGHT);
       try {
         p.createRun()
             .addPicture(

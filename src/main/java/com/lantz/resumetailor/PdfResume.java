@@ -54,7 +54,7 @@ final class PdfResume {
       final byte[] photo,
       final PdfWriter w) {
     this.resume = resume;
-    this.photo = photo;
+    this.photo = Photo.shaped(photo, style);
     this.style = style;
     this.w = w;
     this.fonts = style.serif() ? PdfWriter.SERIF : PdfWriter.SANS;
@@ -175,7 +175,8 @@ final class PdfResume {
     }
     final double headTop = w.top();
     if (photo.length > 0) {
-      w.image(photo, w.width() - MARGIN - HEAD_PHOTO, headTop, HEAD_PHOTO);
+      w.image(
+          photo, style.photoLeft() ? MARGIN : w.width() - MARGIN - HEAD_PHOTO, headTop, HEAD_PHOTO);
     }
     w.write(
         name,
@@ -230,8 +231,16 @@ final class PdfResume {
   }
 
   private double centeredX(final String text, final PDFont font, final double fontSize) {
-    return style.centered() && photo.length == 0
-        ? (w.width() - PdfWriter.measure(text, font, fontSize)) / 2
+    if (style.centered() && photo.length == 0) {
+      return (w.width() - PdfWriter.measure(text, font, fontSize)) / 2;
+    }
+    return textX();
+  }
+
+  /** Where the name and contact lines start: after a photo at the left, else at the margin. */
+  private double textX() {
+    return photo.length > 0 && style.photoLeft() && !style.sidebar() && !style.band()
+        ? MARGIN + HEAD_PHOTO + GAP
         : MARGIN;
   }
 

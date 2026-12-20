@@ -77,7 +77,7 @@ class RenderTest {
     final Style first =
         new Style(
             "first", "First", "", true, 0, false, false, false, false, false, true, true, false,
-            false, 11);
+            false, false, false, 11);
     assertThat(plain.educationFirst()).isFalse();
     final String academic = textOf(PdfResume.render(resume, first, 1.0).pdf());
     final String classic =
@@ -237,6 +237,6 @@ class RenderTest {
   void stylesCanBeLookedUp() {
     assertThat(Style.find("bold")).isPresent();
     assertThat(Style.find("nope")).isEmpty();
-    assertThat(Style.ALL).hasSize(7);
+    assertThat(Style.ALL).hasSize(6);
   }
 }
