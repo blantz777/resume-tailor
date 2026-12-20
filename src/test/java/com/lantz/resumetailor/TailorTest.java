@@ -212,4 +212,16 @@ class TailorTest {
             .count();
     assertThat(handled).isEqualTo(1);
   }
+
+  @Test
+  void anEmptySummaryInThePlanKeepsTheOriginal() throws Exception {
+    final Tailored t =
+        with(
+            Fixtures.PLAN.replace(
+                "\"summary\": \"Backend engineer with experience building payment systems.\"",
+                "\"summary\": \"\""));
+    assertThat(t.resume().summary())
+        .isEqualTo("Backend engineer with experience building payment systems.");
+    assertThat(t.notes()).noneMatch(n -> n.startsWith("Kept the original summary"));
+  }
 }
