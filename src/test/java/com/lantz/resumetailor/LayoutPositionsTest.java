@@ -140,6 +140,7 @@ class LayoutPositionsTest {
         darkSide,
         photoLeft,
         false,
+        false,
         11);
   }
 
@@ -443,7 +444,7 @@ class LayoutPositionsTest {
     final Style band =
         new Style(
             "c", "C", "", false, 0x7A1F3D, true, false, false, false, true, false, true, false,
-            false, false, false, 11);
+            false, false, false, false, 11);
     final List<Line> lines = lines(PdfResume.render(Fixtures.resume(), band, 1.0).pdf(), 1);
     assertThat(find(lines, "Portland").x()).isEqualTo(MARGIN, within(0.5));
   }
@@ -479,7 +480,7 @@ class LayoutPositionsTest {
     final Style plain =
         new Style(
             "c", "C", "", false, 0, false, false, false, false, false, false, false, false, false,
-            false, false, 11);
+            false, false, false, 11);
     final List<Line> lines = lines(PdfResume.render(Fixtures.resume(), plain, 1.0).pdf(), 1);
     final Line dates = find(lines, "2019-2023");
     final Line title = find(lines, "Senior Engineer");

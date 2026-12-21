@@ -77,7 +77,7 @@ class RenderTest {
     final Style first =
         new Style(
             "first", "First", "", true, 0, false, false, false, false, false, true, true, false,
-            false, false, false, 11);
+            false, false, false, false, 11);
     assertThat(plain.educationFirst()).isFalse();
     final String academic = textOf(PdfResume.render(resume, first, 1.0).pdf());
     final String classic =
@@ -213,8 +213,9 @@ class RenderTest {
             base.other());
     final String text = textOf(PdfResume.render(odd, Style.ALL.get(0), 1.0).pdf());
     assertThat(text).contains("José", "Ünal", "??");
-    assertThat(PdfWriter.encodable("a b\tc", PdfWriter.SANS.regular())).isEqualTo("a b c");
-    assertThat(PdfWriter.encodable("ā", PdfWriter.SANS.regular())).isEqualTo("a");
+    assertThat(PdfWriter.encodable("a b\tc", Fixtures.SANS.regular())).isEqualTo("a b c");
+    assertThat(PdfWriter.encodable("ā", Fixtures.SANS.regular())).isEqualTo("ā");
+    assertThat(PdfWriter.encodable("\u2260", Fixtures.SANS.regular())).isEqualTo("=");
   }
 
   @Test
@@ -252,8 +253,8 @@ class RenderTest {
     final String full = documentXml(DocxResume.write(resume, style, 1.0));
     final String small = documentXml(DocxResume.write(resume, style, 0.9));
     assertThat(full).contains("w:pgSz", "w:w=\"12240\"", "w:left=\"960\"", "w:top=\"960\"");
-    assertThat(full).contains("w:sz w:val=\"48\"");
-    assertThat(small).contains("w:sz w:val=\"44\"").doesNotContain("w:sz w:val=\"48\"");
+    assertThat(full).contains("w:sz w:val=\"46\"");
+    assertThat(small).contains("w:sz w:val=\"42\"").doesNotContain("w:sz w:val=\"46\"");
   }
 
   private static String documentXml(final byte[] docx) throws Exception {

@@ -129,7 +129,7 @@ class ControllerEdgesTest {
       final Style style =
           new Style(
               "c", "C", "", false, 0, false, false, false, false, false, first, true, false, false,
-              false, false, 11);
+              false, false, false, 11);
       try (XWPFDocument d = docx(resume, style, new byte[0])) {
         final int education = indexOf(d, "Education");
         final int experience = indexOf(d, "Experience");

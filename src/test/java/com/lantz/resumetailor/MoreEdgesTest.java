@@ -170,7 +170,7 @@ class MoreEdgesTest {
 
   @Test
   void extraSpacesInATextAreNotWords() {
-    assertThat(PdfWriter.wrap("one  two   three", PdfWriter.SANS.regular(), 11, 500))
+    assertThat(PdfWriter.wrap("one  two   three", Fixtures.SANS.regular(), 11, 500))
         .containsExactly("one two three");
   }
 

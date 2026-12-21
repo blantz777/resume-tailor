@@ -18,38 +18,112 @@ package com.lantz.resumetailor;
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.text.Normalizer;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import org.apache.fontbox.ttf.TTFParser;
+import org.apache.fontbox.ttf.TrueTypeFont;
+import org.apache.pdfbox.io.RandomAccessReadBuffer;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDFont;
-import org.apache.pdfbox.pdmodel.font.PDType1Font;
-import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
+import org.apache.pdfbox.pdmodel.font.PDType0Font;
 import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 
 /**
- * Draws text onto Letter pages with PDFBox's standard fonts, a line at a time from the top down,
- * starting a new page when one is full. Text is real text (never a picture) in the order it is
- * written.
+ * Draws text onto Letter pages in embedded Noto fonts, a line at a time from the top down, starting
+ * a new page when one is full. Text is real text (never a picture) in the order it is written.
  */
 final class PdfWriter implements AutoCloseable {
 
-  /** The fonts of one family. */
-  record Fonts(PDFont regular, PDFont bold, PDFont italic) {}
+  /**
+   * The font files, read from the jar once. A parsed file is shared by every document; each
+   * document embeds only the letters it uses.
+   */
+  private static final Map<String, TrueTypeFont> PARSED = new ConcurrentHashMap<>();
 
-  static final Fonts SERIF =
-      new Fonts(
-          new PDType1Font(Standard14Fonts.FontName.TIMES_ROMAN),
-          new PDType1Font(Standard14Fonts.FontName.TIMES_BOLD),
-          new PDType1Font(Standard14Fonts.FontName.TIMES_ITALIC));
-  static final Fonts SANS =
-      new Fonts(
-          new PDType1Font(Standard14Fonts.FontName.HELVETICA),
-          new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD),
-          new PDType1Font(Standard14Fonts.FontName.HELVETICA_OBLIQUE));
+  /** One document at a time is saved: saving reads the shared font files. */
+  private static final Object SAVING = new Object();
+
+  /**
+   * The fonts of one family, embedded in this writer's document. A weight is embedded when first
+   * asked for, so a document carries only the weights it uses.
+   */
+  final class Fonts {
+    private final String family;
+    private final Map<String, PDFont> embedded = new HashMap<>();
+
+    private Fonts(final String family) {
+      this.family = family;
+    }
+
+    PDFont light() {
+      return weight("Light");
+    }
+
+    PDFont regular() {
+      return weight("Regular");
+    }
+
+    PDFont italic() {
+      return weight("Italic");
+    }
+
+    PDFont semibold() {
+      return weight("SemiBold");
+    }
+
+    PDFont bold() {
+      return weight("Bold");
+    }
+
+    private PDFont weight(final String weight) {
+      return embedded.computeIfAbsent(
+          weight,
+          k -> {
+            try {
+              return PDType0Font.load(document, parsed(family + "-" + k), true);
+            } catch (IOException e) {
+              throw new UncheckedIOException(e);
+            }
+          });
+    }
+  }
+
+  private static TrueTypeFont parsed(final String name) {
+    return PARSED.computeIfAbsent(
+        name,
+        k -> {
+          try (InputStream in = PdfWriter.class.getResourceAsStream("/fonts/" + k + ".ttf")) {
+            return new TTFParser().parse(new RandomAccessReadBuffer(plain(in.readAllBytes())));
+          } catch (IOException e) {
+            throw new UncheckedIOException(e);
+          }
+        });
+  }
+
+  /**
+   * A font file's bytes with its glyph-substitution table hidden (its name in the file's table list
+   * changed), so PDFBox draws each letter as its own glyph: no "fi" ligature, which a reader of the
+   * PDF's text could lose, and none of the slow substitution work on every line.
+   */
+  static byte[] plain(final byte[] ttf) {
+    final int tables = (ttf[4] & 0xFF) << 8 | ttf[5] & 0xFF;
+    for (int i = 0; i < tables; i++) {
+      final int at = 12 + 16 * i;
+      if (ttf[at] == 'G' && ttf[at + 1] == 'S' && ttf[at + 2] == 'U' && ttf[at + 3] == 'B') {
+        ttf[at] = 'x';
+      }
+    }
+    return ttf;
+  }
 
   private static final PDRectangle PAGE = PDRectangle.LETTER;
 
@@ -58,10 +132,19 @@ final class PdfWriter implements AutoCloseable {
   private boolean open;
   private final double margin;
   private double y;
+  private final Map<Boolean, Fonts> families = new HashMap<>();
 
   PdfWriter(final double margin) throws IOException {
     this.margin = margin;
     newPage();
+  }
+
+  /**
+   * A family's fonts: Noto Serif or Noto Sans, read from the jar and embedded (only the letters
+   * used) in this document.
+   */
+  Fonts fonts(final boolean serifFamily) {
+    return families.computeIfAbsent(serifFamily, k -> new Fonts(k ? "NotoSerif" : "NotoSans"));
   }
 
   /** How many pages so far. */
@@ -92,9 +175,17 @@ final class PdfWriter implements AutoCloseable {
     return y - margin;
   }
 
-  /** Starts a new page when the next block of this height does not fit. */
+  /** The room on an empty page between its margins. */
+  double pageRoom() {
+    return PAGE.getHeight() - 2 * margin;
+  }
+
+  /**
+   * Starts a new page when the next block of this height does not fit here but would on an empty
+   * page (a block taller than a page starts where it is).
+   */
   void need(final double block) throws IOException {
-    if (room() < block) {
+    if (room() < block && block <= pageRoom()) {
       newPage();
     }
   }
@@ -156,9 +247,22 @@ final class PdfWriter implements AutoCloseable {
   /** Writes text at the current baseline without moving down (a date at the right edge). */
   void put(final String text, final PDFont font, final double size, final double x, final int rgb)
       throws IOException {
+    put(text, font, size, x, rgb, 0);
+  }
+
+  /** Writes text at the current baseline with extra space between its letters (a heading). */
+  void put(
+      final String text,
+      final PDFont font,
+      final double size,
+      final double x,
+      final int rgb,
+      final double tracking)
+      throws IOException {
     stream.setNonStrokingColor(new Color(rgb));
     stream.beginText();
     stream.setFont(font, (float) size);
+    stream.setCharacterSpacing((float) tracking);
     stream.newLineAtOffset((float) x, (float) y);
     stream.showText(encodable(text, font));
     stream.endText();
@@ -168,23 +272,32 @@ final class PdfWriter implements AutoCloseable {
     y -= points;
   }
 
-  /** Breaks a text into lines no wider than a width. */
+  /**
+   * Breaks a text into lines no wider than a width. Each word is measured once and the widths added
+   * up, in the font's own units so the sum is exact.
+   */
   static List<String> wrap(
       final String text, final PDFont font, final double size, final double width) {
     final List<String> lines = new ArrayList<>();
     final StringBuilder line = new StringBuilder();
+    final double space = units(" ", font);
+    double used = 0;
     for (final String word : text.strip().split("\\s+")) {
       if (word.isEmpty()) {
         continue;
       }
-      final String tryLine = line.isEmpty() ? word : line + " " + word;
-      if (line.isEmpty() || measure(tryLine, font, size) <= width) {
-        line.setLength(0);
-        line.append(tryLine);
+      final double wide = units(word, font);
+      if (line.isEmpty()) {
+        line.append(word);
+        used = wide;
+      } else if ((used + space + wide) / 1000.0 * size <= width) {
+        line.append(' ').append(word);
+        used += space + wide;
       } else {
         lines.add(line.toString());
         line.setLength(0);
         line.append(word);
+        used = wide;
       }
     }
     if (!line.isEmpty()) {
@@ -194,8 +307,13 @@ final class PdfWriter implements AutoCloseable {
   }
 
   static double measure(final String text, final PDFont font, final double size) {
+    return units(text, font) / 1000.0 * size;
+  }
+
+  /** A text's width in the font's units (thousandths of the type size). */
+  private static double units(final String text, final PDFont font) {
     try {
-      return font.getStringWidth(encodable(text, font)) / 1000.0 * size;
+      return font.getStringWidth(encodable(text, font));
     } catch (IOException e) {
       throw new IllegalStateException(e);
     }
@@ -234,7 +352,9 @@ final class PdfWriter implements AutoCloseable {
     stream.close();
     open = false;
     final ByteArrayOutputStream out = new ByteArrayOutputStream();
-    document.save(out);
+    synchronized (SAVING) {
+      document.save(out);
+    }
     return out.toByteArray();
   }
 

@@ -25,7 +25,7 @@ import java.util.Optional;
  * @param id the style's name in addresses
  * @param label its name on the page
  * @param blurb what it suits, one sentence
- * @param serif Times for the text if true, else Helvetica
+ * @param serif Noto Serif for the text if true, else Noto Sans
  * @param accent the colour of the name and headings, as 0xRRGGBB
  * @param centered the name and contact lines are centred
  * @param rule a line under each heading
@@ -38,6 +38,7 @@ import java.util.Optional;
  * @param darkSide the side column is filled with the accent colour, its text white
  * @param photoLeft a photo sits at the left of the name and contact lines (else at the right)
  * @param photoSquare a photo is cropped square (else round)
+ * @param lightName the name is set thin (else bold)
  * @param size the text size in points at full scale
  */
 public record Style(
@@ -57,6 +58,7 @@ public record Style(
     boolean darkSide,
     boolean photoLeft,
     boolean photoSquare,
+    boolean lightName,
     double size) {
 
   /** The styles on offer. */
@@ -79,7 +81,8 @@ public record Style(
               false,
               false,
               false,
-              11),
+              false,
+              10.5),
           new Style(
               "modern",
               "Modern",
@@ -97,7 +100,8 @@ public record Style(
               true,
               false,
               false,
-              10.5),
+              true,
+              10),
           new Style(
               "timeline",
               "Timeline",
@@ -115,7 +119,8 @@ public record Style(
               false,
               true,
               false,
-              10.5),
+              false,
+              10),
           new Style(
               "bold",
               "Bold",
@@ -133,7 +138,8 @@ public record Style(
               false,
               false,
               false,
-              10.5),
+              false,
+              10),
           new Style(
               "executive",
               "Executive",
@@ -151,7 +157,8 @@ public record Style(
               false,
               true,
               true,
-              11),
+              false,
+              10.5),
           new Style(
               "compact",
               "Compact",
@@ -169,7 +176,8 @@ public record Style(
               false,
               false,
               false,
-              9.5));
+              true,
+              9));
 
   /** The style with an id. */
   public static Optional<Style> find(final String id) {

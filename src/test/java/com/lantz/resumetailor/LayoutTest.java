@@ -168,11 +168,12 @@ class LayoutTest {
     final Style style = Style.ALL.get(0);
     final double width = 612 - 2 * 48;
     final String dates = "2019-2023";
-    final double datesWidth = PdfWriter.measure(dates, PdfWriter.SERIF.italic(), style.size());
+    final double datesWidth =
+        PdfWriter.measure(dates, Fixtures.SERIF.regular(), style.size() * 0.88);
     boolean checkedTight = false;
     for (int n = 20; n < 200; n++) {
       final String title = "Engineer " + "i".repeat(n);
-      final double titleWidth = PdfWriter.measure(title, PdfWriter.SERIF.bold(), style.size());
+      final double titleWidth = PdfWriter.measure(title, Fixtures.SERIF.bold(), style.size());
       final double free = width - titleWidth - datesWidth;
       final Resume resume =
           new Resume(

@@ -43,8 +43,8 @@ final class PdfLetter {
   static byte[] render(
       final String name, final List<String> contact, final String body, final Style style)
       throws IOException {
-    final PdfWriter.Fonts fonts = style.serif() ? PdfWriter.SERIF : PdfWriter.SANS;
     try (PdfWriter w = new PdfWriter(MARGIN)) {
+      final PdfWriter.Fonts fonts = w.fonts(style.serif());
       w.write(name, fonts.bold(), SIZE * 1.6, MARGIN, style.accent(), SIZE * 1.9);
       for (final String line :
           PdfWriter.wrap(

@@ -3,14 +3,14 @@
 <w:body>
 <w:p>
 <w:pPr>
-<w:spacing w:after="92"/>
+<w:spacing w:after="88"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="46"/>
+<w:sz w:val="44"/>
 <w:color w:val="7A1F3D"/>
 </w:rPr>
 <w:t>Jane Doe</w:t>
@@ -18,14 +18,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="555555"/>
 </w:rPr>
 <w:t>Portland, OR  |  jane.doe@example.com  |  555-0100</w:t>
@@ -33,14 +33,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="47"/>
+<w:spacing w:after="45"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="24"/>
+<w:sz w:val="22"/>
 <w:color w:val="7A1F3D"/>
 </w:rPr>
 <w:t>SUMMARY</w:t>
@@ -48,14 +48,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Backend engineer with experience building payment systems.</w:t>
@@ -63,14 +63,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="47"/>
+<w:spacing w:after="45"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="24"/>
+<w:sz w:val="22"/>
 <w:color w:val="7A1F3D"/>
 </w:rPr>
 <w:t>EXPERIENCE</w:t>
@@ -78,14 +78,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Senior Engineer, Acme Payments  (2019-2023)</w:t>
@@ -99,7 +99,7 @@
 <w:r>
 <w:rPr>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 </w:rPr>
 <w:t>•	Built a settlement service in Java and Spring that processed 2 million transactions a day.</w:t>
 </w:r>
@@ -112,7 +112,7 @@
 <w:r>
 <w:rPr>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 </w:rPr>
 <w:t>•	Led a team of 4 engineers through a migration to PostgreSQL.</w:t>
 </w:r>
@@ -125,21 +125,21 @@
 <w:r>
 <w:rPr>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 </w:rPr>
 <w:t>•	Wrote the on-call runbook.</w:t>
 </w:r>
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Engineer, Widget Co  (2015-2019)</w:t>
@@ -153,7 +153,7 @@
 <w:r>
 <w:rPr>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 </w:rPr>
 <w:t>•	Maintained the order API in Python.</w:t>
 </w:r>
@@ -166,21 +166,21 @@
 <w:r>
 <w:rPr>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 </w:rPr>
 <w:t>•	Reduced build times by 30% with caching.</w:t>
 </w:r>
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="47"/>
+<w:spacing w:after="45"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="24"/>
+<w:sz w:val="22"/>
 <w:color w:val="7A1F3D"/>
 </w:rPr>
 <w:t>SKILLS</w:t>
@@ -188,14 +188,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Skill0, Skill1, Skill2, Skill3, Skill4, Skill5, Skill6, Skill7, Skill8, Skill9, Skill10, Skill11, Skill12, Skill13, Skill14, Skill15, Skill16, Skill17, Skill18, Skill19, Skill20, Skill21, Skill22, Skill23, Skill24, Skill25, Skill26, Skill27, Skill28, Skill29, Skill30, Skill31, Skill32, Skill33, Skill34, Skill35, Skill36, Skill37, Skill38, Skill39, Skill40, Skill41, Skill42, Skill43, Skill44, Skill45, Skill46, Skill47, Skill48, Skill49, Skill50, Skill51, Skill52, Skill53, Skill54, Skill55, Skill56, Skill57, Skill58, Skill59, Skill60, Skill61, Skill62, Skill63, Skill64, Skill65, Skill66, Skill67, Skill68, Skill69, Skill70, Skill71, Skill72, Skill73, Skill74, Skill75, Skill76, Skill77, Skill78, Skill79, Skill80, Skill81, Skill82, Skill83, Skill84, Skill85, Skill86, Skill87, Skill88, Skill89, Skill90, Skill91, Skill92, Skill93, Skill94, Skill95, Skill96, Skill97, Skill98, Skill99, Skill100, Skill101, Skill102, Skill103, Skill104, Skill105, Skill106, Skill107, Skill108, Skill109, Skill110, Skill111, Skill112, Skill113, Skill114, Skill115, Skill116, Skill117, Skill118, Skill119, Skill120, Skill121, Skill122, Skill123, Skill124, Skill125, Skill126, Skill127, Skill128, Skill129, Skill130, Skill131, Skill132, Skill133, Skill134, Skill135, Skill136, Skill137, Skill138, Skill139, Skill140, Skill141, Skill142, Skill143, Skill144, Skill145, Skill146, Skill147, Skill148, Skill149, Skill150, Skill151, Skill152, Skill153, Skill154, Skill155, Skill156, Skill157, Skill158, Skill159, Skill160, Skill161, Skill162, Skill163, Skill164, Skill165, Skill166, Skill167, Skill168, Skill169, Skill170, Skill171, Skill172, Skill173, Skill174, Skill175, Skill176, Skill177, Skill178, Skill179, Skill180, Skill181, Skill182, Skill183, Skill184, Skill185, Skill186, Skill187, Skill188, Skill189, Skill190, Skill191, Skill192, Skill193, Skill194, Skill195, Skill196, Skill197, Skill198, Skill199, Skill200, Skill201, Skill202, Skill203, Skill204, Skill205, Skill206, Skill207, Skill208, Skill209, Skill210, Skill211, Skill212, Skill213, Skill214, Skill215, Skill216, Skill217, Skill218, Skill219, Skill220, Skill221, Skill222, Skill223, Skill224, Skill225, Skill226, Skill227, Skill228, Skill229, Skill230, Skill231, Skill232, Skill233, Skill234, Skill235, Skill236, Skill237, Skill238, Skill239, Skill240, Skill241, Skill242, Skill243, Skill244, Skill245, Skill246, Skill247, Skill248, Skill249, Skill250, Skill251, Skill252, Skill253, Skill254, Skill255, Skill256, Skill257, Skill258, Skill259, Skill260, Skill261, Skill262, Skill263, Skill264, Skill265, Skill266, Skill267, Skill268, Skill269, Skill270, Skill271, Skill272, Skill273, Skill274, Skill275, Skill276, Skill277, Skill278, Skill279, Skill280, Skill281, Skill282, Skill283, Skill284, Skill285, Skill286, Skill287, Skill288, Skill289, Skill290, Skill291, Skill292, Skill293, Skill294, Skill295, Skill296, Skill297, Skill298, Skill299, Skill300, Skill301, Skill302, Skill303, Skill304, Skill305, Skill306, Skill307, Skill308, Skill309, Skill310, Skill311, Skill312, Skill313, Skill314, Skill315, Skill316, Skill317, Skill318, Skill319, Skill320, Skill321, Skill322, Skill323, Skill324, Skill325, Skill326, Skill327, Skill328, Skill329, Skill330, Skill331, Skill332, Skill333, Skill334, Skill335, Skill336, Skill337, Skill338, Skill339, Skill340, Skill341, Skill342, Skill343, Skill344, Skill345, Skill346, Skill347, Skill348, Skill349, Skill350, Skill351, Skill352, Skill353, Skill354, Skill355, Skill356, Skill357, Skill358, Skill359, Skill360, Skill361, Skill362, Skill363, Skill364, Skill365, Skill366, Skill367, Skill368, Skill369, Skill370, Skill371, Skill372, Skill373, Skill374, Skill375, Skill376, Skill377, Skill378, Skill379, Skill380, Skill381, Skill382, Skill383, Skill384, Skill385, Skill386, Skill387, Skill388, Skill389, Skill390, Skill391, Skill392, Skill393, Skill394, Skill395, Skill396, Skill397, Skill398, Skill399</w:t>
@@ -203,14 +203,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="47"/>
+<w:spacing w:after="45"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="24"/>
+<w:sz w:val="22"/>
 <w:color w:val="7A1F3D"/>
 </w:rPr>
 <w:t>EDUCATION</w:t>
@@ -218,14 +218,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 0 from a university</w:t>
@@ -233,14 +233,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 1 from a university</w:t>
@@ -248,14 +248,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 2 from a university</w:t>
@@ -263,14 +263,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 3 from a university</w:t>
@@ -278,14 +278,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 4 from a university</w:t>
@@ -293,14 +293,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 5 from a university</w:t>
@@ -308,14 +308,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 6 from a university</w:t>
@@ -323,14 +323,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 7 from a university</w:t>
@@ -338,14 +338,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 8 from a university</w:t>
@@ -353,14 +353,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 9 from a university</w:t>
@@ -368,14 +368,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 10 from a university</w:t>
@@ -383,14 +383,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 11 from a university</w:t>
@@ -398,14 +398,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 12 from a university</w:t>
@@ -413,14 +413,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 13 from a university</w:t>
@@ -428,14 +428,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 14 from a university</w:t>
@@ -443,14 +443,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 15 from a university</w:t>
@@ -458,14 +458,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 16 from a university</w:t>
@@ -473,14 +473,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 17 from a university</w:t>
@@ -488,14 +488,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 18 from a university</w:t>
@@ -503,14 +503,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 19 from a university</w:t>
@@ -518,14 +518,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 20 from a university</w:t>
@@ -533,14 +533,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 21 from a university</w:t>
@@ -548,14 +548,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 22 from a university</w:t>
@@ -563,14 +563,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 23 from a university</w:t>
@@ -578,14 +578,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 24 from a university</w:t>
@@ -593,14 +593,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 25 from a university</w:t>
@@ -608,14 +608,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 26 from a university</w:t>
@@ -623,14 +623,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 27 from a university</w:t>
@@ -638,14 +638,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 28 from a university</w:t>
@@ -653,14 +653,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 29 from a university</w:t>
@@ -668,14 +668,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 30 from a university</w:t>
@@ -683,14 +683,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 31 from a university</w:t>
@@ -698,14 +698,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 32 from a university</w:t>
@@ -713,14 +713,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 33 from a university</w:t>
@@ -728,14 +728,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 34 from a university</w:t>
@@ -743,14 +743,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 35 from a university</w:t>
@@ -758,14 +758,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 36 from a university</w:t>
@@ -773,14 +773,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 37 from a university</w:t>
@@ -788,14 +788,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 38 from a university</w:t>
@@ -803,14 +803,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 39 from a university</w:t>
@@ -818,14 +818,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 40 from a university</w:t>
@@ -833,14 +833,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 41 from a university</w:t>
@@ -848,14 +848,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 42 from a university</w:t>
@@ -863,14 +863,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 43 from a university</w:t>
@@ -878,14 +878,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 44 from a university</w:t>
@@ -893,14 +893,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 45 from a university</w:t>
@@ -908,14 +908,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 46 from a university</w:t>
@@ -923,14 +923,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 47 from a university</w:t>
@@ -938,14 +938,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 48 from a university</w:t>
@@ -953,14 +953,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 49 from a university</w:t>
@@ -968,14 +968,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 50 from a university</w:t>
@@ -983,14 +983,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 51 from a university</w:t>
@@ -998,14 +998,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 52 from a university</w:t>
@@ -1013,14 +1013,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 53 from a university</w:t>
@@ -1028,14 +1028,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 54 from a university</w:t>
@@ -1043,14 +1043,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 55 from a university</w:t>
@@ -1058,14 +1058,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 56 from a university</w:t>
@@ -1073,14 +1073,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 57 from a university</w:t>
@@ -1088,14 +1088,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 58 from a university</w:t>
@@ -1103,14 +1103,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Degree number 59 from a university</w:t>
@@ -1118,14 +1118,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="47"/>
+<w:spacing w:after="45"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="24"/>
+<w:sz w:val="22"/>
 <w:color w:val="7A1F3D"/>
 </w:rPr>
 <w:t>OTHER</w:t>
@@ -1133,14 +1133,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Languages: English</w:t>
@@ -1148,14 +1148,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="42"/>
+<w:spacing w:after="40"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
-<w:sz w:val="21"/>
+<w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Volunteering: food bank</w:t>

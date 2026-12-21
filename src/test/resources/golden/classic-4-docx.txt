@@ -3,14 +3,14 @@
 <w:body>
 <w:p>
 <w:pPr>
-<w:spacing w:after="97"/>
+<w:spacing w:after="92"/>
 <w:jc w:val="center"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
-<w:sz w:val="48"/>
+<w:sz w:val="46"/>
 <w:color w:val="000000"/>
 </w:rPr>
 <w:t>Jane Doe</w:t>
@@ -18,14 +18,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="44"/>
+<w:spacing w:after="42"/>
 <w:jc w:val="center"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
-<w:sz w:val="22"/>
+<w:sz w:val="21"/>
 <w:color w:val="555555"/>
 </w:rPr>
 <w:t>Portland, OR  |  jane.doe@example.com  |  555-0100</w:t>
@@ -33,14 +33,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="49"/>
+<w:spacing w:after="47"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
-<w:sz w:val="25"/>
+<w:sz w:val="24"/>
 <w:color w:val="000000"/>
 </w:rPr>
 <w:t>SUMMARY</w:t>
@@ -48,14 +48,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="44"/>
+<w:spacing w:after="42"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
-<w:sz w:val="22"/>
+<w:sz w:val="21"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Backend engineer with experience building payment systems.</w:t>
@@ -63,14 +63,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="49"/>
+<w:spacing w:after="47"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
-<w:sz w:val="25"/>
+<w:sz w:val="24"/>
 <w:color w:val="000000"/>
 </w:rPr>
 <w:t>SKILLS</w:t>
@@ -78,14 +78,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="44"/>
+<w:spacing w:after="42"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
-<w:sz w:val="22"/>
+<w:sz w:val="21"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>Java, Spring, PostgreSQL, Python, Docker</w:t>
@@ -93,14 +93,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="49"/>
+<w:spacing w:after="47"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="on"/>
 <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
-<w:sz w:val="25"/>
+<w:sz w:val="24"/>
 <w:color w:val="000000"/>
 </w:rPr>
 <w:t>EDUCATION</w:t>
@@ -108,14 +108,14 @@
 </w:p>
 <w:p>
 <w:pPr>
-<w:spacing w:after="44"/>
+<w:spacing w:after="42"/>
 <w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>
 <w:b w:val="off"/>
 <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
-<w:sz w:val="22"/>
+<w:sz w:val="21"/>
 <w:color w:val="111111"/>
 </w:rPr>
 <w:t>BS Computer Science, State University, 2015</w:t>

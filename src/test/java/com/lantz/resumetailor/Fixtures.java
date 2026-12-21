@@ -18,6 +18,21 @@ package com.lantz.resumetailor;
 /** A resume, a posting and a model that answers for them. */
 final class Fixtures {
 
+  /** Noto Sans and Noto Serif, from a writer kept open for the tests' measuring. */
+  static final PdfWriter.Fonts SANS;
+
+  static final PdfWriter.Fonts SERIF;
+
+  static {
+    try {
+      final PdfWriter writer = new PdfWriter(48);
+      SANS = writer.fonts(false);
+      SERIF = writer.fonts(true);
+    } catch (java.io.IOException e) {
+      throw new java.io.UncheckedIOException(e);
+    }
+  }
+
   static final String RESUME =
       """
       Jane Doe

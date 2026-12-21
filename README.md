@@ -1,8 +1,8 @@
 # Resume Tailor
 
 Resume Tailor (cluster-build#68, port 8099) takes a resume (PDF, Word or pasted) and a job
-description (pasted or a public link) and makes a resume fitted to that job, in one of four styles
-(Classic, Modern, Academic, Bold), as PDF and Word, one or two pages as you choose. It can also write a
+description (pasted or a public link) and makes a resume fitted to that job, in one of six styles
+(Classic, Modern, Timeline, Bold, Executive, Compact), as PDF and Word, one or two pages as you choose. It can also write a
 cover letter. English only. Home network only for now: a request with `X-Forwarded-For` gets 404.
 
 ## Nothing is made up
@@ -38,7 +38,24 @@ logged. Responses are `Cache-Control: no-store`.
 
 From `cluster-build` (until the repo is in its lists):
 `./gradlew --include-build ../resume-tailor :resume-tailor:check`. Output PDFs are real text in
-reading order (PDFBox standard fonts); Word files are one column in every style.
+reading order; Word files are one column in every style, in Times New Roman or Arial.
+
+## How the PDF is set
+
+- **Fonts**: Noto Serif and Noto Sans (Light, Regular, Italic, SemiBold, Bold), in
+  `src/main/resources/fonts` under the SIL Open Font License (`OFL.txt` beside them). A PDF embeds
+  only the weights and letters it uses. Latin, Greek and Cyrillic are drawn; a letter the fonts
+  lack becomes its plain letter or "?". Each file's glyph-substitution table is hidden when it is
+  read (`PdfWriter.plain`), so no "fi" ligature goes into the text and PDFBox skips its slow
+  substitution pass.
+- **Type scale** (of the style's text size): name 2.1 to 2.3 (thin in Modern and Compact, else
+  bold), headings 1.15 bold (letter-spaced when in capitals), a job's title 1.0 bold, its employer
+  0.96 semi-bold, running text 1.0, side column 0.92, contact lines 0.9, dates 0.88. Four greys:
+  titles, running text, employers, dates and contact lines.
+- **Page ends**: a job stays whole on a page unless it has four points or more (or is taller than
+  a page); then it goes over only between points, its title with its first two points and its last
+  two points together. A point's lines are never parted. A heading stays with the start of what
+  follows it, and a group of lines never leaves one line alone on either side.
 
 ## Not yet
 

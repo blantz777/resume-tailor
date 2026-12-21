@@ -33,15 +33,15 @@ class EdgeCasesTest {
   @Test
   void aWriterClosedBeforeItFinishedStillCloses() throws Exception {
     try (PdfWriter w = new PdfWriter(48)) {
-      w.write("x", PdfWriter.SANS.regular(), 10, 48, 0, 12);
+      w.write("x", Fixtures.SANS.regular(), 10, 48, 0, 12);
       assertThat(w.pages()).isEqualTo(1);
     }
   }
 
   @Test
   void aLoneMarkAndAnUnknownLetterBecomeQuestionMarks() {
-    assertThat(PdfWriter.encodable("́", PdfWriter.SERIF.regular())).isEqualTo("?");
-    assertThat(PdfWriter.encodable("日", PdfWriter.SERIF.regular())).isEqualTo("?");
+    assertThat(PdfWriter.encodable("\u05B0", Fixtures.SERIF.regular())).isEqualTo("?");
+    assertThat(PdfWriter.encodable("日", Fixtures.SERIF.regular())).isEqualTo("?");
   }
 
   @Test

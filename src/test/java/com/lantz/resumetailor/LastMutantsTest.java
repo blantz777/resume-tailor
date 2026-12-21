@@ -372,7 +372,7 @@ class LastMutantsTest {
 
   @Test
   void wrappingPutsAWordTooLongForALineOnALineOfItsOwnAndEmptyTextOnNone() {
-    final var font = PdfWriter.SERIF.regular();
+    final var font = Fixtures.SERIF.regular();
     assertThat(PdfWriter.wrap("", font, 10, 100)).isEmpty();
     assertThat(PdfWriter.wrap("   ", font, 10, 100)).isEmpty();
     assertThat(PdfWriter.wrap("x".repeat(500), font, 10, 50)).hasSize(1);
