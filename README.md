@@ -7,7 +7,7 @@ cover letter. English only. Home network only for now: a request with `X-Forward
 
 ## Nothing is made up
 
-- The resume is first read into a record (name, contact, summary, roles with points, skills, education).
+- The resume is first read into a record (name, contact, summary, roles with points and place, skills, education).
   The model reads it, but every line of the record must be found in the source text, or it is dropped
   with a warning.
 - Tailoring only **orders** points and skills, and **rewords** a point if the new wording adds no
@@ -52,6 +52,18 @@ reading order; Word files are one column in every style, in Times New Roman or A
   bold), headings 1.15 bold (letter-spaced when in capitals), a job's title 1.0 bold, its employer
   0.96 semi-bold, running text 1.0, side column 0.92, contact lines 0.9, dates 0.88. Four greys:
   titles, running text, employers, dates and contact lines.
+- **A job's heading**: its title with its dates at the right edge (Classic, Bold, Executive), in
+  a column at the left (Timeline) or after the employer (Modern); under it the employer, and the
+  job's place if the resume gives one (at the right edge under the dates, else after the employer
+  behind a bar). What finds no room there goes on a line below. Compact keeps one line: "Title,
+  Employer, Place". A place the model returns that is not in the resume is dropped with a warning.
+  A line's pieces are drawn left to right, so the PDF's text reads in that order.
+- **Skills**: where the resume itself labels groups of skills on a line ("Languages: Java, Kotlin"),
+  the labels are found in code (`SkillGroups`, no model: a short label before a colon, at least
+  half of the line's items being skills read from the resume) and stand in a bold column with each
+  group's skills beside them, in the tailored order; skills under no label follow without one. In
+  a side column and in Word each label comes before its skills on the same line. A resume without
+  labels gets one paragraph, as before.
 - **Page ends**: a job stays whole on a page unless it has four points or more (or is taller than
   a page); then it goes over only between points, its title with its first two points and its last
   two points together. A point's lines are never parted. A heading stays with the start of what

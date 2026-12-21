@@ -44,7 +44,8 @@ public class ResumeParser {
       You read a resume into JSON. Copy text exactly as the resume has it: do not correct, \
       shorten, reword, add or infer anything. Answer with one JSON object and nothing else:
       {"name": "", "contact": ["each contact line"], "summary": "the profile paragraph, or an \
-      empty string", "roles": [{"title": "", "employer": "", "dates": "", "points": ["each bullet \
+      empty string", "roles": [{"title": "", "employer": "", "location": "the job's town or place if the \
+      resume gives one, else an empty string", "dates": "", "points": ["each bullet \
       or sentence describing the job, one per entry"]}], "skills": ["each skill, tool or \
       qualification named, one per entry"], "education": ["each education line"], "other": \
       ["each other line: certificates, languages, publications, awards"]}
@@ -92,6 +93,7 @@ public class ResumeParser {
         continue;
       }
       n++;
+      final String location = place(JsonAnswer.text(r, "location"), title, source, warnings);
       final List<Resume.Point> points = new ArrayList<>();
       for (final JsonNode p : r.path("points")) {
         final String line = tidy(p.asText(""));
@@ -104,20 +106,33 @@ public class ResumeParser {
           warnings.add("A line of " + title + " was left out, as it is not in the resume.");
         }
       }
-      roles.add(new Resume.Role("r" + n, title, employer, dates, points));
+      roles.add(new Resume.Role("r" + n, title, employer, dates, points, location));
     }
     final List<String> contact = lines(node.path("contact"), source, warnings);
     addMissingContact(contact, source);
+    final List<String> skills = lines(node.path("skills"), source, warnings);
     return new Parsed(
         new Resume(
-            name.isEmpty() ? firstLineName(source) : name,
-            contact,
-            summary,
-            roles,
-            lines(node.path("skills"), source, warnings),
-            lines(node.path("education"), source, warnings),
-            lines(node.path("other"), source, warnings)),
+                name.isEmpty() ? firstLineName(source) : name,
+                contact,
+                summary,
+                roles,
+                skills,
+                lines(node.path("education"), source, warnings),
+                lines(node.path("other"), source, warnings))
+            .withGroups(SkillGroups.find(source, skills)),
         warnings);
+  }
+
+  /** A job's place, kept only if the resume has it; the job stays either way. */
+  private static String place(
+      final String raw, final String title, final String source, final List<String> warnings) {
+    final String location = tidy(raw);
+    if (traceable(location, source)) {
+      return location;
+    }
+    warnings.add("The place of " + title + " was left out, as it is not in the resume.");
+    return "";
   }
 
   private static final Pattern CONTACT =
@@ -146,7 +161,7 @@ public class ResumeParser {
   private static String firstLineName(final String source) {
     final String first = tidy(source.strip().split("\n", 2)[0]);
     final boolean plain = first.chars().noneMatch(c -> Character.isDigit(c) || c == '@');
-    return plain && !first.isEmpty() && first.split(" ").length <= NAME_WORDS ? first : "";
+    return plain && first.split(" ").length <= NAME_WORDS ? first : "";
   }
 
   private static List<String> lines(
@@ -163,7 +178,7 @@ public class ResumeParser {
 
   private static String kept(final String raw, final String source, final List<String> warnings) {
     final String line = tidy(raw);
-    if (line.isEmpty() || traceable(line, source)) {
+    if (traceable(line, source)) {
       return line;
     }
     warnings.add("A line was left out, as it is not in the resume: " + shorten(line));

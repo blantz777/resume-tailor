@@ -125,15 +125,15 @@ class MoreEdgesTest {
   @Test
   void aSmallerTypeFitsWhatIsJustOverOnePage() throws Exception {
     boolean found = false;
-    for (int n = 2; n < 30 && !found; n++) {
-      final Resume resume = RenderTest.big(n, 3, 3);
+    for (int n = 2; n < 60 && !found; n++) {
+      final Resume resume = RenderTest.big(n / 2, 1 + n % 2 * 2, 3 + n);
       final Tailored tailored =
           new Tailored(resume, List.of(), List.of(), List.of(), List.of(), "");
       if (PdfResume.render(resume, CLASSIC, 1.0).pages() == 2) {
         final PageFit.Fitted fitted = PageFit.fit(tailored, CLASSIC, 1);
         if (fitted.scale() < 1.0 && fitted.tailored().changes().isEmpty()) {
           assertThat(fitted.pdf().pages()).isEqualTo(1);
-          assertThat(fitted.tailored().resume().roles()).hasSize(n);
+          assertThat(fitted.tailored().resume().roles()).hasSize(n / 2);
           found = true;
         }
       }

@@ -58,7 +58,22 @@
 <w:sz w:val="21"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Senior Engineer, Acme Payments  (2019-2023)</w:t>
+<w:t>Senior Engineer  (2019-2023)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="42"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
+<w:sz w:val="21"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Acme Payments</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -112,7 +127,22 @@
 <w:sz w:val="21"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Engineer, Widget Co  (2015-2019)</w:t>
+<w:t>Engineer  (2015-2019)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="42"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
+<w:sz w:val="21"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Widget Co</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -168,7 +198,22 @@
 <w:sz w:val="21"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Tutor, Library  (2020)</w:t>
+<w:t>Tutor  (2020)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="42"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
+<w:sz w:val="21"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Library</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -202,7 +247,6 @@
 <w:p>
 <w:pPr>
 <w:spacing w:after="42"/>
-<w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>

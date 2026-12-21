@@ -52,9 +52,11 @@ final class PdfResume {
   private static final double HEADING = 1.15;
   private static final double SIDE_TEXT = 0.92;
   private static final double TRACKING = 0.06;
+  private static final String BAR = "  |  ";
   private static final int WHITE = 0xFFFFFF;
   private static final double DATES = 96;
   private static final double INDENT = 12;
+  private static final double LABEL_GAP = 10;
   private static final double HEAD_PHOTO = 72;
   private static final double BAND_PHOTO = 68;
   private static final double SIDE_PHOTO = 96;
@@ -125,7 +127,12 @@ final class PdfResume {
     header();
     final Block summary = new Block("Summary", List.of(resume.summary()));
     final Block contact = new Block("Contact", resume.contact());
-    final Block skills = new Block("Skills", List.of(String.join(", ", resume.skills())));
+    final Block skills =
+        new Block(
+            "Skills",
+            resume.skillRows().stream()
+                .map(r -> r.label().isBlank() ? r.skills() : r.label() + ": " + r.skills())
+                .toList());
     final Block education = new Block("Education", resume.education());
     final Block other = new Block("Other", resume.other());
     if (style.sidebar()) {
@@ -165,7 +172,7 @@ final class PdfResume {
         block(education);
       }
       experience();
-      block(skills);
+      skills();
       if (!style.educationFirst()) {
         block(education);
       }
@@ -343,7 +350,7 @@ final class PdfResume {
   }
 
   private double headHeight(final Resume.Role role) {
-    return datesBelow(role) ? 2 * leading : leading;
+    return leading * (1 + (hasSecond(role) ? 1 : 0) + (below(role).isEmpty() ? 0 : 1));
   }
 
   private double pointHeight(final Resume.Point point) {
@@ -351,51 +358,157 @@ final class PdfResume {
   }
 
   private List<String> pointLines(final String text) {
-    return PdfWriter.wrap(text, fonts.regular(), size, w.width() - MARGIN - roleX() - INDENT);
+    return PdfWriter.wrap(text, fonts.regular(), size, roleWidth() - INDENT);
   }
 
-  private String employer(final Resume.Role role) {
-    return role.employer().isBlank() ? "" : ", " + role.employer();
+  /** The room a job's lines have, from where they start to the right margin. */
+  private double roleWidth() {
+    return w.width() - MARGIN - roleX();
   }
 
-  private double datesWidth(final Resume.Role role) {
-    return PdfWriter.measure(role.dates(), fonts.regular(), size * SMALL);
+  private double small(final String text) {
+    return PdfWriter.measure(text, fonts.regular(), size * SMALL);
+  }
+
+  /**
+   * What follows the title on its own line where the employer has no line of its own: the employer,
+   * then the place.
+   */
+  private String inline(final Resume.Role role) {
+    if (style.stackedHead()) {
+      return "";
+    }
+    return (role.employer().isBlank() ? "" : ", " + role.employer())
+        + (role.location().isBlank() ? "" : ", " + role.location());
+  }
+
+  private double titleWidth(final Resume.Role role) {
+    return PdfWriter.measure(role.title(), fonts.bold(), size)
+        + PdfWriter.measure(inline(role), fonts.semibold(), size * EMPLOYER);
   }
 
   /** The dates go in the column at the left: the style asks for it and they fit there. */
   private boolean datesInColumn(final Resume.Role role) {
-    return style.datesLeft() && datesWidth(role) < DATES - 6;
+    return style.datesLeft() && small(role.dates()) < DATES - 6;
   }
 
   /** The dates go at the right edge of the title's line: the style asks and there is room. */
   private boolean datesBeside(final Resume.Role role) {
-    final double titleWidth =
-        PdfWriter.measure(role.title(), fonts.bold(), size)
-            + PdfWriter.measure(employer(role), fonts.semibold(), size * EMPLOYER);
-    return style.datesRight() && titleWidth + datesWidth(role) + GAP < w.width() - MARGIN - roleX();
+    return style.datesRight() && titleWidth(role) + small(role.dates()) + GAP < roleWidth();
   }
 
-  /** The dates take a line of their own under the title. */
+  /** The job has a second line: the style gives the employer one, and there is one or a place. */
+  private boolean hasSecond(final Resume.Role role) {
+    return style.stackedHead() && !(role.employer().isBlank() && role.location().isBlank());
+  }
+
+  private double employerWidth(final Resume.Role role) {
+    return PdfWriter.measure(role.employer(), fonts.semibold(), size * EMPLOYER);
+  }
+
+  /** The place goes at the right edge of the employer's line, under the dates, if it fits. */
+  private boolean placeAtRight(final Resume.Role role) {
+    return style.datesRight()
+        && !role.location().isBlank()
+        && employerWidth(role) + small(role.location()) + GAP < roleWidth();
+  }
+
+  /**
+   * The place follows the employer on its line: it is not at the right edge, and fits here. Asked
+   * only of a job that has that line.
+   */
+  private boolean placeAfter(final Resume.Role role) {
+    return !role.location().isBlank()
+        && !placeAtRight(role)
+        && employerWidth(role) + small((role.employer().isBlank() ? "" : BAR) + role.location())
+            < roleWidth();
+  }
+
+  /**
+   * What follows the employer on its line: the place, if it goes there, and the dates if asked for,
+   * each after a bar.
+   */
+  private String tail(final Resume.Role role, final boolean withDates) {
+    final List<String> parts = new ArrayList<>();
+    if (!role.employer().isBlank()) {
+      parts.add("");
+    }
+    if (placeAfter(role)) {
+      parts.add(role.location());
+    }
+    if (withDates) {
+      parts.add(role.dates());
+    }
+    return String.join(BAR, parts);
+  }
+
+  /**
+   * The dates go at the end of the employer's line: there is such a line, they found no room on the
+   * title's, and they fit here.
+   */
+  private boolean datesUnder(final Resume.Role role) {
+    return hasSecond(role)
+        && !role.dates().isBlank()
+        && !datesInColumn(role)
+        && !datesBeside(role)
+        && employerWidth(role)
+                + small(tail(role, true))
+                + (placeAtRight(role) ? GAP + small(role.location()) : 0)
+            < roleWidth();
+  }
+
+  /** The dates found no room on the job's other lines. */
   private boolean datesBelow(final Resume.Role role) {
-    return !role.dates().isBlank() && !datesInColumn(role) && !datesBeside(role);
+    return !role.dates().isBlank()
+        && !datesInColumn(role)
+        && !datesBeside(role)
+        && !datesUnder(role);
+  }
+
+  /**
+   * A last line under the job's others, for what found no room on them: the place, the dates, or
+   * both with a bar between; empty if nothing is left over.
+   */
+  private String below(final Resume.Role role) {
+    final List<String> parts = new ArrayList<>();
+    if (hasSecond(role) && !role.location().isBlank() && !placeAtRight(role) && !placeAfter(role)) {
+      parts.add(role.location());
+    }
+    if (datesBelow(role)) {
+      parts.add(role.dates());
+    }
+    return String.join(BAR, parts);
   }
 
   private void roleHead(final Resume.Role role) throws IOException {
     final double x = roleX();
-    final double small = size * SMALL;
-    w.write(role.title(), fonts.bold(), size, x, TEXT, leading);
+    final double tiny = size * SMALL;
+    final double right = w.width() - MARGIN;
+    // Drawn from left to right, so the PDF's text reads in the order the eye does.
+    w.need(leading);
+    w.gap(leading);
+    if (datesInColumn(role)) {
+      w.put(role.dates(), fonts.regular(), tiny, mainX(), MUTED);
+    }
+    w.put(role.title(), fonts.bold(), size, x, TEXT);
     w.put(
-        employer(role),
+        inline(role),
         fonts.semibold(),
         size * EMPLOYER,
         x + PdfWriter.measure(role.title(), fonts.bold(), size),
         SECOND);
-    if (datesInColumn(role)) {
-      w.put(role.dates(), fonts.regular(), small, mainX(), MUTED);
-    } else if (datesBeside(role)) {
-      w.put(role.dates(), fonts.regular(), small, w.width() - MARGIN - datesWidth(role), MUTED);
-    } else if (datesBelow(role)) {
-      w.write(role.dates(), fonts.regular(), small, x, MUTED, leading);
+    if (!datesInColumn(role) && datesBeside(role)) {
+      w.put(role.dates(), fonts.regular(), tiny, right - small(role.dates()), MUTED);
+    }
+    if (hasSecond(role)) {
+      w.write(role.employer(), fonts.semibold(), size * EMPLOYER, x, SECOND, leading);
+      w.put(tail(role, datesUnder(role)), fonts.regular(), tiny, x + employerWidth(role), MUTED);
+      if (placeAtRight(role)) {
+        w.put(role.location(), fonts.regular(), tiny, right - small(role.location()), MUTED);
+      }
+    }
+    if (!below(role).isEmpty()) {
+      w.write(below(role), fonts.regular(), tiny, x, MUTED, leading);
     }
   }
 
@@ -446,7 +559,7 @@ final class PdfResume {
 
   /** A titled group of lines: the heading with its first two lines, the last two together. */
   private void block(final Block b) throws IOException {
-    if (b.lines.isEmpty() || String.join("", b.lines).isBlank()) {
+    if (String.join("", b.lines).isBlank()) {
       return;
     }
     heading(b.title, 2 * leading);
@@ -463,8 +576,41 @@ final class PdfResume {
     w.gap(size * 0.2);
   }
 
+  /**
+   * The skills: where the resume labels groups of them, the labels in a column in bold and each
+   * group's skills beside its label; else one paragraph. A group's lines stay on one page.
+   */
+  private void skills() throws IOException {
+    final List<Resume.SkillRow> rows = resume.skillRows();
+    if (rows.isEmpty()) {
+      return;
+    }
+    heading("Skills", 2 * leading);
+    double column = 0;
+    for (final Resume.SkillRow row : rows) {
+      if (!row.label().isBlank()) {
+        column =
+            Math.max(column, PdfWriter.measure(row.label() + ":", fonts.bold(), size) + LABEL_GAP);
+      }
+    }
+    for (final Resume.SkillRow row : rows) {
+      final List<String> lines =
+          PdfWriter.wrap(row.skills(), fonts.regular(), size, mainWidth() - column);
+      w.need(lines.size() * leading);
+      for (int i = 0; i < lines.size(); i++) {
+        w.need(leading);
+        w.gap(leading);
+        if (i == 0 && !row.label().isBlank()) {
+          w.put(row.label() + ":", fonts.bold(), size, mainX(), TEXT);
+        }
+        w.put(lines.get(i), fonts.regular(), size, mainX() + column, BODY);
+      }
+      w.gap(size * 0.2);
+    }
+  }
+
   private void sideBlock(final Block b) throws IOException {
-    if (b.lines.isEmpty() || String.join("", b.lines).isBlank()) {
+    if (String.join("", b.lines).isBlank()) {
       return;
     }
     final int ink = style.darkSide() ? WHITE : BODY;

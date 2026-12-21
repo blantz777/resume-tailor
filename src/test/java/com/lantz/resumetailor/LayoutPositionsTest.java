@@ -141,6 +141,7 @@ class LayoutPositionsTest {
         photoLeft,
         false,
         false,
+        false,
         11);
   }
 
@@ -361,9 +362,9 @@ class LayoutPositionsTest {
     final Resume.Role role =
         new Resume.Role(
             "r1",
-            "Principal Engineer",
-            "An Extraordinarily Long Employer Name That"
+            "Principal Engineer With An Extraordinarily Long Title That"
                 + " Keeps Going And Going Across The Whole Page Of The Resume",
+            "Co",
             "2019-2023",
             List.of(new Resume.Point("p", "Did things.")));
     final Resume long_ =
@@ -377,9 +378,11 @@ class LayoutPositionsTest {
             List.of());
     final Style classic = Style.find("classic").orElseThrow();
     final List<Line> lines = lines(PdfResume.render(long_, classic, 1.0).pdf(), 1);
-    final Line dates = find(lines, "2019-2023");
+    final Line dates =
+        lines.stream().filter(l -> l.text().contains("2019-2023")).findFirst().orElseThrow();
     final Line title = find(lines, "Principal Engineer");
     assertThat(dates.top()).isGreaterThan(title.top());
+    assertThat(dates.text()).startsWith("Co");
     final List<Line> short_ = lines(PdfResume.render(base, classic, 1.0).pdf(), 1);
     assertThat(find(short_, "2019-2023").top())
         .isEqualTo(find(short_, "Senior Engineer").top(), within(0.5));
@@ -390,10 +393,15 @@ class LayoutPositionsTest {
   void aTimelineKeepsItsDatesInAColumnAtTheLeft() throws Exception {
     final Style timeline = Style.find("timeline").orElseThrow();
     final List<Line> lines = lines(PdfResume.render(Fixtures.resume(), timeline, 1.0).pdf(), 1);
-    final Line first = find(lines, "Senior Engineer");
-    assertThat(first.text()).contains("2019-2023");
-    // Drawn title first, then the dates in the column at the margin: one line, titles indented.
+    final Line first =
+        lines.stream().filter(l -> l.text().contains("Senior Engineer")).findFirst().orElseThrow();
+    // The dates in the column at the margin, drawn first, then the title: one line.
+    final Line when = find(lines, "2019-2023");
+    assertThat(when.x()).isEqualTo(MARGIN, within(0.5));
+    assertThat(when.top()).isEqualTo(first.top(), within(0.01));
+    assertThat(lines.indexOf(when)).isLessThan(lines.indexOf(first));
     assertThat(first.x()).isGreaterThan(MARGIN + 90);
+    assertThat(find(lines, "Acme Payments").x()).isGreaterThan(MARGIN + 90);
     final Resume base = Fixtures.resume();
     final Resume.Role role =
         new Resume.Role(
@@ -412,7 +420,11 @@ class LayoutPositionsTest {
             base.education(),
             List.of());
     final List<Line> other = lines(PdfResume.render(wide, timeline, 1.0).pdf(), 1);
-    assertThat(find(other, "January").top()).isGreaterThan(find(other, "Engineer").top());
+    final Line under =
+        other.stream().filter(l -> l.text().contains("January")).findFirst().orElseThrow();
+    assertThat(under.top()).isGreaterThan(find(other, "Engineer").top());
+    assertThat(under.text()).startsWith("Co");
+    assertThat(under.x()).isGreaterThan(MARGIN + 90);
   }
 
   @Test
@@ -444,7 +456,7 @@ class LayoutPositionsTest {
     final Style band =
         new Style(
             "c", "C", "", false, 0x7A1F3D, true, false, false, false, true, false, true, false,
-            false, false, false, false, 11);
+            false, false, false, false, false, 11);
     final List<Line> lines = lines(PdfResume.render(Fixtures.resume(), band, 1.0).pdf(), 1);
     assertThat(find(lines, "Portland").x()).isEqualTo(MARGIN, within(0.5));
   }
@@ -480,7 +492,7 @@ class LayoutPositionsTest {
     final Style plain =
         new Style(
             "c", "C", "", false, 0, false, false, false, false, false, false, false, false, false,
-            false, false, false, 11);
+            false, false, false, false, 11);
     final List<Line> lines = lines(PdfResume.render(Fixtures.resume(), plain, 1.0).pdf(), 1);
     final Line dates = find(lines, "2019-2023");
     final Line title = find(lines, "Senior Engineer");

@@ -88,7 +88,22 @@
 <w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Principal Engineer and Architect of Large Distributed Systems, A Company With A Very Long Name Incorporated Worldwide Holdings  (January 2015 - December 2020 (contract))</w:t>
+<w:t>Principal Engineer and Architect of Large Distributed Systems  (January 2015 - December 2020 (contract))</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>A Company With A Very Long Name Incorporated Worldwide Holdings</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -122,7 +137,6 @@
 <w:p>
 <w:pPr>
 <w:spacing w:after="40"/>
-<w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>

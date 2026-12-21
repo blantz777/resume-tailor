@@ -88,7 +88,22 @@
 <w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Title 1, Employer 1  (2011)</w:t>
+<w:t>Title 1  (2011)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Employer 1</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -181,7 +196,22 @@
 <w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Title 2, Employer 2  (2012)</w:t>
+<w:t>Title 2  (2012)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Employer 2</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -274,7 +304,22 @@
 <w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Title 3, Employer 3  (2013)</w:t>
+<w:t>Title 3  (2013)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Employer 3</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -367,7 +412,22 @@
 <w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Title 4, Employer 4  (2014)</w:t>
+<w:t>Title 4  (2014)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Employer 4</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -460,7 +520,22 @@
 <w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Title 5, Employer 5  (2015)</w:t>
+<w:t>Title 5  (2015)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Employer 5</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -553,7 +628,22 @@
 <w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Title 6, Employer 6  (2016)</w:t>
+<w:t>Title 6  (2016)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Employer 6</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -646,7 +736,22 @@
 <w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Title 7, Employer 7  (2017)</w:t>
+<w:t>Title 7  (2017)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Employer 7</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -739,7 +844,22 @@
 <w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Title 8, Employer 8  (2018)</w:t>
+<w:t>Title 8  (2018)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Employer 8</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -832,7 +952,22 @@
 <w:sz w:val="20"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Title 9, Employer 9  (2019)</w:t>
+<w:t>Title 9  (2019)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Employer 9</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -931,7 +1066,6 @@
 <w:p>
 <w:pPr>
 <w:spacing w:after="40"/>
-<w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>

@@ -102,7 +102,7 @@ final class PageFit {
       final Resume.Role role = roles.get(0);
       final List<Resume.Point> kept = role.points().subList(0, role.points().size() - 1);
       final Resume.Point gone = role.points().get(role.points().size() - 1);
-      roles.set(0, new Resume.Role(role.id(), role.title(), role.employer(), role.dates(), kept));
+      roles.set(0, role.withPoints(kept));
       return Optional.of(
           tailored.with(
               tailored.resume().withRoles(roles),

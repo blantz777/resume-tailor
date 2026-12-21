@@ -31,6 +31,8 @@ import java.util.stream.Stream;
  * @param other anything else the resume has (certificates, publications, languages), one line each
  * @param earlier older jobs were left off (to fit the pages or the years asked for), so the resume
  *     says earlier work is available on request
+ * @param groups the labels the resume itself gives groups of its skills ("Languages: ..."), empty
+ *     if it gives none
  */
 public record Resume(
     String name,
@@ -40,7 +42,14 @@ public record Resume(
     List<String> skills,
     List<String> education,
     List<String> other,
-    boolean earlier) {
+    boolean earlier,
+    List<SkillGroup> groups) {
+
+  /** Skills the resume lists under a label of its own. */
+  public record SkillGroup(String label, List<String> skills) {}
+
+  /** A line of the skills section: a label (blank for none) and the skills under it. */
+  public record SkillRow(String label, String skills) {}
 
   /** The line that says older jobs were left off. */
   public static final String EARLIER = "Prior work history available on request.";
@@ -54,7 +63,58 @@ public record Resume(
       final List<String> skills,
       final List<String> education,
       final List<String> other) {
-    this(name, contact, summary, roles, skills, education, other, false);
+    this(name, contact, summary, roles, skills, education, other, false, List.of());
+  }
+
+  /** A resume whose skills have no labels. */
+  public Resume(
+      final String name,
+      final List<String> contact,
+      final String summary,
+      final List<Role> roles,
+      final List<String> skills,
+      final List<String> education,
+      final List<String> other,
+      final boolean earlier) {
+    this(name, contact, summary, roles, skills, education, other, earlier, List.of());
+  }
+
+  /** The same with the labels the resume gives its skills. */
+  public Resume withGroups(final List<SkillGroup> labelled) {
+    return new Resume(name, contact, summary, roles, skills, education, other, earlier, labelled);
+  }
+
+  /**
+   * The skills section's lines: each labelled group that still has skills, in the order of its
+   * first skill, its skills in the order of {@link #skills}; then the skills under no label, with a
+   * blank one. A resume without labels gives one line with a blank label.
+   */
+  public List<SkillRow> skillRows() {
+    final List<SkillRow> rows = new java.util.ArrayList<>();
+    final List<String> left = new java.util.ArrayList<>(skills);
+    final List<SkillGroup> ordered = new java.util.ArrayList<>(groups);
+    ordered.sort(java.util.Comparator.comparingInt(g -> first(g.skills())));
+    for (final SkillGroup group : ordered) {
+      final List<String> mine = left.stream().filter(group.skills()::contains).toList();
+      if (!mine.isEmpty()) {
+        rows.add(new SkillRow(group.label(), String.join(", ", mine)));
+        left.removeAll(mine);
+      }
+    }
+    if (!left.isEmpty()) {
+      rows.add(new SkillRow("", String.join(", ", left)));
+    }
+    return rows;
+  }
+
+  /** Where the first of some skills comes in the resume's order; last if none is listed. */
+  private int first(final List<String> some) {
+    for (int i = 0; i < skills.size(); i++) {
+      if (some.contains(skills.get(i))) {
+        return i;
+      }
+    }
+    return skills.size();
   }
 
   /** The same with other jobs; if some are gone it says so. */
@@ -67,15 +127,41 @@ public record Resume(
         skills,
         education,
         other,
-        earlier || kept.size() < roles.size());
+        earlier || kept.size() < roles.size(),
+        groups);
   }
 
-  /** One job. */
-  public record Role(String id, String title, String employer, String dates, List<Point> points) {
+  /**
+   * One job.
+   *
+   * @param id its name in a plan
+   * @param title the job's title
+   * @param employer who it was for
+   * @param dates when, as the resume writes it
+   * @param points what was done
+   * @param location where, as the resume writes it; blank if it does not say
+   */
+  public record Role(
+      String id, String title, String employer, String dates, List<Point> points, String location) {
+
+    /** A job whose place the resume does not give. */
+    public Role(
+        final String id,
+        final String title,
+        final String employer,
+        final String dates,
+        final List<Point> points) {
+      this(id, title, employer, dates, points, "");
+    }
+
+    /** The same job with other points. */
+    public Role withPoints(final List<Point> kept) {
+      return new Role(id, title, employer, dates, kept, location);
+    }
 
     /** The words of the role as a heading, for checks. */
     public String heading() {
-      return title + " " + employer + " " + dates;
+      return title + " " + employer + " " + dates + (location.isBlank() ? "" : " " + location);
     }
   }
 

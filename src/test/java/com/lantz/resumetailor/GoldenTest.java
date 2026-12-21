@@ -63,7 +63,7 @@ class GoldenTest {
     return out.toString();
   }
 
-  private static String xml(final byte[] docx) throws IOException {
+  static String xml(final byte[] docx) throws IOException {
     try (ZipInputStream zip = new ZipInputStream(new ByteArrayInputStream(docx))) {
       for (var e = zip.getNextEntry(); e != null; e = zip.getNextEntry()) {
         if (e.getName().equals("word/document.xml")) {

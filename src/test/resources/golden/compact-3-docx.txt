@@ -189,7 +189,6 @@
 <w:p>
 <w:pPr>
 <w:spacing w:after="36"/>
-<w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>

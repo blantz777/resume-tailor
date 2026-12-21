@@ -96,7 +96,7 @@ final class DocxResume {
           w.role(role);
         }
       }
-      w.paragraphs("Skills", List.of(String.join(", ", resume.skills())));
+      w.skills(resume.skillRows());
       if (!style.educationFirst()) {
         w.paragraphs("Education", resume.education());
       }
@@ -221,12 +221,50 @@ final class DocxResume {
       lines.forEach(l -> line(l, false, base(), "111111", false));
     }
 
+    /** The skills: a line for each labelled group, its label in bold. */
+    void skills(final List<Resume.SkillRow> rows) {
+      if (rows.isEmpty()) {
+        return;
+      }
+      heading("Skills");
+      for (final Resume.SkillRow row : rows) {
+        final XWPFParagraph p = doc.createParagraph();
+        p.setSpacingAfter((int) Math.round(base() * 0.4 * TWIPS_PER_POINT / 2));
+        if (!row.label().isBlank()) {
+          run(p, row.label() + ": ", true);
+        }
+        run(p, row.skills(), false);
+      }
+    }
+
+    private void run(final XWPFParagraph p, final String text, final boolean bold) {
+      final XWPFRun run = p.createRun();
+      run.setText(text);
+      run.setBold(bold);
+      run.setFontFamily(style.serif() ? "Times New Roman" : "Arial");
+      run.setFontSize(base());
+      run.setColor("111111");
+    }
+
     void role(final Resume.Role role) {
-      final String head =
-          role.title()
-              + (role.employer().isBlank() ? "" : ", " + role.employer())
-              + (role.dates().isBlank() ? "" : "  (" + role.dates() + ")");
-      line(head, true, base(), "111111", false);
+      final String dates = role.dates().isBlank() ? "" : "  (" + role.dates() + ")";
+      final String where =
+          String.join(
+              ", ",
+              java.util.stream.Stream.of(role.employer(), role.location())
+                  .filter(t -> !t.isBlank())
+                  .toList());
+      if (style.stackedHead()) {
+        line(role.title() + dates, true, base(), "111111", false);
+        line(where, false, base(), "374151", false);
+      } else {
+        line(
+            role.title() + (where.isEmpty() ? "" : ", " + where) + dates,
+            true,
+            base(),
+            "111111",
+            false);
+      }
       for (final Resume.Point point : role.points()) {
         final XWPFParagraph p = doc.createParagraph();
         p.setIndentationLeft(360);

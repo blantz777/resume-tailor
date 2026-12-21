@@ -119,7 +119,7 @@ public class Tailor {
     for (final Resume.Role role : resume.roles()) {
       final JsonNode planned = planned(plan, role.id());
       final List<Resume.Point> chosen = choose(role, planned, skillsText, changes, notes);
-      roles.add(new Resume.Role(role.id(), role.title(), role.employer(), role.dates(), chosen));
+      roles.add(role.withPoints(chosen));
       if (Phrasing.uniform(chosen.stream().map(Resume.Point::text).toList())) {
         notes.add(role.title() + ": every point has nearly the same length.");
       }
@@ -127,13 +127,14 @@ public class Tailor {
     final List<String> skills = skills(resume, plan, changes);
     return new Tailored(
         new Resume(
-            resume.name(),
-            resume.contact(),
-            summary(resume, plan, notes),
-            roles,
-            skills,
-            resume.education(),
-            resume.other()),
+                resume.name(),
+                resume.contact(),
+                summary(resume, plan, notes),
+                roles,
+                skills,
+                resume.education(),
+                resume.other())
+            .withGroups(resume.groups()),
         List.copyOf(changes),
         sorted.gaps(),
         sorted.matched(),
@@ -265,7 +266,7 @@ public class Tailor {
       final Resume resume, final JsonNode plan, final List<String> notes) {
     final String original = resume.summary();
     final String wanted = tidy(JsonAnswer.text(plan, "summary"));
-    if (original.isBlank() || wanted.isEmpty() || wanted.equals(original)) {
+    if (original.isBlank() || wanted.isEmpty()) {
       return original;
     }
     final List<String> bad = refusals(wanted, original, resume.text());

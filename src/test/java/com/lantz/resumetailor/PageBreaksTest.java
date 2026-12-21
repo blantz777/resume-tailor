@@ -71,6 +71,19 @@ class PageBreaksTest {
     return out;
   }
 
+  /** The pages (from 0) a job's title is on, whatever is drawn after it. */
+  private static TreeSet<Integer> onTitle(final List<String> pages, final int job) {
+    final var title =
+        java.util.regex.Pattern.compile("Title " + job + "(?:(?!\\d)|(?=20\\d\\d(?!\\d)))");
+    final TreeSet<Integer> out = new TreeSet<>();
+    for (int p = 0; p < pages.size(); p++) {
+      if (title.matcher(pages.get(p)).find()) {
+        out.add(p);
+      }
+    }
+    return out;
+  }
+
   private static int count(final String page, final String text) {
     return page.split(java.util.regex.Pattern.quote(text), -1).length - 1;
   }
@@ -101,7 +114,7 @@ class PageBreaksTest {
       final List<String> pages = pages(PdfResume.render(resume, style, 1.0).pdf());
       assertThat(pages.size()).as(style.id()).isGreaterThan(1);
       for (int r = 1; r <= 14; r++) {
-        final TreeSet<Integer> where = on(pages, " Title " + r + ",");
+        final TreeSet<Integer> where = onTitle(pages, r);
         assertThat(where).as(style.id() + " job " + r).hasSize(1);
         final String page = pages.get(where.first());
         assertThat(count(page, " of job " + r + " describes"))
@@ -121,7 +134,7 @@ class PageBreaksTest {
         assertThat(count(page, "Point ")).as(style.id()).isEqualTo(count(page, "of the page."));
       }
       for (int r = 1; r <= 9; r++) {
-        final int title = on(pages, " Title " + r + ",").first();
+        final int title = onTitle(pages, r).first();
         final String job = " of job " + r + " describes";
         assertThat(on(pages, "Point 1" + job)).as(style.id()).containsExactly(title);
         assertThat(on(pages, "Point 2" + job)).as(style.id()).containsExactly(title);
@@ -167,7 +180,7 @@ class PageBreaksTest {
       final Style first =
           new Style(
               "f", "F", "", true, 0, false, true, true, false, false, true, true, false, false,
-              false, false, false, 10.5);
+              false, false, false, false, 10.5);
       final Resume resume =
           new Resume(
               base.name(), base.contact(), "", List.of(role), List.of(), education, List.of());
@@ -408,6 +421,7 @@ class PageBreaksTest {
         false,
         false,
         false,
+        false,
         10.5);
   }
 
@@ -421,21 +435,57 @@ class PageBreaksTest {
 
   @Test
   void aHeadingMovesOnExactlyWhenItsFirstJobsStartDoesNotFitUnderIt() throws Exception {
-    headingMovesExactly(false);
+    headingMovesExactly(false, 0);
+  }
+
+  @Test
+  void aHeadingMovesOnExactlyWhenTheEmployerHasItsOwnLine() throws Exception {
+    headingMovesExactly(false, 1);
+  }
+
+  @Test
+  void aHeadingMovesOnExactlyWhenTheDatesHaveTheirOwnLine() throws Exception {
+    headingMovesExactly(false, 2);
   }
 
   @Test
   void aHeadingMovesOnExactlyWhenDatesAreInAColumnToo() throws Exception {
-    headingMovesExactly(true);
+    headingMovesExactly(true, 0);
   }
 
-  private static void headingMovesExactly(final boolean datesLeft) throws Exception {
+  /**
+   * @param second 0 for a job's heading of one line, 1 for the employer on a second line, 2 for the
+   *     dates on a second line (a style that puts them neither at the right nor in a column)
+   */
+  private static void headingMovesExactly(final boolean datesLeft, final int second)
+      throws Exception {
     final Resume base = Fixtures.resume();
     final Resume.Role role = RenderTest.big(1, 6, 1).roles().get(0);
     final Resume resume =
         new Resume(
             base.name(), base.contact(), "", List.of(role), List.of(), degrees(36), List.of());
-    final Style style = plainStyle(true, datesLeft);
+    final Style plain = plainStyle(true, datesLeft);
+    final Style style =
+        new Style(
+            "p",
+            "P",
+            "",
+            true,
+            0,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            second != 2 && plain.datesRight(),
+            datesLeft,
+            false,
+            false,
+            false,
+            false,
+            second == 1,
+            10.5);
     int moved = 0;
     int stayed = 0;
     for (int step = 0; step <= 400; step++) {
@@ -451,7 +501,7 @@ class PageBreaksTest {
       if (last.page() != 0) {
         continue;
       }
-      int kept = 1;
+      int kept = second == 0 ? 1 : 2;
       for (int i = 0; i < 2; i++) {
         kept +=
             PdfWriter.wrap(
@@ -482,7 +532,7 @@ class PageBreaksTest {
     for (final Style style : Style.ALL) {
       final List<String> pages = pages(PdfResume.render(resume, style, 1.0).pdf());
       for (int r = 1; r <= 12; r++) {
-        final int title = on(pages, " Title " + r + ",").first();
+        final int title = onTitle(pages, r).first();
         final String job = " of job " + r + " describes";
         assertThat(on(pages, "Point 2" + job)).as(style.id()).containsExactly(title);
         assertThat(on(pages, "Point 3" + job)).as(style.id()).isEqualTo(on(pages, "Point 4" + job));
@@ -522,21 +572,34 @@ class PageBreaksTest {
   }
 
   @Test
-  void aJobWithoutDatesTakesNoLineForThem() throws Exception {
-    final Resume.Role undated =
-        new Resume.Role(
-            "u", "Volunteer", "Shelter", "", List.of(new Resume.Point("u1", "Helped.")));
-    final Resume.Role dated =
-        new Resume.Role(
-            "d", "Tutor", "Library", "2020", List.of(new Resume.Point("d1", "Taught.")));
+  void aJobsHeadingTakesOnlyTheLinesItHasSomethingFor() throws Exception {
+    final List<Resume.Point> one = List.of(new Resume.Point("p", "Worked."));
     final Style modern = Style.find("modern").orElseThrow();
-    final List<Spot> spots =
-        spots(PdfResume.render(withRoles(List.of(undated, dated)), modern, 1.0).pdf());
-    final double leading = modern.size() * 1.34;
-    assertThat(spot(spots, "Helped.").base() - spot(spots, "Volunteer").base())
-        .isEqualTo(leading, org.assertj.core.api.Assertions.within(0.05));
-    assertThat(spot(spots, "Taught.").base() - spot(spots, "Tutor").base())
-        .isEqualTo(2 * leading, org.assertj.core.api.Assertions.within(0.05));
+    final Style compact = Style.find("compact").orElseThrow();
+    final var close = org.assertj.core.api.Assertions.within(0.05);
+    final String[][] jobs = {
+      // title, employer, dates, place, lines in Modern, lines in Compact
+      {"Volunteer", "", "", "", "1", "1"},
+      {"Tutor", "Library", "", "", "2", "1"},
+      {"Clerk", "Library", "2020", "", "2", "1"},
+      {"Guide", "", "2020", "", "2", "1"},
+      {"Usher", "", "", "Salem", "2", "1"},
+      {"Baker", "Bakery", "2020", "Salem", "2", "1"},
+    };
+    for (final String[] job : jobs) {
+      final Resume resume =
+          withRoles(List.of(new Resume.Role("r", job[0], job[1], job[2], one, job[3])));
+      final List<Spot> in = spots(PdfResume.render(resume, modern, 1.0).pdf());
+      assertThat((spot(in, "Worked.").base() - spot(in, job[0]).base()) / (modern.size() * 1.34))
+          .as(job[0])
+          .isEqualTo(Integer.parseInt(job[4]), close);
+      final List<Spot> tight = spots(PdfResume.render(resume, compact, 1.0).pdf());
+      assertThat(
+              (spot(tight, "Worked.").base() - spot(tight, job[0]).base())
+                  / (compact.size() * 1.34))
+          .as(job[0])
+          .isEqualTo(Integer.parseInt(job[5]), close);
+    }
   }
 
   @Test

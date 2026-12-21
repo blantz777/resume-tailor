@@ -39,6 +39,8 @@ import java.util.Optional;
  * @param photoLeft a photo sits at the left of the name and contact lines (else at the right)
  * @param photoSquare a photo is cropped square (else round)
  * @param lightName the name is set thin (else bold)
+ * @param stackedHead a job's employer and place go on a line of their own under its title (else
+ *     after the title on its line)
  * @param size the text size in points at full scale
  */
 public record Style(
@@ -59,6 +61,7 @@ public record Style(
     boolean photoLeft,
     boolean photoSquare,
     boolean lightName,
+    boolean stackedHead,
     double size) {
 
   /** The styles on offer. */
@@ -82,6 +85,7 @@ public record Style(
               false,
               false,
               false,
+              true,
               10.5),
           new Style(
               "modern",
@@ -100,6 +104,7 @@ public record Style(
               true,
               false,
               false,
+              true,
               true,
               10),
           new Style(
@@ -120,6 +125,7 @@ public record Style(
               true,
               false,
               false,
+              true,
               10),
           new Style(
               "bold",
@@ -139,6 +145,7 @@ public record Style(
               false,
               false,
               false,
+              true,
               10),
           new Style(
               "executive",
@@ -158,6 +165,7 @@ public record Style(
               true,
               true,
               false,
+              true,
               10.5),
           new Style(
               "compact",
@@ -177,6 +185,7 @@ public record Style(
               false,
               false,
               true,
+              false,
               9));
 
   /** The style with an id. */

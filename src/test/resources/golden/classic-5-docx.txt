@@ -88,7 +88,22 @@
 <w:sz w:val="21"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Title 1, Employer 1  (2011)</w:t>
+<w:t>Title 1  (2011)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="42"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
+<w:sz w:val="21"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Employer 1</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -155,7 +170,22 @@
 <w:sz w:val="21"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Title 2, Employer 2  (2012)</w:t>
+<w:t>Title 2  (2012)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="42"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
+<w:sz w:val="21"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Employer 2</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -222,7 +252,22 @@
 <w:sz w:val="21"/>
 <w:color w:val="111111"/>
 </w:rPr>
-<w:t>Title 3, Employer 3  (2013)</w:t>
+<w:t>Title 3  (2013)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="42"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
+<w:sz w:val="21"/>
+<w:color w:val="374151"/>
+</w:rPr>
+<w:t>Employer 3</w:t>
 </w:r>
 </w:p>
 <w:p>
@@ -295,7 +340,6 @@
 <w:p>
 <w:pPr>
 <w:spacing w:after="42"/>
-<w:jc w:val="left"/>
 </w:pPr>
 <w:r>
 <w:rPr>

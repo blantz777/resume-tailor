@@ -31,6 +31,31 @@ class EdgeCasesTest {
   }
 
   @Test
+  void aSummaryIsNeverWrittenForAResumeWithoutOneAndAnEmptyAnswerChangesNothing() throws Exception {
+    final Resume base = Fixtures.resume();
+    final Resume none =
+        new Resume(
+            base.name(),
+            base.contact(),
+            "",
+            base.roles(),
+            base.skills(),
+            base.education(),
+            List.of());
+    final Tailored written = with(none, "{\"summary\": \"Wrote the on-call runbook.\"}");
+    assertThat(written.resume().summary()).isEmpty();
+    assertThat(written.notes()).noneMatch(n -> n.contains("summary"));
+    for (final String plan : List.of("{\"summary\": \"\"}", "{\"summary\": \"   \"}", "{}")) {
+      final Tailored kept = with(base, plan);
+      assertThat(kept.resume().summary()).as(plan).isEqualTo(base.summary());
+      assertThat(kept.notes()).as(plan).noneMatch(n -> n.contains("summary"));
+    }
+    final Tailored same = with(base, "{\"summary\": \"" + base.summary() + "\"}");
+    assertThat(same.resume().summary()).isEqualTo(base.summary());
+    assertThat(same.notes()).noneMatch(n -> n.contains("summary"));
+  }
+
+  @Test
   void aWriterClosedBeforeItFinishedStillCloses() throws Exception {
     try (PdfWriter w = new PdfWriter(48)) {
       w.write("x", Fixtures.SANS.regular(), 10, 48, 0, 12);
@@ -103,6 +128,11 @@ class EdgeCasesTest {
     final Resume resume =
         new Resume(base.name(), base.contact(), "", List.of(role), List.of(), List.of(), List.of());
     assertThat(ResumeReader.read("r.docx", DocxResume.write(resume, Style.ALL.get(1))))
+        .contains("Volunteer (2020)", "Library")
+        .doesNotContain("Volunteer, Library");
+    assertThat(
+            ResumeReader.read(
+                "r.docx", DocxResume.write(resume, Style.find("compact").orElseThrow())))
         .contains("Volunteer, Library (2020)");
   }
 
