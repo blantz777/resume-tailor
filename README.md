@@ -20,6 +20,22 @@ cover letter. English only. Home network only for now: a request with `X-Forward
 - The page shows every change (moved, reworded, left out to fit) and the gaps.
 - Cover letters are checked against the same facts; a letter that fails twice is not offered.
 
+## Read as a tracking system reads it
+
+`ParseCheck`, in code with no model, on PDFBox's plain text extraction:
+
+- **The resume you send** is checked before tailoring, and the page says what would stand in an
+  applicant tracking system's way: no email or phone number in the text, no plain heading for
+  Experience, Education or Skills, dates written in more than one way, letters that come out as
+  unreadable marks; in a PDF, a page with no text (a scan) or laid out in two columns (a band no
+  text crosses down a good part of the page, with lines close together at both sides); in a Word
+  file, text in the header or footer, a table, text boxes.
+- **Each resume made here** is read back from its PDF (`GET /api/works/{id}/check?style=&pages=&years=`):
+  how many of the resume's lines the PDF's text holds, whether each job's title and points come in
+  order, and which lines are missing (a letter the fonts cannot draw). The page shows it under the
+  download buttons, with a note for the style that has a side column. A test reads every style
+  back this way, so a drawing change that breaks reading order fails the build.
+
 ## Privacy
 
 Only local models, through the router's Ollama gateway (`resume.gateway-url`, default
@@ -30,7 +46,8 @@ logged. Responses are `Cache-Control: no-store`.
 ## API
 
 `GET /api/styles`; `POST /api/works` (multipart: `resume` file or `resumeText`, `job` or `link`,
-`letter`); `GET /api/works/{id}`; `DELETE /api/works/{id}`;
+`letter`; answers with the work's `id` and `reading`, what was found in the resume sent);
+`GET /api/works/{id}`; `GET /api/works/{id}/check?style=&pages=&years=`; `DELETE /api/works/{id}`;
 `GET /api/works/{id}/resume.pdf|resume.docx?style=&pages=`;
 `GET /api/works/{id}/letter.pdf|letter.docx?style=`.
 

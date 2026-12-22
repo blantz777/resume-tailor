@@ -88,6 +88,7 @@ class ControllerEdgesTest {
   void anEmptyPhotoFieldIsNoPhotoAndNoLetterMeansNoTextFile() throws Exception {
     final String id = start(true);
     mvc.perform(get("/api/works/" + id + "/letter.txt")).andExpect(status().isNotFound());
+    mvc.perform(get("/api/works/0000/letter.txt")).andExpect(status().isNotFound());
     mvc.perform(get("/api/works/" + id + "/resume.pdf?style=classic")).andExpect(status().isOk());
   }
 

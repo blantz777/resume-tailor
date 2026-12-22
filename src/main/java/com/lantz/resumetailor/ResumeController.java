@@ -53,6 +53,12 @@ public class ResumeController {
     this.jobs = jobs;
   }
 
+  private static final com.fasterxml.jackson.databind.ObjectMapper JSON =
+      new com.fasterxml.jackson.databind.ObjectMapper();
+
+  /** A style's PDF read back: the round trip, and whether the style has a side column. */
+  record Read(int lines, int found, boolean ordered, List<String> missing, boolean columns) {}
+
   /** What a style is, for the page. */
   record StyleView(String id, String label, String blurb) {}
 
@@ -78,7 +84,7 @@ public class ResumeController {
   }
 
   @PostMapping("/works")
-  public ResponseEntity<Map<String, String>> start(
+  public ResponseEntity<Map<String, Object>> start(
       @RequestParam(value = "resume", required = false) final MultipartFile file,
       @RequestParam(value = "resumeText", defaultValue = "") final String resumeText,
       @RequestParam(value = "job", defaultValue = "") final String job,
@@ -88,17 +94,25 @@ public class ResumeController {
     try {
       final byte[] headshot =
           photo != null && !photo.isEmpty() ? Photo.prepare(photo.getBytes()) : new byte[0];
+      final boolean sent = file != null && !file.isEmpty();
       final String resume =
-          file != null && !file.isEmpty()
+          sent
               ? ResumeReader.read(String.valueOf(file.getOriginalFilename()), file.getBytes())
               : ResumeReader.pasted(resumeText);
+      final List<String> reading =
+          sent
+              ? ParseCheck.upload(
+                  String.valueOf(file.getOriginalFilename()), file.getBytes(), resume)
+              : ParseCheck.text(resume);
       final String posting = jobs.text(job, link);
       return ResponseEntity.accepted()
-          .body(Map.of("id", works.start(resume, posting, letter, headshot)));
+          .body(Map.of("id", works.start(resume, posting, letter, headshot), "reading", reading));
     } catch (ResumeReader.Unreadable | JobSource.Unavailable | Works.NoRoom | Photo.Unusable e) {
-      return ResponseEntity.badRequest().body(Map.of("error", String.valueOf(e.getMessage())));
+      return ResponseEntity.badRequest()
+          .body(Map.<String, Object>of("error", String.valueOf(e.getMessage())));
     } catch (IOException e) {
-      return ResponseEntity.badRequest().body(Map.of("error", "That file could not be read."));
+      return ResponseEntity.badRequest()
+          .body(Map.<String, Object>of("error", "That file could not be read."));
     }
   }
 
@@ -130,6 +144,32 @@ public class ResumeController {
         (t, s, photo) -> PageFit.fit(t, s, clamp(pages), photo).pdf().pdf(),
         MediaType.APPLICATION_PDF,
         "resume.pdf");
+  }
+
+  /**
+   * Reads the PDF of a style back as a tracking system would: how many of the resume's lines its
+   * text holds, and whether the jobs and their points come in order.
+   */
+  @GetMapping("/works/{id}/check")
+  public ResponseEntity<byte[]> check(
+      @PathVariable final String id,
+      @RequestParam(defaultValue = "classic") final String style,
+      @RequestParam(defaultValue = "1") final int pages,
+      @RequestParam(defaultValue = "0") final int years)
+      throws IOException {
+    return done(
+        id,
+        style,
+        years,
+        (t, s, photo) -> {
+          final PageFit.Fitted fitted = PageFit.fit(t, s, clamp(pages), photo);
+          final ParseCheck.RoundTrip read =
+              ParseCheck.roundTrip(fitted.pdf().pdf(), fitted.tailored().resume());
+          return JSON.writeValueAsBytes(
+              new Read(read.lines(), read.found(), read.ordered(), read.missing(), s.sidebar()));
+        },
+        MediaType.APPLICATION_JSON,
+        "check.json");
   }
 
   @GetMapping("/works/{id}/resume.docx")
