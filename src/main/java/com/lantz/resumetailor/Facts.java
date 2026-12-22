@@ -82,6 +82,11 @@ public final class Facts {
     return found;
   }
 
+  /** Whether a text gives a quantity: a number in digits, or a word that counts ("ten", "half"). */
+  public static boolean hasQuantity(final String text) {
+    return words(text).stream().anyMatch(w -> DIGITS.matcher(w).find() || COUNTS.contains(w));
+  }
+
   /**
    * The claims in a line that the source has to support: numbers, names, and count words.
    *

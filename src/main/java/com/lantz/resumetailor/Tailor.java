@@ -59,6 +59,27 @@ public class Tailor {
       else: {"summary": "", "roles": [{"id": "r1", "points": [{"id": "r1p1", "text": "..."}]}], \
       "skills": ["..."]}""";
 
+  static final String ANSWER_SYSTEM =
+      """
+      You rewrite points of a person's resume using what the person has told you about them. For \
+      each point you get its text and the person's answer to a question about it. Write one point \
+      that says what the original says and adds what the answer says. Use only facts from that \
+      point and its answer: no other number, tool, name or result. Write every number and name \
+      exactly as the point or the answer writes it: digits stay digits (4, not four; 5,000, not \
+      five thousand). Keep the person's own words \
+      where you can, start with what the person did, one sentence of at most 30 words, never use \
+      stock phrases (leveraged, spearheaded, utilized, passionate, robust, seamless), dashes or \
+      exclamation marks, and end the point as the original ends (a full stop, or none). Where \
+      "mend" says what is wrong with the point as it stands (it opens with "responsible for", \
+      say), put that right too: open with the verb for what the person did. Answer \
+      with one JSON object and nothing else: {"points": [{"id": "r1p1", "text": "..."}]}""";
+
+  /** The most answers taken at once, and the longest answer. */
+  static final int MOST_ANSWERS = Writing.MOST_QUESTIONS;
+
+  static final int LONGEST_ANSWER = 400;
+  private static final int LONGEST_POINT = 40;
+
   private static final ObjectMapper MAPPER = new ObjectMapper();
   private static final Pattern SPACES = Pattern.compile("\\s+");
 
@@ -100,6 +121,111 @@ public class Tailor {
             + MAPPER.valueToTree(resume);
     final JsonNode plan = ask(PLAN_SYSTEM, material);
     return apply(resume, plan, sorted, JsonAnswer.text(posting, "title"));
+  }
+
+  /**
+   * Rewrites points of a tailored resume's jobs from what the person says about them. A rewrite is
+   * kept only if every number, name and count in it is in the point, the person's answer or the
+   * job's own lines, it brings in no machine-writing habit and it is not too long; otherwise the
+   * point stays and a note says why. Each one kept is listed as a change, so it can be undone.
+   *
+   * @param tailored the tailored resume
+   * @param answers the person's answers, by the id of the point each is about; blank answers and
+   *     ids of no point are passed over, and only the first few are taken
+   * @return the resume with the points rewritten
+   * @throws Failed if the model gave no usable answer
+   */
+  public Tailored improve(final Tailored tailored, final java.util.Map<String, String> answers)
+      throws Failed {
+    final Resume resume = tailored.resume();
+    final java.util.Map<String, String> said = new java.util.LinkedHashMap<>();
+    final com.fasterxml.jackson.databind.node.ArrayNode asked = MAPPER.createArrayNode();
+    for (final Resume.Role role : resume.roles()) {
+      for (final Resume.Point point : role.points()) {
+        final String answer = tidy(answers.getOrDefault(point.id(), ""));
+        if (!answer.isEmpty() && said.size() < MOST_ANSWERS) {
+          final String kept = answer.substring(0, Math.min(answer.length(), LONGEST_ANSWER));
+          said.put(point.id(), kept);
+          asked
+              .addObject()
+              .put("id", point.id())
+              .put("point", point.text())
+              .put("answer", kept)
+              .put("mend", String.join("; ", Writing.problems(point.text())));
+        }
+      }
+    }
+    if (said.isEmpty()) {
+      return tailored;
+    }
+    final JsonNode written = ask(ANSWER_SYSTEM, asked.toString());
+    final List<Tailored.Change> changes = new ArrayList<>(tailored.changes());
+    final List<String> notes = new ArrayList<>(tailored.notes());
+    final String skillsText = String.join("\n", resume.skills());
+    final List<Resume.Role> roles = new ArrayList<>();
+    for (final Resume.Role role : resume.roles()) {
+      final List<Resume.Point> points = new ArrayList<>();
+      for (final Resume.Point point : role.points()) {
+        final String answer = said.getOrDefault(point.id(), "");
+        final String wanted = answer.isEmpty() ? "" : rewritten(written, point.id());
+        if (wanted.isEmpty() || wanted.equals(point.text())) {
+          points.add(point);
+          continue;
+        }
+        final List<String> bad =
+            refused(
+                wanted,
+                point.text(),
+                answer,
+                role.heading() + "\n" + joined(role) + "\n" + skillsText);
+        if (bad.isEmpty()) {
+          points.add(new Resume.Point(point.id(), wanted));
+          changes.add(
+              new Tailored.Change(
+                  role.title() + ", " + role.employer(),
+                  Tailored.Kind.REWORDED,
+                  point.text(),
+                  wanted));
+        } else {
+          points.add(point);
+          notes.add(
+              "Kept \"" + shorten(point.text()) + "\" as it was: the rewrite " + bad.get(0) + ".");
+        }
+      }
+      roles.add(role.withPoints(points));
+    }
+    return new Tailored(
+        resume.withRoles(roles),
+        List.copyOf(changes),
+        tailored.gaps(),
+        tailored.matched(),
+        List.copyOf(notes),
+        tailored.jobTitle(),
+        tailored.original());
+  }
+
+  private static String rewritten(final JsonNode written, final String id) {
+    for (final JsonNode p : written.path("points")) {
+      if (id.equals(JsonAnswer.text(p, "id"))) {
+        return tidy(JsonAnswer.text(p, "text"));
+      }
+    }
+    return "";
+  }
+
+  /** Why a point rewritten from an answer is not kept; empty if it is. */
+  private static List<String> refused(
+      final String wanted, final String original, final String answer, final String source) {
+    final List<String> unsupported = Facts.unsupported(wanted, source + "\n" + answer);
+    if (!unsupported.isEmpty()) {
+      return List.of(
+          "named " + unsupported.get(0) + ", which neither the point nor your answer does");
+    }
+    final List<String> habits = Phrasing.habits(wanted, original + "\n" + answer);
+    if (!habits.isEmpty()) {
+      return habits;
+    }
+    return Phrasing.words(wanted) > LONGEST_POINT ? List.of("ran too long") : List.of();
   }
 
   private JsonNode ask(final String system, final String user) throws Failed {
@@ -287,8 +413,9 @@ public class Tailor {
     return String.join("\n", role.points().stream().map(Resume.Point::text).toList());
   }
 
+  /** A text on one line, with a model's non-breaking hyphens made plain ones. */
   private static String tidy(final String s) {
-    return SPACES.matcher(s).replaceAll(" ").strip();
+    return SPACES.matcher(s.replace('\u2011', '-')).replaceAll(" ").strip();
   }
 
   private static String shorten(final String s) {

@@ -79,6 +79,11 @@
     <div class="card" id="gapsCard"><h2 style="margin-top:0">The job asks for, and your resume does not mention</h2>
       <p class="muted">Nothing was added. Tick one only if it is true of you: it is then added to your skills, in the job's words. That is your statement, not something found in your resume.</p><ul class="plain" id="gaps"></ul>
       <h3>Already shown</h3><ul class="plain" id="matched"></ul></div>
+    <div class="card" id="writingCard"><h2 style="margin-top:0">How your points read</h2>
+      <p class="muted" id="score"></p>
+      <p class="muted">Judged by rules in code, with no model. Answer any of the questions and those points are rewritten from your answer: only what the point and your answer say can go in, and each rewrite is listed under "What changed", where you can undo it.</p>
+      <div id="findings"></div>
+      <p><button class="secondary" id="useAnswers">Use my answers</button></p></div>
     <div class="card" id="changesCard"><h2 style="margin-top:0">What changed</h2><p class="muted">Untick a change to undo it. Undoing a move puts all of that job's points back in your order.</p><div id="changes"></div></div>
   </section>
 </main>
@@ -135,6 +140,11 @@ async function show(v) {
     d.dataset.id = s.id;
   }
   $('changes').innerHTML = changes(v);
+  $('writingCard').classList.toggle('hidden', v.score < 0);
+  $('score').textContent = 'Writing score: ' + v.score + ' of 100' + (v.findings.length ? ', with something found in ' + v.findings.length + (v.findings.length === 1 ? ' point.' : ' points.') : '. Nothing was found.');
+  $('findings').innerHTML = v.findings.map(f => '<p><b>' + esc(f.role) + '</b><br>' + esc(f.text) + '<br><span class="muted">It ' + esc(f.problems.join('; it ')) + '.</span>'
+    + (f.question ? '<br><label>' + esc(f.question) + ' <input type="text" maxlength="400" data-point="' + esc(f.id) + '"></label>' : '') + '</p>').join('');
+  $('useAnswers').classList.toggle('hidden', !v.findings.some(f => f.question));
   $('gaps').innerHTML = v.gaps.map((g, i) => '<li><label><input type="checkbox" value="' + i + '"> ' + esc(g) + '</label></li>').join('') || '<li class="muted">Nothing: every requirement is shown.</li>';
   document.querySelectorAll('#gaps input, #changes input').forEach(b => b.onchange = previews);
   previews();
@@ -173,6 +183,14 @@ function changes(v) {
   return (rows ? '<table>' + rows + '</table>' : '<p class="muted">Nothing was moved, reworded or left out.</p>')
     + (notes ? '<h3>Notes</h3><ul class="plain">' + notes + '</ul>' : '');
 }
+$('useAnswers').onclick = async () => {
+  const f = new URLSearchParams();
+  document.querySelectorAll('#findings input').forEach(b => { if (b.value.trim()) f.append(b.dataset.point, b.value); });
+  if (![...f.keys()].length) { $('msg').textContent = 'Answer at least one question first.'; return; }
+  const r = await fetch('api/works/' + id + '/answers', { method:'POST', body:f });
+  if (!r.ok) { $('msg').className = 'err'; $('msg').textContent = r.status === 404 ? 'It is gone.' : (await r.json()).error; return; }
+  $('go').disabled = true; clearInterval(poll); poll = setInterval(check, 2000); check();
+};
 $('forget').onclick = async () => { await fetch('api/works/' + id, { method:'DELETE' }); $('result').classList.add('hidden'); $('msg').textContent = 'Deleted.'; id = null; };
 </script>
 </body>

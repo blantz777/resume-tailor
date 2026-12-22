@@ -47,7 +47,7 @@ logged. Responses are `Cache-Control: no-store`.
 
 `GET /api/styles`; `POST /api/works` (multipart: `resume` file or `resumeText`, `job` or `link`,
 `letter`, `photo`, `links`; answers with the work's `id` and `reading`, what was found in the resume sent);
-`GET /api/works/{id}`; `GET /api/works/{id}/check?style=&pages=&years=`; `DELETE /api/works/{id}`;
+`GET /api/works/{id}`; `POST /api/works/{id}/answers`; `GET /api/works/{id}/check?style=&pages=&years=`; `DELETE /api/works/{id}`;
 `GET /api/works/{id}/resume.pdf|resume.docx?style=&pages=&years=&order=&have=&undo=` (the same
 choices on `check`);
 `GET /api/works/{id}/letter.pdf|letter.docx?style=`.
@@ -76,6 +76,23 @@ model is not asked again and the stored work does not change.
   experience" ("Title, Employer (dates)"), so its employer and dates can still be matched; then
   those lines go, the oldest first, and the resume says prior work is available on request; then
   projects; then points of the one job left. The years limit still leaves older jobs off whole.
+
+## How the points read, and making them better
+
+- **Writing score** (`Writing`, no model): each point of a job loses marks for what rules find in
+  it: opening with "responsible for", "helped", "worked on" and the like (40), and 10 each for no
+  number, fewer than 5 words, more than 35, a stock word, or "I" and "my". The score is the mean
+  over the points, 0 to 100; `GET /api/works/{id}` answers `score` and `findings`.
+- **Questions**: up to six of the weakest points each carry a question, fixed by the rule that
+  found the point ("How much, how many or how often?"). No model writes the questions.
+- **Answers** (`POST /api/works/{id}/answers`, a field per point named after its id): the model
+  rewrites each answered point from the point and the person's answer, in one call, while the
+  work's stage says so. A rewrite is kept only if every number, name and count in it is in the
+  point, the answer or that job's other lines, it brings in no machine-writing habit the point and
+  answer do not have, and it has at most 40 words; else the point stays and a note says why. The
+  model is told to keep numbers as written (a spelled-out "four" for "4" is refused). Each
+  rewrite kept is listed as a change and can be undone. Answers are the person's own statements;
+  they are not checked against the resume. Projects are not asked about.
 
 ## More sections
 

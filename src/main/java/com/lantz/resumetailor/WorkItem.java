@@ -33,6 +33,7 @@ final class WorkItem {
     READING("Reading your resume"),
     TAILORING("Fitting it to the job"),
     LETTER("Writing the letter"),
+    IMPROVING("Rewriting from your answers"),
     DONE("Done"),
     FAILED("Failed");
 

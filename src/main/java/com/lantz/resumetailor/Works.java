@@ -172,6 +172,55 @@ public class Works {
     }
   }
 
+  /**
+   * Rewrites points of a finished work from the person's answers about them, on the worker; the
+   * work is done again when it is through. If the model fails the work stays as it was, with a
+   * note.
+   *
+   * @param id the work's address
+   * @param answers the answers, by the id of the point each is about
+   * @return false if there is no finished work at the address
+   * @throws NoRoom if the worker takes no more
+   */
+  public boolean improve(final String id, final java.util.Map<String, String> answers)
+      throws NoRoom {
+    final Optional<WorkItem> found = find(id);
+    final Optional<WorkItem.Result> result = found.flatMap(WorkItem::result);
+    if (result.isEmpty() || found.get().stage() != WorkItem.Stage.DONE) {
+      return false;
+    }
+    final WorkItem work = found.get();
+    work.stage(WorkItem.Stage.IMPROVING);
+    try {
+      worker.execute(() -> work.done(improved(result.get(), answers)));
+    } catch (RejectedExecutionException e) {
+      work.stage(WorkItem.Stage.DONE);
+      throw new NoRoom(e);
+    }
+    return true;
+  }
+
+  private WorkItem.Result improved(
+      final WorkItem.Result result, final java.util.Map<String, String> answers) {
+    Tailored tailored = result.tailored();
+    try {
+      tailored = tailor.improve(tailored, answers);
+    } catch (Tailor.Failed | RuntimeException e) {
+      final java.util.List<String> notes = new java.util.ArrayList<>(tailored.notes());
+      notes.add("Your answers could not be used just now. Try again.");
+      tailored =
+          new Tailored(
+              tailored.resume(),
+              tailored.changes(),
+              tailored.gaps(),
+              tailored.matched(),
+              java.util.List.copyOf(notes),
+              tailored.jobTitle(),
+              tailored.original());
+    }
+    return new WorkItem.Result(tailored, result.warnings(), result.letter(), result.note());
+  }
+
   /** The work at an address, if it is still kept. */
   public Optional<WorkItem> find(final String id) {
     purge();

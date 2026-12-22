@@ -102,7 +102,9 @@ public class ResumeController {
       List<String> matched,
       List<String> notes,
       String letter,
-      String letterNote) {}
+      String letterNote,
+      int score,
+      List<Writing.Finding> findings) {}
 
   @GetMapping("/styles")
   public List<StyleView> styles() {
@@ -156,6 +158,24 @@ public class ResumeController {
         .find(id)
         .map(w -> ResponseEntity.ok(show(w)))
         .orElse(ResponseEntity.notFound().build());
+  }
+
+  /**
+   * Takes the person's answers about points of a finished work (a field for each, named after the
+   * point's id) and has those points rewritten from them. The page then asks how it is going, as it
+   * did while the work was made.
+   */
+  @PostMapping("/works/{id}/answers")
+  public ResponseEntity<Map<String, Object>> answers(
+      @PathVariable final String id, @RequestParam final Map<String, String> answers) {
+    try {
+      return works.improve(id, answers)
+          ? ResponseEntity.accepted().body(Map.<String, Object>of("id", id))
+          : ResponseEntity.notFound().build();
+    } catch (Works.NoRoom e) {
+      return ResponseEntity.badRequest()
+          .body(Map.<String, Object>of("error", String.valueOf(e.getMessage())));
+    }
   }
 
   @DeleteMapping("/works/{id}")
@@ -362,6 +382,8 @@ public class ResumeController {
         t == null ? List.of() : t.matched(),
         t == null ? List.of() : t.notes(),
         result.flatMap(WorkItem.Result::letter).orElse(""),
-        result.flatMap(WorkItem.Result::note).orElse(""));
+        result.flatMap(WorkItem.Result::note).orElse(""),
+        t == null ? -1 : Writing.check(t.resume()).score(),
+        t == null ? List.of() : Writing.check(t.resume()).findings());
   }
 }
