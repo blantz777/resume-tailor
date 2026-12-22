@@ -21,15 +21,23 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Makes a resume fit the pages the person asked for: first by smaller type, then by leaving off the
- * oldest job whole until it fits, so no job is cut halfway. Nothing is reworded to fit.
+ * Makes a resume fit the pages the person asked for: first by smaller type, then by leaving things
+ * out one at a time, what matters least to the job first. Points that show nothing the job asks for
+ * go first (a job keeps two); then the oldest job is shortened to one line (title, employer,
+ * dates), so a reader still sees where the person worked; then those lines go, the oldest first;
+ * then projects, the last first; and only then points from the one job left. Nothing is reworded to
+ * fit.
  */
 final class PageFit {
 
   /** A resume drawn, the choice that fitted, and what it left out to do so. */
   record Fitted(PdfResume.Rendered pdf, Tailored tailored, double scale) {}
 
-  private static final double[] SCALES = {1.0, 0.95, 0.9, 0.86};
+  private static final double[] LARGER = {1.0, 0.95, 0.9};
+  private static final double SMALLEST = 0.86;
+
+  /** A job or project keeps at least this many points while others still have some to spare. */
+  private static final int KEPT = 2;
 
   private PageFit() {}
 
@@ -60,59 +68,148 @@ final class PageFit {
   static Fitted fit(final Tailored tailored, final Style style, final int pages, final byte[] photo)
       throws IOException {
     Tailored current = tailored;
-    while (true) {
-      PdfResume.Rendered last = PdfResume.render(current.resume(), style, SCALES[0], photo);
-      if (last.pages() <= pages) {
-        return new Fitted(last, current, SCALES[0]);
-      }
-      for (int i = 1; i < SCALES.length; i++) {
-        last = PdfResume.render(current.resume(), style, SCALES[i], photo);
-        if (last.pages() <= pages) {
-          return new Fitted(last, current, SCALES[i]);
-        }
-      }
-      final Optional<Tailored> shorter = dropOne(current, pages);
+    PdfResume.Rendered small = PdfResume.render(current.resume(), style, SMALLEST, photo);
+    while (small.pages() > pages) {
+      final Optional<Tailored> shorter = shorten(current, pages);
       if (shorter.isEmpty()) {
-        return new Fitted(last, current, SCALES[SCALES.length - 1]);
+        return new Fitted(small, current, SMALLEST);
       }
       current = shorter.get();
+      small = PdfResume.render(current.resume(), style, SMALLEST, photo);
     }
+    // It fits in the smallest type: take the largest type it still fits in.
+    for (final double scale : LARGER) {
+      final PdfResume.Rendered bigger = PdfResume.render(current.resume(), style, scale, photo);
+      if (bigger.pages() <= pages) {
+        return new Fitted(bigger, current, scale);
+      }
+    }
+    return new Fitted(small, current, SMALLEST);
   }
 
-  /**
-   * Leaves off the oldest job whole (a job is never cut halfway), and only when one job is left
-   * takes points from its end.
-   */
-  private static Optional<Tailored> dropOne(final Tailored tailored, final int pages) {
+  /** The resume with one thing fewer, what matters least to the job first; empty if none can go. */
+  private static Optional<Tailored> shorten(final Tailored tailored, final int pages) {
     final String why = "(left out to fit " + pages + (pages == 1 ? " page)" : " pages)");
-    final List<Resume.Role> roles = new ArrayList<>(tailored.resume().roles());
+    final Resume resume = tailored.resume();
+    final Optional<Tailored> weakest = withoutWeakestPoint(tailored, why);
+    if (weakest.isPresent()) {
+      return weakest;
+    }
+    final List<Resume.Role> roles = resume.roles();
     if (roles.size() > 1) {
-      final Resume.Role gone = roles.remove(roles.size() - 1);
+      final Resume.Role gone = roles.get(roles.size() - 1);
       return Optional.of(
-          tailored.with(
-              tailored.resume().withRoles(roles),
-              List.of(
-                  new Tailored.Change(
-                      gone.title() + ", " + gone.employer(),
-                      Tailored.Kind.LEFT_OUT,
-                      "the whole job",
-                      why))));
+          left(
+              tailored,
+              resume.condensed(roles.size() - 1),
+              label(gone),
+              "its points",
+              "(shortened to one line to fit " + pages + (pages == 1 ? " page)" : " pages)")));
+    }
+    final List<Resume.Role> brief = resume.extras().brief();
+    if (!brief.isEmpty()) {
+      return Optional.of(
+          left(
+              tailored,
+              resume.withoutOldestBrief(),
+              label(brief.get(brief.size() - 1)),
+              "the whole job",
+              why));
+    }
+    final List<Resume.Role> projects = resume.extras().projects();
+    if (!projects.isEmpty()) {
+      final Resume.Role gone = projects.get(projects.size() - 1);
+      return Optional.of(
+          left(
+              tailored,
+              resume.withExtras(
+                  resume.extras().withProjects(projects.subList(0, projects.size() - 1))),
+              gone.title(),
+              "the whole project",
+              why));
     }
     if (roles.size() == 1 && roles.get(0).points().size() > 1) {
       final Resume.Role role = roles.get(0);
-      final List<Resume.Point> kept = role.points().subList(0, role.points().size() - 1);
-      final Resume.Point gone = role.points().get(role.points().size() - 1);
-      roles.set(0, role.withPoints(kept));
+      final int last = role.points().size() - 1;
       return Optional.of(
-          tailored.with(
-              tailored.resume().withRoles(roles),
-              List.of(
-                  new Tailored.Change(
-                      role.title() + ", " + role.employer(),
-                      Tailored.Kind.LEFT_OUT,
-                      gone.text(),
-                      why))));
+          left(
+              tailored,
+              resume.withRoles(List.of(role.withPoints(role.points().subList(0, last)))),
+              label(role),
+              role.points().get(last).text(),
+              why));
     }
     return Optional.empty();
+  }
+
+  /**
+   * Takes out one point that shows nothing the job asks for: from the oldest job that has more than
+   * two points and such a point (projects count as older than every job), its last such point. Only
+   * when the job's requirements are known.
+   */
+  private static Optional<Tailored> withoutWeakestPoint(final Tailored tailored, final String why) {
+    final List<String> asked = tailored.asked();
+    if (asked.isEmpty()) {
+      return Optional.empty();
+    }
+    final Resume resume = tailored.resume();
+    final List<Resume.Role> projects = new ArrayList<>(resume.extras().projects());
+    for (int r = projects.size() - 1; r >= 0; r--) {
+      final Optional<Resume.Point> weak = weakest(projects.get(r), asked);
+      if (weak.isPresent()) {
+        final Resume.Role project = projects.get(r);
+        projects.set(r, without(project, weak.get()));
+        return Optional.of(
+            left(
+                tailored,
+                resume.withExtras(resume.extras().withProjects(projects)),
+                project.title(),
+                weak.get().text(),
+                why));
+      }
+    }
+    final List<Resume.Role> roles = new ArrayList<>(resume.roles());
+    for (int r = roles.size() - 1; r >= 0; r--) {
+      final Optional<Resume.Point> weak = weakest(roles.get(r), asked);
+      if (weak.isPresent()) {
+        final Resume.Role role = roles.get(r);
+        roles.set(r, without(role, weak.get()));
+        return Optional.of(
+            left(tailored, resume.withRoles(roles), label(role), weak.get().text(), why));
+      }
+    }
+    return Optional.empty();
+  }
+
+  /** The last point of a job that shows nothing asked for, if the job has points to spare. */
+  private static Optional<Resume.Point> weakest(final Resume.Role role, final List<String> asked) {
+    final List<Resume.Point> points = role.points();
+    if (points.size() <= KEPT) {
+      return Optional.empty();
+    }
+    for (int i = points.size() - 1; i >= 0; i--) {
+      if (JobGaps.relevance(points.get(i).text(), asked) == 0) {
+        return Optional.of(points.get(i));
+      }
+    }
+    return Optional.empty();
+  }
+
+  private static Resume.Role without(final Resume.Role role, final Resume.Point gone) {
+    return role.withPoints(role.points().stream().filter(p -> !p.id().equals(gone.id())).toList());
+  }
+
+  private static String label(final Resume.Role role) {
+    return role.title() + ", " + role.employer();
+  }
+
+  private static Tailored left(
+      final Tailored tailored,
+      final Resume shorter,
+      final String label,
+      final String what,
+      final String why) {
+    return tailored.with(
+        shorter, List.of(new Tailored.Change(label, Tailored.Kind.LEFT_OUT, what, why)));
   }
 }

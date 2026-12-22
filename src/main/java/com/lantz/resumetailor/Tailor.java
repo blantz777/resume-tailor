@@ -134,12 +134,14 @@ public class Tailor {
                 skills,
                 resume.education(),
                 resume.other())
-            .withGroups(resume.groups()),
+            .withGroups(resume.groups())
+            .withExtras(resume.extras()),
         List.copyOf(changes),
         sorted.gaps(),
         sorted.matched(),
         List.copyOf(notes),
-        jobTitle);
+        jobTitle,
+        resume);
   }
 
   private static JsonNode planned(final JsonNode plan, final String id) {

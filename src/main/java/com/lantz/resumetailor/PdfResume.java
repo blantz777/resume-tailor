@@ -60,6 +60,11 @@ final class PdfResume {
   private static final double TRACKING = 0.06;
   private static final String BAR = "  |  ";
   private static final int WHITE = 0xFFFFFF;
+
+  /** The sections a side column holds, where the style has one. */
+  private static final List<String> IN_SIDE =
+      List.of(Sections.SKILLS, Sections.EDUCATION, Sections.OTHER);
+
   private static final double DATES = 96;
   private static final double INDENT = 12;
   private static final double LABEL_GAP = 10;
@@ -131,60 +136,107 @@ final class PdfResume {
   private void draw() throws IOException {
     final double sideTop = w.top();
     header();
-    final Block summary = new Block("Summary", List.of(resume.summary()));
-    final Block contact = new Block("Contact", resume.contact());
-    final Block skills =
-        new Block(
-            "Skills",
-            resume.skillRows().stream()
-                .map(r -> r.label().isBlank() ? r.skills() : r.label() + ": " + r.skills())
-                .toList());
-    final Block education = new Block("Education", resume.education());
-    final Block other = new Block("Other", resume.other());
-    if (style.sidebar()) {
-      final List<Block> side = List.of(contact, skills, education, other);
-      double used = 0;
-      final double sideStart = sideTop + (photo.length > 0 ? SIDE_PHOTO + 16 : 0);
-      final double room = w.height() - MARGIN - sideStart;
-      for (final Block b : side) {
-        final double h = b.height(fonts, size, leading, SIDE);
-        if (used + h > room) {
-          b.inMain = true;
-        } else {
-          used += h;
-        }
-      }
-      block(summary);
-      experience();
-      for (final Block b : side) {
-        if (b.inMain) {
-          block(b);
-        }
+    final List<String> order = Sections.of(resume, style);
+    if (!style.sidebar()) {
+      for (final String section : order) {
+        section(section);
       }
       earlier();
-      w.backToFirstPage();
-      if (photo.length > 0) {
-        w.image(photo, MARGIN, sideTop, SIDE_PHOTO);
-      }
-      w.moveTo(sideStart);
-      for (final Block b : side) {
-        if (!b.inMain) {
-          sideBlock(b);
-        }
-      }
-    } else {
-      block(summary);
-      if (style.educationFirst()) {
-        block(education);
-      }
-      experience();
-      skills();
-      if (!style.educationFirst()) {
-        block(education);
-      }
-      block(other);
-      earlier();
+      return;
     }
+    final List<Block> side =
+        List.of(
+            new Block("Contact", resume.contact()),
+            new Block(
+                "Skills",
+                resume.skillRows().stream()
+                    .map(r -> r.label().isBlank() ? r.skills() : r.label() + ": " + r.skills())
+                    .toList()),
+            new Block("Education", resume.education()),
+            new Block("Other", resume.other()));
+    double used = 0;
+    final double sideStart = sideTop + (photo.length > 0 ? SIDE_PHOTO + 16 : 0);
+    final double room = w.height() - MARGIN - sideStart;
+    for (final Block b : side) {
+      final double h = b.height(fonts, size, leading, SIDE);
+      if (used + h > room) {
+        b.inMain = true;
+      } else {
+        used += h;
+      }
+    }
+    for (final String section : order) {
+      if (!IN_SIDE.contains(section)) {
+        section(section);
+      }
+    }
+    for (final Block b : side) {
+      if (b.inMain) {
+        block(b);
+      }
+    }
+    earlier();
+    w.backToFirstPage();
+    if (photo.length > 0) {
+      w.image(photo, MARGIN, sideTop, SIDE_PHOTO);
+    }
+    w.moveTo(sideStart);
+    for (final Block b : side) {
+      if (!b.inMain) {
+        sideBlock(b);
+      }
+    }
+  }
+
+  /** Draws one section of the resume in the text column. */
+  private void section(final String section) throws IOException {
+    switch (section) {
+      case Sections.SUMMARY -> block(new Block("Summary", List.of(resume.summary())));
+      case Sections.EXPERIENCE -> experience();
+      case Sections.PROJECTS -> projects();
+      case Sections.SKILLS -> rows("Skills", resume.skillRows(), fonts.bold(), TEXT, ":");
+      case Sections.EDUCATION -> block(new Block("Education", resume.education()));
+      case Sections.AWARDS -> awards();
+      case Sections.PUBLICATIONS -> publications();
+      default -> block(new Block("Other", resume.other()));
+    }
+  }
+
+  /** The projects, each drawn like a job: its name, its dates, its web address, its points. */
+  private void projects() throws IOException {
+    final List<Resume.Role> projects = resume.extras().projects();
+    if (projects.isEmpty()) {
+      return;
+    }
+    heading("Projects", kept(projects.get(0)));
+    for (final Resume.Role project : projects) {
+      role(project);
+    }
+  }
+
+  /** The awards: their years in a column if each names one, else the lines as they are. */
+  private void awards() throws IOException {
+    final List<String> awards = resume.extras().awards();
+    final java.util.Optional<List<Awards.Award>> years = Awards.column(awards);
+    if (years.isEmpty()) {
+      block(new Block("Awards", awards));
+      return;
+    }
+    rows(
+        "Awards",
+        years.get().stream().map(a -> new Resume.SkillRow(a.year(), a.title())).toList(),
+        fonts.regular(),
+        MUTED,
+        "");
+  }
+
+  /** The publications, numbered [1], [2] and so on. */
+  private void publications() throws IOException {
+    final List<Resume.SkillRow> rows = new ArrayList<>();
+    for (final String line : resume.extras().publications()) {
+      rows.add(new Resume.SkillRow("[" + (rows.size() + 1) + "]", line));
+    }
+    rows("Publications", rows, fonts.regular(), MUTED, "");
   }
 
   /** A line at the bottom saying older jobs were left off and can be had on request. */
@@ -353,13 +405,16 @@ final class PdfResume {
   }
 
   private void experience() throws IOException {
-    if (resume.roles().isEmpty()) {
-      return;
+    if (!resume.roles().isEmpty()) {
+      heading("Experience", kept(resume.roles().get(0)));
+      for (final Resume.Role role : resume.roles()) {
+        role(role);
+      }
     }
-    heading("Experience", kept(resume.roles().get(0)));
-    for (final Resume.Role role : resume.roles()) {
-      role(role);
-    }
+    block(
+        new Block(
+            "Earlier experience",
+            resume.extras().brief().stream().map(Resume.Role::line).toList()));
   }
 
   /**
@@ -462,9 +517,13 @@ final class PdfResume {
     return PdfWriter.measure(role.employer(), fonts.semibold(), size * EMPLOYER);
   }
 
-  /** The place goes at the right edge of the employer's line, under the dates, if it fits. */
+  /**
+   * The place goes at the right edge of the employer's line, under the dates, if it fits. Where
+   * there is no employer (a project) it starts the line instead, so the line is not left empty.
+   */
   private boolean placeAtRight(final Resume.Role role) {
     return style.datesRight()
+        && !role.employer().isBlank()
         && !role.location().isBlank()
         && employerWidth(role) + small(role.location()) + GAP < roleWidth();
   }
@@ -684,20 +743,27 @@ final class PdfResume {
   }
 
   /**
-   * The skills: where the resume labels groups of them, the labels in a column in bold and each
-   * group's skills beside its label; else one paragraph. A group's lines stay on one page.
+   * A section of labelled lines: the labels in a column and each line's text beside its label,
+   * wrapped. So the skills where the resume labels groups of them (else they are one paragraph),
+   * awards beside their years and publications beside their numbers. A label's lines stay on one
+   * page.
    */
-  private void skills() throws IOException {
-    final List<Resume.SkillRow> rows = resume.skillRows();
+  private void rows(
+      final String title,
+      final List<Resume.SkillRow> rows,
+      final PDFont labelFont,
+      final int ink,
+      final String after)
+      throws IOException {
     if (rows.isEmpty()) {
       return;
     }
-    heading("Skills", 2 * leading);
+    heading(title, 2 * leading);
     double column = 0;
     for (final Resume.SkillRow row : rows) {
       if (!row.label().isBlank()) {
         column =
-            Math.max(column, PdfWriter.measure(row.label() + ":", fonts.bold(), size) + LABEL_GAP);
+            Math.max(column, PdfWriter.measure(row.label() + after, labelFont, size) + LABEL_GAP);
       }
     }
     for (final Resume.SkillRow row : rows) {
@@ -708,7 +774,7 @@ final class PdfResume {
         w.need(leading);
         w.gap(leading);
         if (i == 0 && !row.label().isBlank()) {
-          w.put(row.label() + ":", fonts.bold(), size, mainX(), TEXT);
+          w.put(row.label() + after, labelFont, size, mainX(), ink);
         }
         w.put(lines.get(i), fonts.regular(), size, mainX() + column, BODY);
       }

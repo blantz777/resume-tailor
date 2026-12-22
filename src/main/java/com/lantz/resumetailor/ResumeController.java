@@ -56,8 +56,34 @@ public class ResumeController {
   private static final com.fasterxml.jackson.databind.ObjectMapper JSON =
       new com.fasterxml.jackson.databind.ObjectMapper();
 
-  /** A style's PDF read back: the round trip, and whether the style has a side column. */
-  record Read(int lines, int found, boolean ordered, List<String> missing, boolean columns) {}
+  /**
+   * A style's PDF read back: the round trip, whether the style has a side column, and how much of
+   * what the job asks for the resume shows: as it was sent, and as it is drawn now.
+   */
+  record Read(
+      int lines,
+      int found,
+      boolean ordered,
+      List<String> missing,
+      boolean columns,
+      int asked,
+      int sent,
+      int shown) {}
+
+  /**
+   * What a person chose for a download besides its style and length.
+   *
+   * @param years only jobs that ended in the last so many years; 0 for all
+   * @param have the places, in the list of what the resume does not show, of things the job asks
+   *     for that the person says are true of them
+   * @param undo the places, in the list of changes, of changes not wanted
+   * @param order the sections in the order wanted, commas between; blank for the usual order
+   */
+  record Asked(
+      int years,
+      @org.jspecify.annotations.Nullable List<Integer> have,
+      @org.jspecify.annotations.Nullable List<Integer> undo,
+      String order) {}
 
   /** What a style is, for the page. */
   record StyleView(String id, String label, String blurb) {}
@@ -143,12 +169,15 @@ public class ResumeController {
       @PathVariable final String id,
       @RequestParam(defaultValue = "classic") final String style,
       @RequestParam(defaultValue = "1") final int pages,
-      @RequestParam(defaultValue = "0") final int years)
+      @RequestParam(defaultValue = "0") final int years,
+      @RequestParam(required = false) final List<Integer> have,
+      @RequestParam(required = false) final List<Integer> undo,
+      @RequestParam(defaultValue = "") final String order)
       throws IOException {
     return done(
         id,
         style,
-        years,
+        new Asked(years, have, undo, order),
         (t, s, photo) -> PageFit.fit(t, s, clamp(pages), photo).pdf().pdf(),
         MediaType.APPLICATION_PDF,
         "resume.pdf");
@@ -163,18 +192,30 @@ public class ResumeController {
       @PathVariable final String id,
       @RequestParam(defaultValue = "classic") final String style,
       @RequestParam(defaultValue = "1") final int pages,
-      @RequestParam(defaultValue = "0") final int years)
+      @RequestParam(defaultValue = "0") final int years,
+      @RequestParam(required = false) final List<Integer> have,
+      @RequestParam(required = false) final List<Integer> undo,
+      @RequestParam(defaultValue = "") final String order)
       throws IOException {
     return done(
         id,
         style,
-        years,
+        new Asked(years, have, undo, order),
         (t, s, photo) -> {
           final PageFit.Fitted fitted = PageFit.fit(t, s, clamp(pages), photo);
           final ParseCheck.RoundTrip read =
               ParseCheck.roundTrip(fitted.pdf().pdf(), fitted.tailored().resume());
+          final List<String> asked = wanted(id);
           return JSON.writeValueAsBytes(
-              new Read(read.lines(), read.found(), read.ordered(), read.missing(), s.sidebar()));
+              new Read(
+                  read.lines(),
+                  read.found(),
+                  read.ordered(),
+                  read.missing(),
+                  s.sidebar(),
+                  asked.size(),
+                  JobGaps.sort(asked, t.original()).matched().size(),
+                  JobGaps.sort(asked, fitted.tailored().resume()).matched().size()));
         },
         MediaType.APPLICATION_JSON,
         "check.json");
@@ -185,12 +226,15 @@ public class ResumeController {
       @PathVariable final String id,
       @RequestParam(defaultValue = "classic") final String style,
       @RequestParam(defaultValue = "1") final int pages,
-      @RequestParam(defaultValue = "0") final int years)
+      @RequestParam(defaultValue = "0") final int years,
+      @RequestParam(required = false) final List<Integer> have,
+      @RequestParam(required = false) final List<Integer> undo,
+      @RequestParam(defaultValue = "") final String order)
       throws IOException {
     return done(
         id,
         style,
-        years,
+        new Asked(years, have, undo, order),
         (t, s, photo) -> {
           final PageFit.Fitted fitted = PageFit.fit(t, s, clamp(pages), photo);
           return DocxResume.write(fitted.tailored().resume(), s, fitted.scale(), photo);
@@ -250,7 +294,7 @@ public class ResumeController {
   private ResponseEntity<byte[]> done(
       final String id,
       final String styleId,
-      final int years,
+      final Asked asked,
       final FileMaker make,
       final MediaType type,
       final String name)
@@ -261,16 +305,33 @@ public class ResumeController {
     if (style.isEmpty() || result.isEmpty()) {
       return ResponseEntity.notFound().build();
     }
-    final Tailored tailored = result.get().tailored();
+    final Tailored tailored =
+        Choices.have(Choices.undo(result.get().tailored(), set(asked.undo())), set(asked.have()));
+    final Resume limited =
+        asked.years() > 0
+            ? tailored
+                .resume()
+                .lastYears(asked.years(), Year.now(java.time.ZoneId.systemDefault()).getValue())
+            : tailored.resume();
     final Tailored shown =
-        years > 0
-            ? tailored.with(
-                tailored
-                    .resume()
-                    .lastYears(years, Year.now(java.time.ZoneId.systemDefault()).getValue()),
-                List.of())
-            : tailored;
+        tailored.with(
+            limited.withExtras(limited.extras().withOrder(Sections.asked(asked.order()))),
+            List.of());
     return file(make.make(shown, style.get(), work.get().photo()), type, name);
+  }
+
+  private static java.util.Set<Integer> set(
+      final @org.jspecify.annotations.Nullable List<Integer> places) {
+    return places == null ? java.util.Set.of() : new java.util.HashSet<>(places);
+  }
+
+  /** Everything the job of a work asks for, as the tailoring found it. */
+  private List<String> wanted(final String id) {
+    return works
+        .find(id)
+        .flatMap(WorkItem::result)
+        .map(r -> r.tailored().asked())
+        .orElse(List.of());
   }
 
   private static ResponseEntity<byte[]> file(

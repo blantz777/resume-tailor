@@ -99,13 +99,14 @@ class RenderTest {
       final PageFit.Fitted one = PageFit.fit(tailored, style, 1);
       assertThat(one.pdf().pages()).as(style.id()).isEqualTo(1);
       assertThat(one.tailored().changes()).as(style.id()).isNotEmpty();
-      assertThat(one.tailored().changes().get(0).after()).contains("left out to fit 1 page");
-      assertThat(one.tailored().changes().get(0).before()).isEqualTo("the whole job");
-      assertThat(one.tailored().resume().earlier()).as(style.id()).isTrue();
+      assertThat(one.tailored().changes().get(0).after())
+          .isEqualTo("(shortened to one line to fit 1 page)");
+      assertThat(one.tailored().changes().get(0).before()).isEqualTo("its points");
+      assertThat(one.tailored().changes().get(0).role()).isEqualTo("Title 8, Employer 8");
       assertThat(one.tailored().resume().roles())
           .as(style.id())
           .allSatisfy(r -> assertThat(r.points()).hasSize(6));
-      assertThat(textOf(one.pdf().pdf())).as(style.id()).contains(Resume.EARLIER);
+      assertThat(textOf(one.pdf().pdf())).as(style.id()).containsIgnoringCase("Earlier experience");
       assertThat(textOf(PdfResume.render(resume, style, 1.0).pdf()))
           .as(style.id())
           .doesNotContain(Resume.EARLIER);

@@ -111,10 +111,25 @@ final class ParseCheck {
     anywhere.addAll(resume.skills());
     anywhere.addAll(resume.education());
     anywhere.addAll(resume.other());
+    final Resume.Extras extras = resume.extras();
+    final java.util.Optional<List<Awards.Award>> years = Awards.column(extras.awards());
+    if (years.isPresent()) {
+      // Drawn with the year in a column of its own, so each part is looked for by itself.
+      years.get().forEach(a -> anywhere.addAll(List.of(a.year(), a.title())));
+    } else {
+      anywhere.addAll(extras.awards());
+    }
+    anywhere.addAll(extras.publications());
     for (final Resume.Role role : resume.roles()) {
       anywhere.add(role.employer());
       anywhere.add(role.dates());
       anywhere.add(role.location());
+    }
+    for (final Resume.Role job : extras.brief()) {
+      anywhere.addAll(List.of(job.title(), job.employer(), job.dates()));
+    }
+    for (final Resume.Role project : extras.projects()) {
+      anywhere.addAll(List.of(project.dates(), project.location()));
     }
     for (final String line : anywhere) {
       if (!line.isBlank()) {
@@ -126,7 +141,13 @@ final class ParseCheck {
     }
     boolean ordered = true;
     int at = 0;
-    for (final Resume.Role role : resume.roles()) {
+    final List<Resume.Role> entries = new ArrayList<>(resume.roles());
+    if (Sections.projectsFirst(resume)) {
+      entries.addAll(0, extras.projects());
+    } else {
+      entries.addAll(extras.projects());
+    }
+    for (final Resume.Role role : entries) {
       final List<String> inOrder = new ArrayList<>();
       inOrder.add(role.title());
       role.points().forEach(p -> inOrder.add(p.text()));

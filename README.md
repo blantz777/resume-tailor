@@ -48,8 +48,42 @@ logged. Responses are `Cache-Control: no-store`.
 `GET /api/styles`; `POST /api/works` (multipart: `resume` file or `resumeText`, `job` or `link`,
 `letter`, `photo`, `links`; answers with the work's `id` and `reading`, what was found in the resume sent);
 `GET /api/works/{id}`; `GET /api/works/{id}/check?style=&pages=&years=`; `DELETE /api/works/{id}`;
-`GET /api/works/{id}/resume.pdf|resume.docx?style=&pages=`;
+`GET /api/works/{id}/resume.pdf|resume.docx?style=&pages=&years=&order=&have=&undo=` (the same
+choices on `check`);
 `GET /api/works/{id}/letter.pdf|letter.docx?style=`.
+
+## What a person chooses afterwards
+
+All of it is applied in code when a file is asked for (`Choices`, `Sections`, `PageFit`); the
+model is not asked again and the stored work does not change.
+
+- **Undo a change** (`undo=` the change's place in the list, repeatable): a reworded point goes
+  back to its own words; undoing a move puts all of that job's points back in the resume's order;
+  the skills come back, or go back in order. Done from the resume as it was read, which is kept
+  with the tailored one (`Tailored.original`).
+- **Confirm what the job asks for** (`have=` its place in the list of gaps, repeatable): the
+  requirement is added to the skills in the job's own words. Only the job's words can be added
+  this way, never typed text, and the page says it is the person's statement.
+- **Match score**: `check` answers `asked`, `sent` and `shown`: how many of the job's requirements
+  the resume shows as it was sent and as it is drawn now (after fitting, a years limit and
+  confirmed requirements), counted by `JobGaps` with no model.
+- **Order** (`order=` section names with commas, e.g. `summary,education`): the sections named
+  come first, the rest follow in the usual order (summary, experience, projects, skills,
+  education, awards, publications, other). A side column keeps its skills and education.
+- **Fitting the pages**: smaller type first (down to 0.86). Then one thing at a time, what matters
+  least to the job first: points that show nothing the job asks for (a job keeps two; the oldest
+  job's last such point first); then the oldest job is shortened to one line under "Earlier
+  experience" ("Title, Employer (dates)"), so its employer and dates can still be matched; then
+  those lines go, the oldest first, and the resume says prior work is available on request; then
+  projects; then points of the one job left. The years limit still leaves older jobs off whole.
+
+## More sections
+
+The parser also reads **projects** (name, dates, web address, points; drawn like a job),
+**awards** and **publications**, each line checked against the resume's text like every other.
+Awards whose every line names one year at its start or end ("2014 KPCB Fellow", "Dean's List,
+2015") are drawn with the years in a column (`Awards`); publications are numbered. Projects are
+not reworded or reordered by the tailoring.
 
 ## Build
 

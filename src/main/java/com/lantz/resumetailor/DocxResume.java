@@ -101,21 +101,9 @@ final class DocxResume {
       } else {
         w.line(String.join("  |  ", resume.contact()), false, w.base(), "555555", style.centered());
       }
-      w.paragraphs("Summary", List.of(resume.summary()));
-      if (style.educationFirst()) {
-        w.paragraphs("Education", resume.education());
+      for (final String section : Sections.of(resume, style)) {
+        w.section(section, resume);
       }
-      if (!resume.roles().isEmpty()) {
-        w.heading("Experience");
-        for (final Resume.Role role : resume.roles()) {
-          w.role(role);
-        }
-      }
-      w.skills(resume.skillRows());
-      if (!style.educationFirst()) {
-        w.paragraphs("Education", resume.education());
-      }
-      w.paragraphs("Other", resume.other());
       if (resume.earlier()) {
         w.line(Resume.EARLIER, false, w.base(), "555555", false);
       }
@@ -235,6 +223,38 @@ final class DocxResume {
       } catch (org.apache.poi.openxml4j.exceptions.InvalidFormatException e) {
         throw new IOException(e);
       }
+    }
+
+    /** Writes one section of the resume. */
+    void section(final String section, final Resume resume) {
+      final Resume.Extras extras = resume.extras();
+      switch (section) {
+        case Sections.SUMMARY -> paragraphs("Summary", List.of(resume.summary()));
+        case Sections.EXPERIENCE -> {
+          roles("Experience", resume.roles());
+          paragraphs("Earlier experience", extras.brief().stream().map(Resume.Role::line).toList());
+        }
+        case Sections.PROJECTS -> roles("Projects", extras.projects());
+        case Sections.SKILLS -> skills(resume.skillRows());
+        case Sections.EDUCATION -> paragraphs("Education", resume.education());
+        case Sections.AWARDS -> paragraphs("Awards", extras.awards());
+        case Sections.PUBLICATIONS -> {
+          final List<String> numbered = new java.util.ArrayList<>();
+          for (final String line : extras.publications()) {
+            numbered.add("[" + (numbered.size() + 1) + "] " + line);
+          }
+          paragraphs("Publications", numbered);
+        }
+        default -> paragraphs("Other", resume.other());
+      }
+    }
+
+    private void roles(final String title, final List<Resume.Role> roles) {
+      if (roles.isEmpty()) {
+        return;
+      }
+      heading(title);
+      roles.forEach(this::role);
     }
 
     void heading(final String title) {

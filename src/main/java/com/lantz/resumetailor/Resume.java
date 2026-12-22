@@ -33,6 +33,8 @@ import java.util.stream.Stream;
  *     says earlier work is available on request
  * @param groups the labels the resume itself gives groups of its skills ("Languages: ..."), empty
  *     if it gives none
+ * @param extras what a resume may have besides: older jobs shown as one line each, projects,
+ *     awards, publications, and the order its sections are drawn in
  */
 public record Resume(
     String name,
@@ -43,7 +45,61 @@ public record Resume(
     List<String> education,
     List<String> other,
     boolean earlier,
-    List<SkillGroup> groups) {
+    List<SkillGroup> groups,
+    Extras extras) {
+
+  /**
+   * What a resume may have besides its jobs, skills and education.
+   *
+   * @param brief older jobs shown as one line each (title, employer, dates) to save room, in the
+   *     resume's order
+   * @param projects projects, each drawn like a job: its name as the title, a web address as the
+   *     place
+   * @param awards awards and honours, one line each
+   * @param publications publications, papers and patents, one line each
+   * @param order the sections in the order to draw them (see {@link Sections}); empty for the
+   *     style's own order
+   */
+  public record Extras(
+      List<Role> brief,
+      List<Role> projects,
+      List<String> awards,
+      List<String> publications,
+      List<String> order) {
+
+    /** Nothing besides. */
+    public static final Extras NONE =
+        new Extras(List.of(), List.of(), List.of(), List.of(), List.of());
+
+    /** The same with other one-line jobs. */
+    public Extras withBrief(final List<Role> jobs) {
+      return new Extras(jobs, projects, awards, publications, order);
+    }
+
+    /** The same with other projects. */
+    public Extras withProjects(final List<Role> kept) {
+      return new Extras(brief, kept, awards, publications, order);
+    }
+
+    /** The same with another order of sections. */
+    public Extras withOrder(final List<String> sections) {
+      return new Extras(brief, projects, awards, publications, sections);
+    }
+  }
+
+  /** A resume with nothing besides. */
+  public Resume(
+      final String name,
+      final List<String> contact,
+      final String summary,
+      final List<Role> roles,
+      final List<String> skills,
+      final List<String> education,
+      final List<String> other,
+      final boolean earlier,
+      final List<SkillGroup> groups) {
+    this(name, contact, summary, roles, skills, education, other, earlier, groups, Extras.NONE);
+  }
 
   /** Skills the resume lists under a label of its own. */
   public record SkillGroup(String label, List<String> skills) {}
@@ -63,7 +119,7 @@ public record Resume(
       final List<String> skills,
       final List<String> education,
       final List<String> other) {
-    this(name, contact, summary, roles, skills, education, other, false, List.of());
+    this(name, contact, summary, roles, skills, education, other, false, List.of(), Extras.NONE);
   }
 
   /** A resume whose skills have no labels. */
@@ -76,17 +132,69 @@ public record Resume(
       final List<String> education,
       final List<String> other,
       final boolean earlier) {
-    this(name, contact, summary, roles, skills, education, other, earlier, List.of());
+    this(name, contact, summary, roles, skills, education, other, earlier, List.of(), Extras.NONE);
   }
 
   /** The same with other contact lines. */
   public Resume withContact(final List<String> lines) {
-    return new Resume(name, lines, summary, roles, skills, education, other, earlier, groups);
+    return new Resume(
+        name, lines, summary, roles, skills, education, other, earlier, groups, extras);
+  }
+
+  /** The same with other skills. */
+  public Resume withSkills(final List<String> kept) {
+    return new Resume(
+        name, contact, summary, roles, kept, education, other, earlier, groups, extras);
+  }
+
+  /** The same with other extras. */
+  public Resume withExtras(final Extras more) {
+    return new Resume(
+        name, contact, summary, roles, skills, education, other, earlier, groups, more);
+  }
+
+  /**
+   * The same with only the newest jobs in full: the others are shown as one line each, before any
+   * that already are.
+   *
+   * @param full how many jobs keep their points
+   */
+  public Resume condensed(final int full) {
+    final List<Role> brief = new java.util.ArrayList<>(roles.subList(full, roles.size()));
+    brief.addAll(extras.brief());
+    return new Resume(
+        name,
+        contact,
+        summary,
+        roles.subList(0, full),
+        skills,
+        education,
+        other,
+        earlier,
+        groups,
+        extras.withBrief(brief));
+  }
+
+  /** The same without the oldest of the one-line jobs; the resume then says work was left off. */
+  public Resume withoutOldestBrief() {
+    final List<Role> brief = extras.brief();
+    return new Resume(
+        name,
+        contact,
+        summary,
+        roles,
+        skills,
+        education,
+        other,
+        true,
+        groups,
+        extras.withBrief(brief.subList(0, brief.size() - 1)));
   }
 
   /** The same with the labels the resume gives its skills. */
   public Resume withGroups(final List<SkillGroup> labelled) {
-    return new Resume(name, contact, summary, roles, skills, education, other, earlier, labelled);
+    return new Resume(
+        name, contact, summary, roles, skills, education, other, earlier, labelled, extras);
   }
 
   /**
@@ -133,7 +241,8 @@ public record Resume(
         education,
         other,
         earlier || kept.size() < roles.size(),
-        groups);
+        groups,
+        extras);
   }
 
   /**
@@ -162,6 +271,13 @@ public record Resume(
     /** The same job with other points. */
     public Role withPoints(final List<Point> kept) {
       return new Role(id, title, employer, dates, kept, location);
+    }
+
+    /** The job as one line: its title and employer, then its dates in brackets. */
+    public String line() {
+      final String what =
+          String.join(", ", Stream.of(title, employer).filter(t -> !t.isBlank()).toList());
+      return dates.isBlank() ? what : what + " (" + dates + ")";
     }
 
     /** The words of the role as a heading, for checks. */
@@ -223,14 +339,17 @@ public record Resume(
     return Stream.of(
             Stream.of(name, summary),
             contact.stream(),
-            roles.stream()
+            Stream.of(roles, extras.brief(), extras.projects())
+                .flatMap(List::stream)
                 .flatMap(
                     r ->
                         Stream.concat(
                             Stream.of(r.heading()), r.points().stream().map(Point::text))),
             skills.stream(),
             education.stream(),
-            other.stream())
+            other.stream(),
+            extras.awards().stream(),
+            extras.publications().stream())
         .flatMap(s -> s)
         .reduce("", (a, b) -> a + "\n" + b);
   }

@@ -97,6 +97,25 @@ public final class JobGaps {
   }
 
   /**
+   * How many of a job's requirements a text shows: a point that shows none is the first to go when
+   * a resume has to be shorter.
+   *
+   * @param text a point, or any other text
+   * @param requirements what the job asks for
+   * @return the number of requirements with an alternative whose every term the text has
+   */
+  public static int relevance(final String text, final List<String> requirements) {
+    final Set<String> have = stems(Facts.words(text));
+    int shown = 0;
+    for (final String requirement : requirements) {
+      if (options(requirement).stream().anyMatch(have::containsAll)) {
+        shown++;
+      }
+    }
+    return shown;
+  }
+
+  /**
    * The alternatives a requirement allows ("Java or Kotlin"), each as the stems that must all be
    * shown.
    */

@@ -47,9 +47,12 @@ public class ResumeParser {
       empty string", "roles": [{"title": "", "employer": "", "location": "the job's town or place if the \
       resume gives one, else an empty string", "dates": "", "points": ["each bullet \
       or sentence describing the job, one per entry"]}], "skills": ["each skill, tool or \
-      qualification named, one per entry"], "education": ["each education line"], "other": \
-      ["each other line: certificates, languages, publications, awards"]}
-      Roles are in the order the resume lists them.""";
+      qualification named, one per entry"], "education": ["each education line"], "projects": [{"name": "", "link": "the \
+      project's web address if the resume gives one, else an empty string", "dates": "", \
+      "points": ["each bullet or sentence describing the project"]}], "awards": ["each award or \
+      honour, one line each"], "publications": ["each publication, paper or patent, one line \
+      each"], "other": ["each other line: certificates, languages"]}
+      Roles are in the order the resume lists them. A list the resume has nothing for is empty.""";
 
   private static final double WORDS_FOUND = 0.85;
   private static final Pattern SPACES = Pattern.compile("\\s+");
@@ -83,7 +86,6 @@ public class ResumeParser {
     final String name = kept(JsonAnswer.text(node, "name"), source, warnings);
     final String summary = kept(JsonAnswer.text(node, "summary"), source, warnings);
     final List<Resume.Role> roles = new ArrayList<>();
-    int n = 0;
     for (final JsonNode r : node.path("roles")) {
       final String title = JsonAnswer.text(r, "title");
       final String employer = JsonAnswer.text(r, "employer");
@@ -92,22 +94,40 @@ public class ResumeParser {
         warnings.add("A job was left out because its heading is not in the resume: " + title);
         continue;
       }
-      n++;
+      final String id = "r" + (roles.size() + 1);
       final String location = place(JsonAnswer.text(r, "location"), title, source, warnings);
-      final List<Resume.Point> points = new ArrayList<>();
-      for (final JsonNode p : r.path("points")) {
-        final String line = tidy(p.asText(""));
-        if (line.isEmpty()) {
-          continue;
-        }
-        if (traceable(line, source)) {
-          points.add(new Resume.Point("r" + n + "p" + (points.size() + 1), line));
-        } else {
-          warnings.add("A line of " + title + " was left out, as it is not in the resume.");
-        }
-      }
-      roles.add(new Resume.Role("r" + n, title, employer, dates, points, location));
+      roles.add(
+          new Resume.Role(
+              id, title, employer, dates, points(r, id, title, source, warnings), location));
     }
+    final List<Resume.Role> projects = new ArrayList<>();
+    for (final JsonNode p : node.path("projects")) {
+      final String project = tidy(JsonAnswer.text(p, "name"));
+      final String dates = JsonAnswer.text(p, "dates");
+      if (project.isEmpty() || !traceable(project + " " + dates, source)) {
+        warnings.add("A project was left out because its name is not in the resume: " + project);
+        continue;
+      }
+      final String id = "j" + (projects.size() + 1);
+      final String link = tidy(JsonAnswer.text(p, "link"));
+      projects.add(
+          new Resume.Role(
+              id,
+              project,
+              "",
+              dates,
+              points(p, id, project, source, warnings),
+              source
+                      .toLowerCase(java.util.Locale.ROOT)
+                      .contains(link.toLowerCase(java.util.Locale.ROOT))
+                  ? link
+                  : ""));
+    }
+    final List<String> awards = lines(node.path("awards"), source, warnings);
+    final List<String> publications = lines(node.path("publications"), source, warnings);
+    final List<String> other = lines(node.path("other"), source, warnings);
+    other.removeAll(awards);
+    other.removeAll(publications);
     final List<String> contact = lines(node.path("contact"), source, warnings);
     addMissingContact(contact, source);
     final List<String> skills = lines(node.path("skills"), source, warnings);
@@ -119,9 +139,32 @@ public class ResumeParser {
                 roles,
                 skills,
                 lines(node.path("education"), source, warnings),
-                lines(node.path("other"), source, warnings))
-            .withGroups(SkillGroups.find(source, skills)),
+                other)
+            .withGroups(SkillGroups.find(source, skills))
+            .withExtras(new Resume.Extras(List.of(), projects, awards, publications, List.of())),
         warnings);
+  }
+
+  /** The points of a job or project that are the resume's own, named after its id. */
+  private static List<Resume.Point> points(
+      final JsonNode entry,
+      final String id,
+      final String title,
+      final String source,
+      final List<String> warnings) {
+    final List<Resume.Point> points = new ArrayList<>();
+    for (final JsonNode p : entry.path("points")) {
+      final String line = tidy(p.asText(""));
+      if (line.isEmpty()) {
+        continue;
+      }
+      if (traceable(line, source)) {
+        points.add(new Resume.Point(id + "p" + (points.size() + 1), line));
+      } else {
+        warnings.add("A line of " + title + " was left out, as it is not in the resume.");
+      }
+    }
+    return points;
   }
 
   /** A job's place, kept only if the resume has it; the job stays either way. */

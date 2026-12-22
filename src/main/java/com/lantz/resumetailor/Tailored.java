@@ -28,6 +28,7 @@ import java.util.List;
  * @param matched what the job asks for that the resume does show
  * @param notes rewordings that were refused and why, and other things worth telling the person
  * @param jobTitle the job's title as the posting gives it, blank if it names none
+ * @param original the resume as it was read, before anything was chosen, so a change can be undone
  */
 public record Tailored(
     Resume resume,
@@ -35,7 +36,24 @@ public record Tailored(
     List<String> gaps,
     List<String> matched,
     List<String> notes,
-    String jobTitle) {
+    String jobTitle,
+    Resume original) {
+
+  /** A tailored resume that is its own original. */
+  public Tailored(
+      final Resume resume,
+      final List<Change> changes,
+      final List<String> gaps,
+      final List<String> matched,
+      final List<String> notes,
+      final String jobTitle) {
+    this(resume, changes, gaps, matched, notes, jobTitle, resume);
+  }
+
+  /** Everything the job asks for: what the resume shows, then what it does not. */
+  public List<String> asked() {
+    return java.util.stream.Stream.concat(matched.stream(), gaps.stream()).toList();
+  }
 
   /** What happened to one point. */
   public enum Kind {
@@ -61,6 +79,6 @@ public record Tailored(
   public Tailored with(final Resume other, final List<Change> more) {
     final var all = new java.util.ArrayList<>(changes);
     all.addAll(more);
-    return new Tailored(other, List.copyOf(all), gaps, matched, notes, jobTitle);
+    return new Tailored(other, List.copyOf(all), gaps, matched, notes, jobTitle, original);
   }
 }
