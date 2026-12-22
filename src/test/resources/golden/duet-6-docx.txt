@@ -1,0 +1,1205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="88"/>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="44"/>
+<w:color w:val="333333"/>
+</w:rPr>
+<w:t xml:space="preserve">Jane </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b w:val="on"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="44"/>
+<w:color w:val="333333"/>
+</w:rPr>
+<w:t>Doe</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="555555"/>
+</w:rPr>
+<w:t>Portland, OR  |  jane.doe@example.com  |  555-0100</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="45"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="22"/>
+<w:color w:val="6B7280"/>
+</w:rPr>
+<w:t>SUMMARY</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+</w:rPr>
+<w:t>Backend engineer with experience building payment systems.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="45"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="22"/>
+<w:color w:val="6B7280"/>
+</w:rPr>
+<w:t>EXPERIENCE</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="on"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+</w:rPr>
+<w:t>EMPLOYER 1</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+<w:smallCaps w:val="on"/>
+</w:rPr>
+<w:t xml:space="preserve">  |  Title 1</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="555555"/>
+</w:rPr>
+<w:t>2011</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 1 of job 1 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 2 of job 1 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 3 of job 1 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 4 of job 1 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 5 of job 1 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 6 of job 1 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="on"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+</w:rPr>
+<w:t>EMPLOYER 2</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+<w:smallCaps w:val="on"/>
+</w:rPr>
+<w:t xml:space="preserve">  |  Title 2</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="555555"/>
+</w:rPr>
+<w:t>2012</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 1 of job 2 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 2 of job 2 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 3 of job 2 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 4 of job 2 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 5 of job 2 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 6 of job 2 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="on"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+</w:rPr>
+<w:t>EMPLOYER 3</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+<w:smallCaps w:val="on"/>
+</w:rPr>
+<w:t xml:space="preserve">  |  Title 3</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="555555"/>
+</w:rPr>
+<w:t>2013</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 1 of job 3 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 2 of job 3 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 3 of job 3 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 4 of job 3 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 5 of job 3 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 6 of job 3 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="on"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+</w:rPr>
+<w:t>EMPLOYER 4</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+<w:smallCaps w:val="on"/>
+</w:rPr>
+<w:t xml:space="preserve">  |  Title 4</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="555555"/>
+</w:rPr>
+<w:t>2014</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 1 of job 4 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 2 of job 4 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 3 of job 4 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 4 of job 4 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 5 of job 4 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 6 of job 4 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="on"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+</w:rPr>
+<w:t>EMPLOYER 5</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+<w:smallCaps w:val="on"/>
+</w:rPr>
+<w:t xml:space="preserve">  |  Title 5</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="555555"/>
+</w:rPr>
+<w:t>2015</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 1 of job 5 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 2 of job 5 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 3 of job 5 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 4 of job 5 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 5 of job 5 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 6 of job 5 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="on"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+</w:rPr>
+<w:t>EMPLOYER 6</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+<w:smallCaps w:val="on"/>
+</w:rPr>
+<w:t xml:space="preserve">  |  Title 6</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="555555"/>
+</w:rPr>
+<w:t>2016</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 1 of job 6 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 2 of job 6 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 3 of job 6 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 4 of job 6 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 5 of job 6 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 6 of job 6 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="on"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+</w:rPr>
+<w:t>EMPLOYER 7</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+<w:smallCaps w:val="on"/>
+</w:rPr>
+<w:t xml:space="preserve">  |  Title 7</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="555555"/>
+</w:rPr>
+<w:t>2017</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 1 of job 7 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 2 of job 7 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 3 of job 7 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 4 of job 7 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 5 of job 7 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 6 of job 7 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="on"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+</w:rPr>
+<w:t>EMPLOYER 8</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+<w:smallCaps w:val="on"/>
+</w:rPr>
+<w:t xml:space="preserve">  |  Title 8</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="555555"/>
+</w:rPr>
+<w:t>2018</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 1 of job 8 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 2 of job 8 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 3 of job 8 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 4 of job 8 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 5 of job 8 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 6 of job 8 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="on"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+</w:rPr>
+<w:t>EMPLOYER 9</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+<w:smallCaps w:val="on"/>
+</w:rPr>
+<w:t xml:space="preserve">  |  Title 9</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="555555"/>
+</w:rPr>
+<w:t>2019</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 1 of job 9 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 2 of job 9 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 3 of job 9 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 4 of job 9 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 5 of job 9 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="360" w:hanging="240"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>•	Point 6 of job 9 describes work done with care and a good deal of detail so that the line wraps onto a second line of the page.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="45"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="22"/>
+<w:color w:val="6B7280"/>
+</w:rPr>
+<w:t>SKILLS</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+</w:rPr>
+<w:t>Skill number 1, Skill number 2, Skill number 3, Skill number 4, Skill number 5, Skill number 6, Skill number 7, Skill number 8, Skill number 9, Skill number 10, Skill number 11, Skill number 12, Skill number 13, Skill number 14</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="45"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="22"/>
+<w:color w:val="6B7280"/>
+</w:rPr>
+<w:t>EDUCATION</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b w:val="off"/>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="20"/>
+<w:color w:val="111111"/>
+</w:rPr>
+<w:t>BS Computer Science, State University, 2015</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="12240" w:h="15840"/>
+<w:pgMar w:top="960" w:bottom="960" w:left="960" w:right="960"/>
+</w:sectPr>
+</w:body>
+</w:document>

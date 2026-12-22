@@ -109,6 +109,27 @@ public class Works {
   public String start(
       final String resumeText, final String jobText, final boolean letter, final byte[] photo)
       throws NoRoom {
+    return start(resumeText, jobText, letter, photo, java.util.List.of());
+  }
+
+  /**
+   * Starts a work with a photo and web addresses to add to the resume's contact lines.
+   *
+   * @param resumeText the resume's text
+   * @param jobText the posting's text
+   * @param letter whether a cover letter is wanted too
+   * @param photo the prepared headshot, empty for none
+   * @param links the addresses to add, as they are to be shown
+   * @return the work's address
+   * @throws NoRoom if the limit is reached
+   */
+  public String start(
+      final String resumeText,
+      final String jobText,
+      final boolean letter,
+      final byte[] photo,
+      final java.util.List<String> links)
+      throws NoRoom {
     purge();
     if (kept.size() >= most) {
       throw new NoRoom();
@@ -119,7 +140,7 @@ public class Works {
         new WorkItem(HexFormat.of().formatHex(bits), clock.instant(), jobText, letter, photo);
     kept.put(work.id(), work);
     try {
-      worker.execute(() -> run(work, resumeText));
+      worker.execute(() -> run(work, resumeText, links));
     } catch (RejectedExecutionException e) {
       kept.remove(work.id());
       throw new NoRoom(e);
@@ -127,17 +148,19 @@ public class Works {
     return work.id();
   }
 
-  private void run(final WorkItem work, final String resumeText) {
+  private void run(
+      final WorkItem work, final String resumeText, final java.util.List<String> links) {
     try {
       work.stage(WorkItem.Stage.READING);
       final ResumeParser.Parsed parsed = parser.parse(resumeText);
+      final Resume resume = Links.add(parsed.resume(), links);
       work.stage(WorkItem.Stage.TAILORING);
-      final Tailored tailored = tailor.tailor(parsed.resume(), work.jobText());
+      final Tailored tailored = tailor.tailor(resume, work.jobText());
       Optional<String> letter = Optional.empty();
       Optional<String> note = Optional.empty();
       if (work.wantsLetter()) {
         work.stage(WorkItem.Stage.LETTER);
-        final LetterWriter.Written written = letters.write(parsed.resume(), work.jobText());
+        final LetterWriter.Written written = letters.write(resume, work.jobText());
         letter = written.letter();
         note = written.note();
       }

@@ -35,7 +35,7 @@ class HeadAndSkillsTest {
   /** A run of text on the first page: where it starts and ends, its baseline, its first font. */
   record Run(String text, double x, double end, double base, String font, double size) {}
 
-  private static List<Run> runs(final byte[] pdf) throws IOException {
+  static List<Run> runs(final byte[] pdf) throws IOException {
     final List<Run> out = new ArrayList<>();
     try (PDDocument doc = Loader.loadPDF(pdf)) {
       final PDFTextStripper stripper =
@@ -63,7 +63,7 @@ class HeadAndSkillsTest {
     return out;
   }
 
-  private static Run run(final List<Run> runs, final String part) {
+  static Run run(final List<Run> runs, final String part) {
     return runs.stream().filter(r -> r.text().contains(part)).findFirst().orElseThrow();
   }
 

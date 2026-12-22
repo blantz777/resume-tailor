@@ -93,6 +93,45 @@ class ControllerEdgesTest {
   }
 
   @Test
+  void linksSentAreAddedToTheContactLinesAndABadOneIsRefused() throws Exception {
+    final String body =
+        mvc.perform(
+                multipart("/api/works")
+                    .param("resumeText", Fixtures.RESUME)
+                    .param("job", Fixtures.JOB)
+                    .param("letter", "true")
+                    .param("links", "https://www.linkedin.com/in/jane-doe/"))
+            .andExpect(status().isAccepted())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    final String id = body.replaceAll(".*\"id\":\"([0-9a-f]+)\".*", "$1");
+    for (final String file : new String[] {"resume.pdf", "letter.pdf"}) {
+      final byte[] pdf =
+          mvc.perform(get("/api/works/" + id + "/" + file + "?style=duet"))
+              .andExpect(status().isOk())
+              .andReturn()
+              .getResponse()
+              .getContentAsByteArray();
+      try (PDDocument doc = Loader.loadPDF(pdf)) {
+        assertThat(new PDFTextStripper().getText(doc))
+            .as(file)
+            .contains("linkedin.com/in/jane-doe", "jane.doe@example.com")
+            .doesNotContain("https://");
+      }
+    }
+    mvc.perform(
+            multipart("/api/works")
+                .param("resumeText", Fixtures.RESUME)
+                .param("job", Fixtures.JOB)
+                .param("links", "not-a-link"))
+        .andExpect(status().isBadRequest())
+        .andExpect(
+            org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath("$.error")
+                .value("This does not look like a web address: not-a-link"));
+  }
+
+  @Test
   void noYearsLimitAndAZeroOneKeepEveryJob() throws Exception {
     final String id = start(false);
     for (final String years : new String[] {"", "&years=0"}) {

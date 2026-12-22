@@ -46,6 +46,12 @@ final class PdfResume {
   /** A job with this many points or more may go over a page end, between points. */
   private static final int SPLIT = 4;
 
+  /** The two-tone look's headings. */
+  private static final int QUIET = 0x6B7280;
+
+  private static final double SMALL_CAP = 0.8;
+  private static final java.util.regex.Pattern CASE_CHANGE =
+      java.util.regex.Pattern.compile("(?<=\\p{Ll})(?=\\P{Ll})|(?<=\\P{Ll})(?=\\p{Ll})");
   private static final double SMALL = 0.88;
   private static final double CONTACT = 0.9;
   private static final double EMPLOYER = 0.96;
@@ -219,13 +225,7 @@ final class PdfResume {
       w.image(
           photo, style.photoLeft() ? MARGIN : w.width() - MARGIN - HEAD_PHOTO, headTop, HEAD_PHOTO);
     }
-    w.write(
-        name,
-        nameFont(),
-        size * 2.3,
-        centeredX(name, nameFont(), size * 2.3),
-        style.accent(),
-        size * 2.4);
+    name();
     contact(MUTED, -1);
     if (photo.length > 0) {
       w.moveTo(Math.max(w.top(), headTop + HEAD_PHOTO - size * 0.4));
@@ -233,6 +233,27 @@ final class PdfResume {
     w.gap(size * 0.55);
     w.line(MARGIN, w.width() - MARGIN, style.accent());
     w.gap(size * 0.1);
+  }
+
+  /**
+   * The name on its line. In the two-tone look its first words are thin and its last word heavy; a
+   * name of one word is heavy.
+   */
+  private void name() throws IOException {
+    final double big = size * 2.3;
+    final String all = resume.name();
+    final int cut = style.twoTone() ? all.lastIndexOf(' ') + 1 : 0;
+    final String thin = all.substring(0, cut);
+    final String rest = all.substring(cut);
+    final PDFont heavy = style.twoTone() ? fonts.bold() : nameFont();
+    final double lead = thin.isEmpty() ? 0 : PdfWriter.measure(thin, fonts.light(), big);
+    final double wide = lead + PdfWriter.measure(rest, heavy, big);
+    final double x = style.centered() && photo.length == 0 ? (w.width() - wide) / 2 : textX();
+    w.gap(size * 2.4);
+    if (!thin.isEmpty()) {
+      w.put(thin, fonts.light(), big, x, style.accent());
+    }
+    w.put(rest, heavy, big, x + lead, style.accent());
   }
 
   /** The name's font: thin in the styles that ask for it, else bold. */
@@ -246,16 +267,48 @@ final class PdfResume {
       return;
     }
     final double small = size * CONTACT;
-    final String joined = String.join("  |  ", resume.contact());
-    for (final String line :
-        PdfWriter.wrap(joined, fonts.regular(), small, w.width() - 2 * MARGIN - beside())) {
-      w.write(
-          line,
-          fonts.regular(),
-          small,
-          x < 0 ? centeredX(line, fonts.regular(), small) : x,
-          rgb,
-          leading);
+    for (final String joined : contactLines()) {
+      for (final String line :
+          PdfWriter.wrap(joined, fonts.regular(), small, w.width() - 2 * MARGIN - beside())) {
+        final double at = x < 0 ? centeredX(line, fonts.regular(), small) : x;
+        w.write(line, fonts.regular(), small, at, rgb, leading);
+        clickable(line, fonts.regular(), small, at);
+      }
+    }
+  }
+
+  /**
+   * The contact lines joined with bars. In the two-tone look the web addresses come first, on a
+   * line of their own.
+   */
+  private List<String> contactLines() {
+    if (!style.twoTone()) {
+      return List.of(String.join(BAR, resume.contact()));
+    }
+    final List<String> links = resume.contact().stream().filter(Links::isLink).toList();
+    final List<String> rest = resume.contact().stream().filter(c -> !Links.isLink(c)).toList();
+    // A line with nothing on it is not drawn.
+    return List.of(String.join(BAR, links), String.join(BAR, rest));
+  }
+
+  /**
+   * Makes each web or email address in a line just written (at x, at the current baseline) lead to
+   * its page or to a new message when clicked. The address stays written out in full.
+   */
+  private void clickable(
+      final String line, final PDFont font, final double fontSize, final double x)
+      throws IOException {
+    int at = 0;
+    for (final String word : line.split(" ")) {
+      final java.util.Optional<String> target = Links.target(word);
+      if (target.isPresent()) {
+        w.link(
+            x + PdfWriter.measure(line.substring(0, at), font, fontSize),
+            PdfWriter.measure(word, font, fontSize),
+            fontSize,
+            target.get());
+      }
+      at += word.length() + 1;
     }
   }
 
@@ -350,6 +403,9 @@ final class PdfResume {
   }
 
   private double headHeight(final Resume.Role role) {
+    if (style.twoTone()) {
+      return leading * (meta(role).isEmpty() ? 1 : 2);
+    }
     return leading * (1 + (hasSecond(role) ? 1 : 0) + (below(role).isEmpty() ? 0 : 1));
   }
 
@@ -480,7 +536,58 @@ final class PdfResume {
     return String.join(BAR, parts);
   }
 
+  /** The dates and the place of a job, with a bar between: the two-tone look's second line. */
+  private static String meta(final Resume.Role role) {
+    return String.join(
+        BAR,
+        java.util.stream.Stream.of(role.dates(), role.location())
+            .filter(t -> !t.isBlank())
+            .toList());
+  }
+
+  /**
+   * A job's lines in the two-tone look: the employer in bold capitals, a bar, and the title in
+   * small capitals; under them the dates and the place. A job with no employer leads with its
+   * title.
+   */
+  private void leadHead(final Resume.Role role) throws IOException {
+    final double x = roleX();
+    w.gap(leading);
+    final boolean both = !role.employer().isBlank() && !role.title().isBlank();
+    final String lead =
+        (role.employer().isBlank() ? role.title() : role.employer()).toUpperCase(Locale.ROOT);
+    w.put(lead, fonts.bold(), size, x, TEXT);
+    if (both) {
+      final double bar = x + PdfWriter.measure(lead, fonts.bold(), size);
+      w.put(BAR, fonts.regular(), size, bar, MUTED);
+      smallCaps(role.title(), bar + PdfWriter.measure(BAR, fonts.regular(), size));
+    }
+    if (!meta(role).isEmpty()) {
+      w.write(meta(role), fonts.regular(), size * SMALL, x, MUTED, leading);
+    }
+  }
+
+  /**
+   * Writes a text in small capitals at x: each run of small letters as capitals of a smaller size.
+   * Real capitals, so the PDF's text holds plain letters (a font's own small capitals can come out
+   * of a PDF as marks no reader knows).
+   */
+  private void smallCaps(final String text, final double x) throws IOException {
+    double at = x;
+    for (final String run : CASE_CHANGE.split(text)) {
+      final boolean low = Character.isLowerCase(run.codePointAt(0));
+      final double runSize = low ? size * SMALL_CAP : size;
+      final String shown = run.toUpperCase(Locale.ROOT);
+      w.put(shown, fonts.regular(), runSize, at, SECOND);
+      at += PdfWriter.measure(shown, fonts.regular(), runSize);
+    }
+  }
+
   private void roleHead(final Resume.Role role) throws IOException {
+    if (style.twoTone()) {
+      leadHead(role);
+      return;
+    }
     final double x = roleX();
     final double tiny = size * SMALL;
     final double right = w.width() - MARGIN;
@@ -546,10 +653,10 @@ final class PdfResume {
     w.gap(leading * 1.1);
     w.put(
         upper ? title.toUpperCase(Locale.ROOT) : title,
-        fonts.bold(),
+        style.twoTone() ? fonts.regular() : fonts.bold(),
         big,
         mainX(),
-        style.accent(),
+        style.twoTone() ? QUIET : style.accent(),
         upper ? big * TRACKING : 0);
     w.gap(under);
     if (style.rule()) {
@@ -624,6 +731,9 @@ final class PdfResume {
     for (final String text : b.lines) {
       for (final String line : PdfWriter.wrap(text, fonts.regular(), size * SIDE_TEXT, SIDE)) {
         w.write(line, fonts.regular(), size * SIDE_TEXT, MARGIN, ink, leading * 0.97);
+        if ("Contact".equals(b.title)) {
+          clickable(line, fonts.regular(), size * SIDE_TEXT, MARGIN);
+        }
       }
     }
     w.gap(size * 0.9);

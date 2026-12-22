@@ -53,6 +53,9 @@
     <label for="photo">A photo of you (optional)</label>
     <input type="file" id="photo" accept="image/jpeg,image/png">
     <p class="muted" style="margin:4px 0 0">Cut to a round headshot from the middle of the picture. A head-and-shoulders photo in good light works best. It is used only on the resume you download and is not kept.</p>
+    <label for="links">Links to add (optional)</label>
+    <textarea id="links" rows="2" style="min-height:0" placeholder="linkedin.com/in/your-name&#10;github.com/your-name"></textarea>
+    <p class="muted" style="margin:4px 0 0">Your LinkedIn page, GitHub page or a site of your own, one to a line, up to five. Each is written out in full beside your contact details, where a tracking system looks for it, and can be clicked in the PDF. A link your resume already has is not repeated, and none is ever opened from here.</p>
     <label><input type="checkbox" id="letter"> Also write a cover letter</label>
     <p><button id="go">Tailor my resume</button> <span id="msg" class="muted"></span></p>
   </section>
@@ -89,6 +92,7 @@ $('go').onclick = async () => {
   f.append('resumeText', $('resumeText').value);
   f.append('job', $('job').value); f.append('link', $('link').value);
   f.append('letter', $('letter').checked);
+  f.append('links', $('links').value);
   if ($('photo').files[0]) f.append('photo', $('photo').files[0]);
   $('go').disabled = true; $('msg').className = 'muted'; $('msg').textContent = 'Sending…';
   const r = await fetch('api/works', { method:'POST', body:f });

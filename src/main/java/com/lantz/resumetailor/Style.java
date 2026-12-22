@@ -42,6 +42,10 @@ import java.util.Optional;
  * @param stackedHead a job's employer and place go on a line of their own under its title (else
  *     after the title on its line)
  * @param size the text size in points at full scale
+ * @param twoTone the look of the Deedy resume, in one column: the name's first words thin and its
+ *     last heavy, web addresses on a line of their own above the other contact lines, quiet grey
+ *     headings, and each job led by its employer in capitals with the title after it in small
+ *     capitals and the dates and place on the line below
  */
 public record Style(
     String id,
@@ -62,7 +66,52 @@ public record Style(
     boolean photoSquare,
     boolean lightName,
     boolean stackedHead,
-    double size) {
+    double size,
+    boolean twoTone) {
+
+  /** A style without the two-tone look. */
+  public Style(
+      final String id,
+      final String label,
+      final String blurb,
+      final boolean serif,
+      final int accent,
+      final boolean centered,
+      final boolean rule,
+      final boolean upperHeadings,
+      final boolean sidebar,
+      final boolean band,
+      final boolean educationFirst,
+      final boolean datesRight,
+      final boolean datesLeft,
+      final boolean darkSide,
+      final boolean photoLeft,
+      final boolean photoSquare,
+      final boolean lightName,
+      final boolean stackedHead,
+      final double size) {
+    this(
+        id,
+        label,
+        blurb,
+        serif,
+        accent,
+        centered,
+        rule,
+        upperHeadings,
+        sidebar,
+        band,
+        educationFirst,
+        datesRight,
+        datesLeft,
+        darkSide,
+        photoLeft,
+        photoSquare,
+        lightName,
+        stackedHead,
+        size,
+        false);
+  }
 
   /** The styles on offer. */
   public static final List<Style> ALL =
@@ -186,7 +235,28 @@ public record Style(
               false,
               true,
               false,
-              9));
+              9),
+          new Style(
+              "duet",
+              "Duet",
+              "After the Deedy resume, in one column: a centred name in two weights, quiet grey headings, each employer in capitals before the job's title: software, research, new graduates.",
+              false,
+              0x333333,
+              true,
+              false,
+              true,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              10,
+              true));
 
   /** The style with an id. */
   public static Optional<Style> find(final String id) {

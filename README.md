@@ -1,8 +1,8 @@
 # Resume Tailor
 
 Resume Tailor (cluster-build#68, port 8099) takes a resume (PDF, Word or pasted) and a job
-description (pasted or a public link) and makes a resume fitted to that job, in one of six styles
-(Classic, Modern, Timeline, Bold, Executive, Compact), as PDF and Word, one or two pages as you choose. It can also write a
+description (pasted or a public link) and makes a resume fitted to that job, in one of seven styles
+(Classic, Modern, Timeline, Bold, Executive, Compact, Duet), as PDF and Word, one or two pages as you choose. It can also write a
 cover letter. English only. Home network only for now: a request with `X-Forwarded-For` gets 404.
 
 ## Nothing is made up
@@ -46,7 +46,7 @@ logged. Responses are `Cache-Control: no-store`.
 ## API
 
 `GET /api/styles`; `POST /api/works` (multipart: `resume` file or `resumeText`, `job` or `link`,
-`letter`; answers with the work's `id` and `reading`, what was found in the resume sent);
+`letter`, `photo`, `links`; answers with the work's `id` and `reading`, what was found in the resume sent);
 `GET /api/works/{id}`; `GET /api/works/{id}/check?style=&pages=&years=`; `DELETE /api/works/{id}`;
 `GET /api/works/{id}/resume.pdf|resume.docx?style=&pages=`;
 `GET /api/works/{id}/letter.pdf|letter.docx?style=`.
@@ -75,6 +75,20 @@ reading order; Word files are one column in every style, in Times New Roman or A
   behind a bar). What finds no room there goes on a line below. Compact keeps one line: "Title,
   Employer, Place". A place the model returns that is not in the resume is dropped with a warning.
   A line's pieces are drawn left to right, so the PDF's text reads in that order.
+- **Duet** follows the look of the Deedy resume (Debarghya Das's LaTeX template,
+  github.com/deedy/Deedy-Resume, Apache-2.0; nothing of it is copied) but in one column, so every
+  reader of the PDF gets the lines in order: the name centred with its first words thin and its
+  last heavy, web addresses on a line of their own above the other contact lines, grey capital
+  headings, and each job led by its employer in bold capitals, a bar, and its title in small
+  capitals, with the dates and place on the line below. The small capitals are real capitals drawn
+  smaller, so the PDF's text holds plain letters ("SENIOR ENGINEER"); the read-back check compares
+  without regard to case.
+- **Links**: `links` on `POST /api/works` takes up to five web addresses (LinkedIn, GitHub, a site),
+  one to a line (`Links`). Each is shown without `https://`, `www.` or a last slash and added to
+  the contact lines unless the resume already has it; one that is not a web address is refused
+  (400). They are the person's own, so they skip the "must be in the resume" check, and none is
+  ever fetched. In every style a web or email address in the contact lines is written out in full
+  (a tracking system reads the text, not what a word links to) and can be clicked in the PDF.
 - **Skills**: where the resume itself labels groups of skills on a line ("Languages: Java, Kotlin"),
   the labels are found in code (`SkillGroups`, no model: a short label before a colon, at least
   half of the line's items being skills read from the resume) and stand in a bold column with each

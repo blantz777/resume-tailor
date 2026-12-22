@@ -90,8 +90,10 @@ public class ResumeController {
       @RequestParam(value = "job", defaultValue = "") final String job,
       @RequestParam(value = "link", defaultValue = "") final String link,
       @RequestParam(value = "letter", defaultValue = "false") final boolean letter,
-      @RequestParam(value = "photo", required = false) final MultipartFile photo) {
+      @RequestParam(value = "photo", required = false) final MultipartFile photo,
+      @RequestParam(value = "links", defaultValue = "") final String links) {
     try {
+      final List<String> added = Links.typed(links);
       final byte[] headshot =
           photo != null && !photo.isEmpty() ? Photo.prepare(photo.getBytes()) : new byte[0];
       final boolean sent = file != null && !file.isEmpty();
@@ -106,8 +108,14 @@ public class ResumeController {
               : ParseCheck.text(resume);
       final String posting = jobs.text(job, link);
       return ResponseEntity.accepted()
-          .body(Map.of("id", works.start(resume, posting, letter, headshot), "reading", reading));
-    } catch (ResumeReader.Unreadable | JobSource.Unavailable | Works.NoRoom | Photo.Unusable e) {
+          .body(
+              Map.of(
+                  "id", works.start(resume, posting, letter, headshot, added), "reading", reading));
+    } catch (ResumeReader.Unreadable
+        | JobSource.Unavailable
+        | Works.NoRoom
+        | Photo.Unusable
+        | Links.Unusable e) {
       return ResponseEntity.badRequest()
           .body(Map.<String, Object>of("error", String.valueOf(e.getMessage())));
     } catch (IOException e) {

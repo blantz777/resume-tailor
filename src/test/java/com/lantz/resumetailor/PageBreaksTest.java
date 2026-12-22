@@ -74,7 +74,7 @@ class PageBreaksTest {
   /** The pages (from 0) a job's title is on, whatever is drawn after it. */
   private static TreeSet<Integer> onTitle(final List<String> pages, final int job) {
     final var title =
-        java.util.regex.Pattern.compile("Title " + job + "(?:(?!\\d)|(?=20\\d\\d(?!\\d)))");
+        java.util.regex.Pattern.compile("(?i)Title " + job + "(?:(?!\\d)|(?=20\\d\\d(?!\\d)))");
     final TreeSet<Integer> out = new TreeSet<>();
     for (int p = 0; p < pages.size(); p++) {
       if (title.matcher(pages.get(p)).find()) {
@@ -162,7 +162,9 @@ class PageBreaksTest {
     for (final Style style : Style.ALL) {
       final List<String> pages = pages(PdfResume.render(resume, style, 1.0).pdf());
       assertThat(pages.size()).as(style.id()).isGreaterThan(1);
-      assertThat(on(pages, "Archivist")).as(style.id()).containsExactly(0);
+      assertThat(on(pages, style.twoTone() ? "ARCHIVIST" : "Archivist"))
+          .as(style.id())
+          .containsExactly(0);
       assertThat(count(pages.get(0), "word")).as(style.id()).isGreaterThan(100);
     }
   }
@@ -652,8 +654,13 @@ class PageBreaksTest {
       final var close = org.assertj.core.api.Assertions.within(0.01);
       assertThat(sizeOf(pdf, Resume.EARLIER)).as(style.id()).isEqualTo(size * 0.92, close);
       assertThat(sizeOf(pdf, "2011")).as(style.id()).isEqualTo(size * 0.88, close);
-      assertThat(sizeOf(pdf, "Title 1")).as(style.id()).isEqualTo(size, close);
-      assertThat(sizeOf(pdf, "Employer 1")).as(style.id()).isEqualTo(size * 0.96, close);
+      if (style.twoTone()) {
+        assertThat(sizeOf(pdf, "EMPLOYER 1")).as(style.id()).isEqualTo(size, close);
+        assertThat(sizeOf(pdf, "ITLE")).as(style.id()).isEqualTo(size * 0.8, close);
+      } else {
+        assertThat(sizeOf(pdf, "Title 1")).as(style.id()).isEqualTo(size, close);
+        assertThat(sizeOf(pdf, "Employer 1")).as(style.id()).isEqualTo(size * 0.96, close);
+      }
       assertThat(sizeOf(pdf, "Jane Doe"))
           .as(style.id())
           .isEqualTo(size * (style.sidebar() ? 2.1 : 2.3), close);

@@ -36,6 +36,9 @@ import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDFont;
 import org.apache.pdfbox.pdmodel.font.PDType0Font;
 import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
+import org.apache.pdfbox.pdmodel.interactive.action.PDActionURI;
+import org.apache.pdfbox.pdmodel.interactive.annotation.PDAnnotationLink;
+import org.apache.pdfbox.pdmodel.interactive.annotation.PDBorderStyleDictionary;
 
 /**
  * Draws text onto Letter pages in embedded Noto fonts, a line at a time from the top down, starting
@@ -129,6 +132,7 @@ final class PdfWriter implements AutoCloseable {
 
   private final PDDocument document = new PDDocument();
   private PDPageContentStream stream;
+  private PDPage page;
   private boolean open;
   private final double margin;
   private double y;
@@ -194,7 +198,7 @@ final class PdfWriter implements AutoCloseable {
     if (open) {
       stream.close();
     }
-    final PDPage page = new PDPage(PAGE);
+    page = new PDPage(PAGE);
     document.addPage(page);
     stream = new PDPageContentStream(document, page);
     open = true;
@@ -266,6 +270,24 @@ final class PdfWriter implements AutoCloseable {
     stream.newLineAtOffset((float) x, (float) y);
     stream.showText(encodable(text, font));
     stream.endText();
+  }
+
+  /**
+   * Makes the text just written at the current baseline lead somewhere when clicked: an area with
+   * no border over it, from x for a width, as tall as the type.
+   */
+  void link(final double x, final double width, final double size, final String target)
+      throws IOException {
+    final PDAnnotationLink link = new PDAnnotationLink();
+    final PDBorderStyleDictionary border = new PDBorderStyleDictionary();
+    border.setWidth(0);
+    link.setBorderStyle(border);
+    link.setRectangle(
+        new PDRectangle((float) x, (float) (y - size * 0.25), (float) width, (float) (size * 1.1)));
+    final PDActionURI action = new PDActionURI();
+    action.setURI(target);
+    link.setAction(action);
+    page.getAnnotations().add(link);
   }
 
   void gap(final double points) {
@@ -361,9 +383,8 @@ final class PdfWriter implements AutoCloseable {
   /** Reopens the first page to draw more on it (a column written after the text beside it). */
   void backToFirstPage() throws IOException {
     stream.close();
-    stream =
-        new PDPageContentStream(
-            document, document.getPage(0), PDPageContentStream.AppendMode.APPEND, true);
+    page = document.getPage(0);
+    stream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true);
   }
 
   @Override

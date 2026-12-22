@@ -64,7 +64,9 @@ class RenderTest {
       final PdfResume.Rendered r = PdfResume.render(Fixtures.tailored().resume(), style, 1.0);
       final String text = textOf(r.pdf());
       assertThat(r.pages()).as(style.id()).isEqualTo(1);
-      assertThat(text).as(style.id()).contains("Jane Doe", "Senior Engineer", "Acme Payments");
+      assertThat(text).as(style.id()).contains("Jane Doe");
+      assertThat(text).as(style.id()).containsIgnoringCase("Senior Engineer");
+      assertThat(text).as(style.id()).containsIgnoringCase("Acme Payments");
       assertThat(text.indexOf("Led a team")).isLessThan(text.indexOf("Maintained the order API"));
       assertThat(text).contains("PostgreSQL", "State University", "jane.doe@example.com");
     }
@@ -242,7 +244,8 @@ class RenderTest {
       final String text = ResumeReader.read("r.docx", docx);
       assertThat(text)
           .as(style.id())
-          .contains("Jane Doe", "Senior Engineer", "Led a team", "State University");
+          .contains("Jane Doe", "Led a team", "State University")
+          .containsIgnoringCase("Senior Engineer");
     }
   }
 
@@ -303,6 +306,6 @@ class RenderTest {
   void stylesCanBeLookedUp() {
     assertThat(Style.find("bold")).isPresent();
     assertThat(Style.find("nope")).isEmpty();
-    assertThat(Style.ALL).hasSize(6);
+    assertThat(Style.ALL).hasSize(7);
   }
 }

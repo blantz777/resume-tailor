@@ -79,6 +79,11 @@ public record Resume(
     this(name, contact, summary, roles, skills, education, other, earlier, List.of());
   }
 
+  /** The same with other contact lines. */
+  public Resume withContact(final List<String> lines) {
+    return new Resume(name, lines, summary, roles, skills, education, other, earlier, groups);
+  }
+
   /** The same with the labels the resume gives its skills. */
   public Resume withGroups(final List<SkillGroup> labelled) {
     return new Resume(name, contact, summary, roles, skills, education, other, earlier, labelled);

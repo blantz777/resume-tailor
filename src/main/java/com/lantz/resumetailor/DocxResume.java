@@ -84,8 +84,23 @@ final class DocxResume {
       final Writer w = new Writer(doc, style, scale);
       margins(doc);
       w.photo(Photo.shaped(photo, style));
-      w.line(resume.name(), true, w.base() * 2.2, color(style), style.centered());
-      w.line(String.join("  |  ", resume.contact()), false, w.base(), "555555", style.centered());
+      w.name(resume.name());
+      if (style.twoTone()) {
+        w.line(
+            String.join("  |  ", resume.contact().stream().filter(Links::isLink).toList()),
+            false,
+            w.base(),
+            "555555",
+            true);
+        w.line(
+            String.join("  |  ", resume.contact().stream().filter(c -> !Links.isLink(c)).toList()),
+            false,
+            w.base(),
+            "555555",
+            true);
+      } else {
+        w.line(String.join("  |  ", resume.contact()), false, w.base(), "555555", style.centered());
+      }
       w.paragraphs("Summary", List.of(resume.summary()));
       if (style.educationFirst()) {
         w.paragraphs("Education", resume.education());
@@ -181,6 +196,24 @@ final class DocxResume {
       run.setColor(rgb);
     }
 
+    /** The name: in the two-tone look its first words plain and its last word bold. */
+    void name(final String name) {
+      final int cut = style.twoTone() ? name.lastIndexOf(' ') + 1 : 0;
+      final XWPFParagraph p = doc.createParagraph();
+      p.setAlignment(style.centered() ? ParagraphAlignment.CENTER : ParagraphAlignment.LEFT);
+      p.setSpacingAfter((int) Math.round(base() * 2.2 * 0.4 * TWIPS_PER_POINT / 2));
+      if (cut > 0) {
+        big(p, name.substring(0, cut), false);
+      }
+      big(p, name.substring(cut), true);
+    }
+
+    private void big(final XWPFParagraph p, final String text, final boolean bold) {
+      final XWPFRun run = run(p, text, bold);
+      run.setFontSize(base() * 2.2);
+      run.setColor(color(style));
+    }
+
     /** A round headshot on its own line at the top. */
     void photo(final byte[] png) throws IOException {
       if (png.length == 0) {
@@ -207,9 +240,9 @@ final class DocxResume {
     void heading(final String title) {
       line(
           style.upperHeadings() ? title.toUpperCase(Locale.ROOT) : title,
-          true,
+          !style.twoTone(),
           base() * 1.12,
-          color(style),
+          style.twoTone() ? "6B7280" : color(style),
           false);
     }
 
@@ -237,13 +270,41 @@ final class DocxResume {
       }
     }
 
-    private void run(final XWPFParagraph p, final String text, final boolean bold) {
+    private XWPFRun run(final XWPFParagraph p, final String text, final boolean bold) {
       final XWPFRun run = p.createRun();
       run.setText(text);
       run.setBold(bold);
       run.setFontFamily(style.serif() ? "Times New Roman" : "Arial");
       run.setFontSize(base());
       run.setColor("111111");
+      return run;
+    }
+
+    /**
+     * A job's lines in the two-tone look: the employer in bold capitals, a bar and the title in
+     * small capitals, then the dates and the place.
+     */
+    private void leadRole(final Resume.Role role) {
+      final XWPFParagraph p = doc.createParagraph();
+      p.setSpacingAfter((int) Math.round(base() * 0.4 * TWIPS_PER_POINT / 2));
+      final boolean both = !role.employer().isBlank() && !role.title().isBlank();
+      run(
+          p,
+          (role.employer().isBlank() ? role.title() : role.employer()).toUpperCase(Locale.ROOT),
+          true);
+      if (both) {
+        run(p, "  |  " + role.title(), false).setSmallCaps(true);
+      }
+      line(
+          String.join(
+              "  |  ",
+              java.util.stream.Stream.of(role.dates(), role.location())
+                  .filter(t -> !t.isBlank())
+                  .toList()),
+          false,
+          base(),
+          "555555",
+          false);
     }
 
     void role(final Resume.Role role) {
@@ -254,7 +315,9 @@ final class DocxResume {
               java.util.stream.Stream.of(role.employer(), role.location())
                   .filter(t -> !t.isBlank())
                   .toList());
-      if (style.stackedHead()) {
+      if (style.twoTone()) {
+        leadRole(role);
+      } else if (style.stackedHead()) {
         line(role.title() + dates, true, base(), "111111", false);
         line(where, false, base(), "374151", false);
       } else {
