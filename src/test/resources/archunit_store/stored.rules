@@ -5,4 +5,4 @@ no\ classes\ should\ call\ method\ System.getenv(String)\ or\ should\ call\ meth
 no\ classes\ should\ use\ JodaTime,\ because\ modern\ Java\ projects\ use\ the\ [java.time]\ API\ instead=596d93cc-0ecc-4d18-84b2-57fd30e15d45
 no\ classes\ should\ use\ field\ injection,\ because\ field\ injection\ is\ considered\ harmful;\ use\ constructor\ injection\ or\ setter\ injection\ instead;\ see\ https\://stackoverflow.com/q/39890849\ for\ detailed\ explanations=a5f3807a-140f-4d60-861a-7d5c3e6cfa44
 no\ classes\ should\ use\ java.util.logging=bd354980-3a03-4ca7-97e1-93a433de3313
-slices\ matching\ 'com.lantz.(*).(*)..'\ should\ be\ free\ of\ cycles=1c8d32a9-9f39-4126-a601-9684fc201a15
+slices\ matching\ 'net.blantz.(*).(*)..'\ should\ be\ free\ of\ cycles=1c8d32a9-9f39-4126-a601-9684fc201a15

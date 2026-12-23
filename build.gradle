@@ -4,7 +4,7 @@ plugins {
     id 'lantz.app-conventions'    // Java 27, Spotless, PMD, JaCoCo 95% gate (../build-logic)
 }
 
-group   = 'com.lantz'
+group   = 'net.blantz'
 version = '1.0.0'
 
 repositories {
@@ -23,8 +23,8 @@ configurations.all {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-    implementation 'com.lantz:app-commons:1.0.0-SNAPSHOT'    // HomeNetwork (home network only), GuardedFetcher (a job posting by link)
-    implementation 'com.lantz:cloud-chat:1.0.1-SNAPSHOT'     // the chat client's types and HTTP, to the router's Ollama gateway
+    implementation 'net.blantz:app-commons:1.0.0-SNAPSHOT'    // HomeNetwork (home network only), GuardedFetcher (a job posting by link)
+    implementation 'net.blantz:cloud-chat:1.0.1-SNAPSHOT'     // the chat client's types and HTTP, to the router's Ollama gateway
     // Boot 4 defaults to Jackson 3; our code and app-commons use the Jackson 2 ObjectMapper
     // (build-logic README, "Spring Boot 4 and Jackson").
     implementation 'org.springframework.boot:spring-boot-jackson2'
@@ -34,7 +34,7 @@ dependencies {
     implementation 'org.jsoup:jsoup:1.20.1'                      // the text of a job posting's page
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.wiremock:wiremock-standalone:3.0.1'
-    testImplementation testFixtures('com.lantz:app-commons:1.0.0-SNAPSHOT')
+    testImplementation testFixtures('net.blantz:app-commons:1.0.0-SNAPSHOT')
 }
 
 appConventions {
